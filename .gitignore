@@ -1,68 +1,52 @@
-# Prerequisites
-*.d
+# OS / editor
+.DS_Store
+*.swp
+*~
 
-# Compiled Object files
-*.slo
-*.lo
+# Build output
+build/
+**/build/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+Makefile
 *.o
 *.obj
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Linker files
-*.ilk
-
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
+*.a
 *.so
 *.dylib
 *.dll
-*.so.*
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
 *.exe
-*.out
-*.app
+bin/
+obj/
+target/
 
-# Build directories
-[Bb]uild/
-[Bb]uild-*/
-cmake-build-*/
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
 
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
+# Node
+node_modules/
 
-# Temporary files
-*.tmp
+# Dashboard data (regenerated, contains absolute paths)
+c_dashboards/data.js
+**/dashboard/data.js
+data.js
+
+# Textbook scratch
+.removed/
+.original/
+.split_files.txt
+
+# Third-party clones / large local-only
+1_exercises/iterm2/
+
+# Logs / temp
 *.log
-*.bak
-*.swp
-
-# vcpkg
-vcpkg_installed/
-
-# debug information files
-*.dwo
-
-# test output & cache
-Testing/
-.cache/
+*.tmp
+*.renaming-tmp

@@ -1,3 +1,0 @@
-/Users/huafan/Learning/my_exercises/0_cpp/build/CMakeFiles/cppexer.dir
-/Users/huafan/Learning/my_exercises/0_cpp/build/CMakeFiles/edit_cache.dir
-/Users/huafan/Learning/my_exercises/0_cpp/build/CMakeFiles/rebuild_cache.dir
