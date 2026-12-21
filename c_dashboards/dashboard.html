@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Learning Dashboard</title>
+<style>
+  body { font-family: -apple-system, sans-serif; background:#faf9f5;
+         color:#2b2b28; margin:24px; }
+  h1 { font-size:20px; color:#3d5a87; }
+  h2 { font-size:16px; color:#3d5a87; margin-top:28px;
+       border-bottom:2px solid #4a6fa5; padding-bottom:4px; }
+  .meta { color:#8a8578; font-size:12px; }
+  input { padding:6px 10px; border:1px solid #e8e5dc; border-radius:6px;
+          width:280px; background:#fff; }
+  button { padding:6px 12px; border:1px solid #e8e5dc; border-radius:6px;
+           background:#fff; color:#3d5a87; cursor:pointer; }
+  .group { background:#fff; border:1px solid #e8e5dc;
+           border-left:3px solid #4a6fa5; border-radius:8px;
+           padding:10px 14px; margin:10px 0; }
+  .group h3 { margin:0 0 6px; font-size:14px; }
+  .count { color:#8a8578; font-weight:normal; font-size:12px; }
+  .group ul { margin:0; padding-left:18px; }
+  .group li { margin:3px 0; font-size:13px; }
+  a { color:#2b2b28; text-decoration:none; }
+  a:hover { color:#3d5a87; text-decoration:underline; }
+  .date { color:#8a8578; font-size:11px; background:#f3f1ea;
+          border-radius:8px; padding:1px 6px; margin-left:6px; }
+  .more { margin-top:6px; font-size:12px; }
+  .cols { display:flex; gap:20px; align-items:flex-start; }
+  .col { flex:1; min-width:0; }
+  @media (prefers-color-scheme: dark) {
+    body { background:#1f1e1d; color:#e8e5dc; }
+    .group { background:#2a2927; border-color:#3a3936; }
+    a { color:#e8e5dc; } input, button { background:#2a2927; color:#e8e5dc; }
+    .date { background:#3a3936; }
+  }
+</style>
+</head>
+<body>
+<h1>Learning Dashboard</h1>
+<div class="meta" id="meta"></div>
+<p>
+  <input id="q" placeholder="搜索…">
+  <a href="dashboardhelper://scan?kind=learning"><button>重新扫描</button></a>
+</p>
+<div class="cols">
+  <div class="col"><h2>教材 0_textbooks</h2><div id="textbooks"></div></div>
+  <div class="col"><h2>练习 1_exercises</h2><div id="exercises"></div></div>
+</div>
+<script src="data.js"></script>
+<script>
+const PAGE = 5;
+const shown = {};
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function link(r){
+  const u = 'dashboardhelper://open?root=' + encodeURIComponent(r.root)
+          + '&file=' + encodeURIComponent(r.abs);
+  return `<a href="${u}">${esc(r.title)}</a><span class="date">${r.date}</span>`;
+}
+let bookLimit = 5;
+function render(id, groups, q){
+  const el = document.getElementById(id);
+  el.innerHTML = '';
+  const list = (id === 'textbooks' && !q) ? groups.slice(0, bookLimit) : groups;
+  for (const g of list) {
+    let items = g.recent;
+    if (q) items = items.filter(r => (r.title + r.path).toLowerCase().includes(q));
+    if (!items.length) continue;
+    const key = id + ':' + g.name;
+    const n = q ? items.length : (shown[key] || PAGE);
+    const div = document.createElement('div');
+    div.className = 'group';
+    div.innerHTML = `<h3>${g.group ? esc(g.group) + " / " : ""}${esc(g.name)} <span class="count">${g.count} 文件</span></h3>`
+      + '<ul>' + items.slice(0, n).map(r => `<li>${link(r)}</li>`).join('') + '</ul>'
+      + (items.length > n
+          ? `<button class="more" data-key="${key}">显示更多（还有 ${items.length - n} 条）</button>`
+          : '');
+    el.appendChild(div);
+  }
+  if (id === 'textbooks' && !q && groups.length > bookLimit) {
+    const b = document.createElement('button');
+    b.className = 'more';
+    b.textContent = `更多教材（还有 ${groups.length - bookLimit} 本）`;
+    b.onclick = () => { bookLimit += 5; draw(); };
+    el.appendChild(b);
+  }
+  el.querySelectorAll('.more').forEach(b => b.onclick = b.onclick || (() => {
+    shown[b.dataset.key] = (shown[b.dataset.key] || PAGE) + PAGE;
+    draw();
+  }));
+}
+function draw(){
+  const d = window.DASHBOARD_DATA || {};
+  document.getElementById('meta').textContent =
+    `更新 ${d.generated_at || ''} · 教材 ${d.total_textbook_files || 0} 文件 · 练习 ${d.total_exercise_files || 0} 文件`;
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  render('textbooks', d.textbooks || [], q);
+  render('exercises', d.exercises || [], q);
+}
+document.getElementById('q').oninput = draw;
+draw();
+// data.js 变了自动刷新
+let last = (window.DASHBOARD_DATA || {}).generated_at;
+setInterval(() => {
+  const s = document.createElement('script');
+  s.src = 'data.js?t=' + Date.now();
+  s.onload = () => {
+    const now = (window.DASHBOARD_DATA || {}).generated_at;
+    if (now !== last) { last = now; draw(); }
+    s.remove();
+  };
+  document.body.appendChild(s);
+}, 3000);
+</script>
+</body>
+</html>

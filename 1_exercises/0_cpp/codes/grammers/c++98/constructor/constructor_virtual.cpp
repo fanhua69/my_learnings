@@ -12,6 +12,7 @@
 namespace // === compiling unit namespace start
 {
 
+// [1.2.6.02.6.11_思考与练习](@tb:3dde42f8-4c61-4358-8eee-7383f0332c8e:30)
 class Dog3
 {
 public:
