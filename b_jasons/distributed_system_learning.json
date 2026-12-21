@@ -1,0 +1,4828 @@
+{
+  "textbook": {
+    "id": "distributed_system_learning",
+    "title": "分布式系统学习",
+    "title_en": "Distributed Systems Learning",
+    "version": "1.0",
+    "language": "zh-CN",
+    "description": "合并《分布式系统学习与实践》《分布式系统与系统设计》与《分布式系统工程实践》三份大纲：理论模型、网络通信、一致性与共识、数据分布与存储、消息与微服务、缓存与流量治理、可靠性、安全与 Entitlement、可观测性、性能与低延迟 C++ 工程、金融系统架构、测试验证与综合项目。",
+    "target_audience": [
+      "C++ Software Engineers",
+      "Backend Engineers",
+      "Distributed Systems Engineers",
+      "Database Engineers",
+      "Low-Latency Engineers",
+      "System Architects"
+    ],
+    "prerequisites": [
+      "Operating Systems",
+      "Computer Networks",
+      "Data Structures and Algorithms",
+      "Concurrency and Multithreading",
+      "Database Fundamentals",
+      "Basic Linux Programming"
+    ],
+    "learning_objectives": [
+      "理解分布式系统的基本原理和理论模型",
+      "掌握分布式通信、数据复制和一致性机制",
+      "理解分布式事务、共识算法和分布式协调",
+      "设计高并发、高可用、可扩展的服务架构",
+      "掌握缓存、限流、背压、熔断和降级等工程技术",
+      "理解分布式系统的性能瓶颈和优化方法",
+      "能够设计、实现、测试和运维实际分布式系统"
+    ],
+    "technology_stack": [
+      "C++",
+      "Python",
+      "Linux",
+      "TCP/IP",
+      "HTTP",
+      "gRPC",
+      "Protocol Buffers",
+      "Redis",
+      "PostgreSQL",
+      "MySQL",
+      "Apache Kafka",
+      "ZooKeeper",
+      "etcd",
+      "Kubernetes",
+      "Docker",
+      "Prometheus",
+      "Grafana"
+    ],
+    "chapters": [
+      {
+        "id": "01",
+        "title": "分布式系统基础",
+        "title_en": "Distributed Systems Fundamentals",
+        "topics": [
+          {
+            "id": "01.01",
+            "title": "什么是分布式系统",
+            "title_en": "What Is a Distributed System",
+            "subtopics": [
+              "分布式系统的定义",
+              "集中式系统与分布式系统",
+              "单机程序与分布式程序",
+              "分布式系统的基本特征",
+              "分布式系统的应用场景",
+              "分布式系统的发展历史"
+            ]
+          },
+          {
+            "id": "01.02",
+            "title": "分布式系统的核心目标",
+            "title_en": "Core Objectives",
+            "subtopics": [
+              "Scalability（可扩展性）",
+              "Availability（可用性）",
+              "Reliability（可靠性）",
+              "Fault Tolerance（容错性）",
+              "Consistency（一致性）",
+              "Performance（性能）",
+              "Maintainability（可维护性）"
+            ]
+          },
+          {
+            "id": "01.03",
+            "title": "分布式系统的基本架构",
+            "title_en": "Basic Distributed Architectures",
+            "subtopics": [
+              "Client-Server Architecture",
+              "Peer-to-Peer Architecture",
+              "Three-Tier Architecture",
+              "N-Tier Architecture",
+              "Service-Oriented Architecture",
+              "Microservices Architecture",
+              "Event-Driven Architecture"
+            ]
+          },
+          {
+            "id": "01.04",
+            "title": "分布式系统的挑战",
+            "title_en": "Challenges of Distributed Systems",
+            "subtopics": [
+              "Network Latency（网络延迟）",
+              "Partial Failure（部分故障）",
+              "Network Partition（网络分区）",
+              "Clock Synchronization（时钟同步）",
+              "Concurrent Updates（并发更新）",
+              "Data Replication（数据复制）",
+              "Failure Detection（故障检测）"
+            ]
+          },
+          {
+            "id": "01.05",
+            "title": "分布式系统设计原则",
+            "title_en": "Distributed System Design Principles",
+            "subtopics": [
+              "Design for Failure",
+              "Avoid Single Point of Failure",
+              "Loose Coupling",
+              "High Cohesion",
+              "Idempotency",
+              "Isolation",
+              "Observability",
+              "Graceful Degradation"
+            ]
+          },
+          {
+            "id": "01.06",
+            "title": "为什么需要分布式",
+            "introduction": "容量、可用性、地理分布与隔离四类驱动力，以及金融场景的具体体现。",
+            "subtopics": [
+              "单机容量天花板：CPU、内存、磁盘与网络带宽的物理极限，以及交易系统中的典型瓶颈点。",
+              "可用性与故障隔离需求：单点故障的业务代价，以及通过冗余实现故障域隔离的动机。",
+              "地理分布与监管要求：跨区域低延迟接入、数据驻留与合规驱动的分布需求。",
+              "业务隔离与多租户：不同客户、策略、资产类别之间的隔离需求及其对架构的影响。"
+            ]
+          },
+          {
+            "id": "01.07",
+            "title": "分布式八大谬误",
+            "introduction": "网络可靠、延迟为零等错误假设及其在交易系统中的后果。",
+            "subtopics": [
+              "网络是可靠的：丢包、乱序、重复与分区在真实网络中的表现，以及对订单与行情的影响。",
+              "延迟为零：物理距离、序列化、队列与调度带来的延迟，以及尾延迟放大效应。",
+              "带宽是无限的：行情扇出、快照与日志复制对带宽的实际消耗。",
+              "网络是安全的：中间人、重放与窃听风险，以及金融系统必须默认的安全假设。",
+              "拓扑不会改变：节点上下线、机房切换与路由变化对服务发现和连接管理的冲击。",
+              "只有一个管理员与传输代价为零：多团队协作、配置漂移以及序列化/拷贝的真实成本。"
+            ]
+          },
+          {
+            "id": "01.08",
+            "title": "金融系统中的分布式场景",
+            "introduction": "行情分发、订单路由、清结算、权限服务、风控与对账的分布式形态。",
+            "subtopics": [
+              "行情采集与分发：多源接入、归一化、组播扇出与丢包恢复的典型架构。",
+              "订单接入与路由：网关、会话管理、智能路由与多市场接入。",
+              "撮合与风控：确定性撮合引擎与前置/实时风控的协同。",
+              "清结算与对账：账务一致性、日终批处理与差异修复流程。",
+              "权限与数据许可：Entitlement 检查在订阅与查询路径上的位置。"
+            ]
+          },
+          {
+            "id": "01.09",
+            "title": "核心术语与系统分类",
+            "introduction": "节点、副本、分区、事件、状态机、服务边界等术语的统一定义。",
+            "subtopics": [
+              "节点、进程与副本：物理机、容器、进程与逻辑副本的层次关系。",
+              "分区、分片与副本集：数据水平拆分与副本组的基本概念。",
+              "事件、命令与状态机：事件溯源与复制状态机中的核心抽象。",
+              "服务边界与上下文：领域驱动设计中的限界上下文在分布式中的映射。"
+            ]
+          },
+          {
+            "id": "01.10",
+            "title": "系统设计目标与权衡矩阵",
+            "introduction": "延迟、吞吐、可用性、一致性、成本、可运维性之间的权衡；金融系统的优先级排序。",
+            "subtopics": [
+              "延迟 vs 吞吐：批处理增益与尾延迟之间的经典权衡。",
+              "一致性 vs 可用性：CAP/PACELC 在具体业务场景下的落地选择。",
+              "成本 vs 冗余：多活、异地容灾的真实成本模型。",
+              "可运维性与复杂度：系统复杂度上升对排障与变更的影响。",
+              "金融场景优先级排序示例：撮合、行情、风控、清结算各自的目标排序差异。"
+            ]
+          },
+          {
+            "id": "01.11",
+            "title": "容量规划与增长模型",
+            "introduction": "从业务指标反推 QPS、带宽、存储与机器规模；预留与弹性。",
+            "subtopics": [
+              "业务指标到技术指标的映射：订单量、行情更新率、订阅数如何转化为 QPS 与带宽。",
+              "峰值与平均负载建模：开盘、重大事件期间的尖峰特征与预留策略。",
+              "存储与日志增长预估：WAL、快照、历史行情的增长曲线与清理策略。",
+              "弹性与超卖风险：自动扩缩容的边界与金融系统中谨慎使用的原因。"
+            ]
+          },
+          {
+            "id": "01.12",
+            "title": "水平扩展与垂直扩展",
+            "introduction": "无状态服务、有状态服务与分片边界。",
+            "subtopics": [
+              "垂直扩展的边界：单机性能提升的边际收益递减。",
+              "无状态服务的水平扩展：网关、API 层的典型扩展方式。",
+              "有状态服务的分片：数据分区后的路由与再均衡问题。",
+              "扩展性设计检查清单：从接入到存储的扩展性审查点。"
+            ]
+          },
+          {
+            "id": "01.13",
+            "title": "冗余、复制与故障转移",
+            "introduction": "主动-被动、主动-主动、仲裁与脑裂防护。",
+            "subtopics": [
+              "主动-被动（主备）：热备、冷备与切换流程。",
+              "主动-主动与多主：写冲突与冲突解决策略。",
+              "仲裁与脑裂防护：多数派原则与 fencing 机制。",
+              "故障转移的自动化与演练：自动切换的风险与定期演练的必要性。"
+            ]
+          },
+          {
+            "id": "01.14",
+            "title": "负载均衡与请求路由",
+            "introduction": "L4/L7、一致性哈希、P2C、会话保持与健康检查。",
+            "subtopics": [
+              "L4 与 L7 负载均衡：四层与七层的能力差异与适用场景。",
+              "一致性哈希与虚拟节点：节点增减时的数据迁移最小化。",
+              "Power of Two Choices：随机选两个再择优的简单高效策略。",
+              "会话保持与健康检查：有状态连接的路由与摘除不健康节点。"
+            ]
+          },
+          {
+            "id": "01.15",
+            "title": "熔断、限流、降级与隔离",
+            "introduction": "舱壁模式、bulkhead、超时与重试策略的系统设计视角。",
+            "subtopics": [
+              "限流算法与场景：令牌桶、漏桶、滑动窗口的选择。",
+              "熔断器状态机：关闭、打开、半开状态的转换逻辑。",
+              "降级与舱壁隔离：核心功能保护与资源隔离。",
+              "重试的幂等与抖动：避免重试风暴的关键设计。"
+            ]
+          },
+          {
+            "id": "01.16",
+            "title": "缓存作为扩展手段",
+            "introduction": "本地缓存、分布式缓存与缓存穿透/击穿/雪崩的系统级应对。",
+            "subtopics": [
+              "缓存层次与命中率：进程内、本机、远程缓存的组合策略。",
+              "缓存一致性模型选择：强一致、最终一致与旁路缓存的适用场景。",
+              "穿透、击穿与雪崩防护：布隆过滤器、互斥填充与随机过期。",
+              "金融热数据缓存实践：行情、参考数据与权限结果的缓存策略。"
+            ]
+          },
+          {
+            "id": "01.17",
+            "title": "分布式系统概述与系统设计目标",
+            "introduction": "建立分布式系统的问题意识、系统模型、时间观与系统设计目标。",
+            "subtopics": [
+              "分布式八大谬误",
+              "金融场景行情/订单/清结算/权限/风控/对账",
+              "权衡矩阵",
+              "容量规划"
+            ]
+          },
+          {
+            "id": "01.18",
+            "title": "系统模型与故障模型",
+            "introduction": "建立分布式系统的问题意识、系统模型、时间观与系统设计目标。",
+            "subtopics": [
+              "同步/异步/部分同步",
+              "崩溃/遗漏/时序/拜占庭故障",
+              "网络分区与超时",
+              "心跳/Phi Accrual/租约故障检测器",
+              "分层故障域与爆炸半径"
+            ]
+          },
+          {
+            "id": "01.19",
+            "title": "时间、时钟与事件顺序",
+            "introduction": "建立分布式系统的问题意识、系统模型、时间观与系统设计目标。",
+            "subtopics": [
+              "NTP/PTP与硬件时间戳",
+              "Lamport逻辑时钟",
+              "向量时钟与版本向量",
+              "混合逻辑时钟HLC",
+              "MiFID II等金融合规时间戳",
+              "事件时间/处理时间/水印"
+            ]
+          },
+          {
+            "id": "01.20",
+            "title": "可扩展性与可用性模式",
+            "introduction": "建立分布式系统的问题意识、系统模型、时间观与系统设计目标。",
+            "subtopics": [
+              "水平/垂直扩展",
+              "主从/多主/无主复制与仲裁防脑裂",
+              "L4/L7负载均衡/一致性哈希/P2C",
+              "熔断/限流/降级/舱壁隔离",
+              "多级缓存与穿透/击穿/雪崩防护"
+            ]
+          },
+          {
+            "id": "01.21",
+            "title": "系统设计基础指标、建模与时间顺序（Fundamentals）",
+            "title_en": "Fundamentals",
+            "subtopics": [
+              "Scalability",
+              "Availability",
+              "Reliability",
+              "Latency",
+              "Throughput",
+              "Thundering Herd Problem",
+              "Eight Fallacies of Distributed Computing",
+              "Timing Models (Sync / Async / Partial Sync)",
+              "Failure Types (Crash / Omission / Timing / Byzantine)",
+              "Failure Detectors (Heartbeat / Phi Accrual / Lease)",
+              "Failure Domains & Blast Radius",
+              "Physical Clocks (NTP / PTP / Hardware Timestamps)",
+              "Lamport Clocks",
+              "Vector Clocks & Version Vectors",
+              "Hybrid Logical Clocks (HLC)",
+              "Regulatory Timestamps (e.g., MiFID II)",
+              "Event Time, Processing Time & Watermarks",
+              "Capacity Planning & Growth Modeling",
+              "Tradeoff Matrix"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "02",
+        "title": "系统设计方法与架构全景",
+        "title_en": "System Design Method and Architecture Overview",
+        "introduction": "八层逻辑架构、端到端请求流、概念分类与生产级组件全景，先建立全局地图再逐层深入。",
+        "topics": [
+          {
+            "id": "02.01",
+            "title": "客户端层 Client Layer",
+            "title_en": "Client Layer",
+            "introduction": "逻辑分层方式，不代表每个系统都必须部署成八个独立的物理层",
+            "subtopics": [
+              "Web Browser",
+              "Mobile App",
+              "Desktop App"
+            ]
+          },
+          {
+            "id": "02.02",
+            "title": "前端层 Frontend Layer",
+            "title_en": "Frontend Layer",
+            "subtopics": [
+              "UI",
+              "State Management",
+              "Router",
+              "HTTP Client"
+            ]
+          },
+          {
+            "id": "02.03",
+            "title": "流量管理层 Traffic Management Layer",
+            "title_en": "Traffic Management Layer",
+            "introduction": "大量请求同时进入系统时，如何控制、分配和保护流量",
+            "subtopics": [
+              "DNS（域名解析系统）：将域名解析为入口IP地址，实现地理路由与全局流量调度",
+              "Load Balancer（负载均衡器）：将请求分配给不同服务器",
+              "Load Balancer - Server",
+              "Load Balancer - Instance",
+              "Load Balancer - Round Robin",
+              "Load Balancer - Least Connections",
+              "Load Balancer - Consistent Hashing",
+              "Load Balancer - P2C (Power of Two Choices)",
+              "Load Balancer 位置：网络或服务入口",
+              "API Gateway（API 网关）：统一管理 API 请求入口（路由、认证、聚合、协议转换、南北向/东西向流量、协议桥接与限流入口）",
+              "Rate Limiter（速率限制器）：限制单位时间内请求数量（侧重请求速率配额控制）",
+              "Rate Limiter - Token Bucket",
+              "Rate Limiter - Leaky Bucket",
+              "Rate Limiter - Fixed Window",
+              "Rate Limiter - Sliding Window",
+              "Throttler（流量节流器）：流量过大时主动限制处理速度，保护系统免于过载（CPU 100%、Memory耗尽、Thread Pool/DB Connection Pool占满）",
+              "Throttler - Token Bucket",
+              "Throttler - Leaky Bucket",
+              "Throttler - Fixed Window",
+              "Throttler - Sliding Window",
+              "Throttler - Accept within capacity",
+              "Throttler - Reject",
+              "Throttler - Delay",
+              "Throttler - Queue",
+              "Rate Limiter 更强调请求速率限制，Throttler 更强调对系统处理负载的主动调节",
+              "Circuit Breaker（熔断器）：下游故障时停止继续调用，防止级联雪崩",
+              "Retry Manager（重试管理器）：对瞬时失败请求进行可控重试（如指数退避与抖动、退避策略）",
+              "Timeout Manager（超时管理器）：控制请求最长等待时间，释放阻塞资源",
+              "Degradation & Bulkhead Controller（降级与舱壁隔离控制器）：在系统高压或局部依赖受损时执行服务降级与资源舱壁隔离（Bulkhead）"
+            ]
+          },
+          {
+            "id": "02.04",
+            "title": "应用与服务处理层 Application / Service Layer",
+            "title_en": "Application / Service Layer",
+            "subtopics": [
+              "Dispatcher（请求/任务分发器）：决定一个请求或任务应该交给哪个处理单元执行",
+              "Controller（控制器）：接收和处理 API 请求入口",
+              "Router（路由器）：根据 URL 或消息类型选择处理逻辑",
+              "Service（业务服务）：执行业务规则",
+              "Handler（处理器）：处理特定事件或请求",
+              "Worker（工作线程/进程）：执行实际任务",
+              "Scheduler（调度器）：决定任务什么时候执行",
+              "Executor（执行器）：执行被分配的任务",
+              "Thread Pool（线程池）：复用线程，控制并发",
+              "Sequencer（定序器）：为输入事件分配全局唯一单调递增序列号，支撑确定性状态机与可重放架构",
+              "Replicated State Machine（复制状态机）：结合确定性状态机与复制日志实现多副本状态一致",
+              "Matching Engine（撮合引擎）：维护订单簿数据结构并执行确定性订单撮合（金融交易场景）",
+              "Risk Control Engine（风控引擎）：执行前置限额检查与实时风控规则匹配（含 CEP 复杂事件处理）",
+              "Entitlement Engine（权限判定引擎）：基于 RBAC/ABAC 与位图/集合/无锁只读快照执行低延迟权限检查与撤销"
+            ]
+          },
+          {
+            "id": "02.05",
+            "title": "消息与异步处理层 Messaging / Async Layer",
+            "title_en": "Messaging / Async Layer",
+            "subtopics": [
+              "Message Queue（消息队列）：暂存待处理消息，削峰填谷与解耦",
+              "Producer（生产者）：发送消息",
+              "Consumer（消费者）：接收并处理消息",
+              "Event Bus（事件总线）：在多个组件间传递事件",
+              "Broker（消息代理）：管理消息存储和分发",
+              "Dead Letter Queue（死信队列）：保存多次处理失败的消息",
+              "Retry Queue（重试队列）：延迟重试失败消息",
+              "Partitioned Log / Stream（分区日志与流）：以追加写分区日志作为系统事实来源（如 Kafka 模型），支持重放与投递语义管理",
+              "Multicast / Low-Latency Transport (e.g., Aeron)（低延迟组播传输）：基于 UDP 组播与可靠传输/重传机制实现低延迟行情分发与消息传递"
+            ]
+          },
+          {
+            "id": "02.06",
+            "title": "数据层 Data Layer",
+            "title_en": "Data Layer",
+            "subtopics": [
+              "Relational DB（关系数据库）：持久化结构化数据",
+              "NoSQL DB（非关系数据库）：灵活的数据存储",
+              "Cache（缓存）：减少数据库访问",
+              "Distributed Cache（分布式缓存）：多节点共享缓存",
+              "Read Replica（只读副本）：分担读取压力",
+              "Sharding（分片）：将数据分散到多个节点",
+              "Search Engine（搜索引擎）：全文检索",
+              "Object Storage（对象存储）：保存文件、图片等",
+              "WAL (Write-Ahead Log)（预写日志）：追加写持久化与检查点机制，支撑崩溃恢复与日志复制",
+              "In-Memory DB & Event Store（内存数据库与事件存储）：以事件日志重建状态，满足低延迟读写与可审计回放",
+              "Columnar / Analytical Store（列存与分析型存储）：面向风控分析、报表统计与批量查询的高压缩分析存储",
+              "Multi-Level Cache (L1 Local / Shared Memory / Distributed)（多级缓存与本地副本）：组合进程内缓存、共享内存与分布式缓存，配合快照+增量与缓存穿透/击穿/雪崩防护"
+            ]
+          },
+          {
+            "id": "02.07",
+            "title": "基础设施层 Infrastructure Layer",
+            "title_en": "Infrastructure Layer",
+            "subtopics": [
+              "Service Discovery",
+              "Container",
+              "Kubernetes",
+              "Network",
+              "Kernel Bypass / User-Space Network Stack (DPDK, Solarflare Onload / TCPDirect, RDMA)",
+              "PTP Hardware Clock & Timestamping"
+            ]
+          },
+          {
+            "id": "02.08",
+            "title": "可观测性与安全层 Observability & Security",
+            "title_en": "Observability & Security",
+            "subtopics": [
+              "Logging",
+              "Metrics",
+              "Tracing",
+              "Authentication",
+              "Authorization",
+              "HdrHistogram / Latency Profiler",
+              "Audit & Compliance Trail"
+            ]
+          },
+          {
+            "id": "02.09",
+            "title": "端到端请求流 End-to-End Request Flow",
+            "title_en": "End-to-End Request Flow",
+            "subtopics": [
+              "User / Client",
+              "Load Balancer",
+              "API Gateway",
+              "Rate Limiter / Throttler",
+              "Dispatcher / Router",
+              "Services (Service A / Service B / Service C)",
+              "Data & Async Backends (Cache, Database, Message Broker -> Workers)",
+              "Cross-cutting: Monitoring / Logging",
+              "Mermaid 架构图：flowchart TD     Client[User / Client] --> LB[Load Balancer]     LB --> GW[API Gateway]     GW --> RL[Rate Limiter / Throttler]     RL --> Disp[Dispatcher / Router]     Disp --> SvcA[Service A]     Disp --> SvcB[Service B]     Disp --> SvcC[Service C]     SvcA --> Cache[(Cache)]     SvcA --> DB[(Database)]     SvcB --> Broker[[Message Broker]]     Broker --> W1[Worker 1]     Broker --> W2[Worker 2]     SvcA -.-> Obs[Monitoring / Logging]     SvcB -.-> Obs     SvcC -.-> Obs"
+            ]
+          },
+          {
+            "id": "02.10",
+            "title": "易忽略的生产级组件",
+            "title_en": "Overlooked Production Components",
+            "subtopics": [
+              "Service Discovery（服务发现）：如何找到其他服务？",
+              "Configuration Manager（配置管理）：如何动态管理配置？（含版本化、灰度与回滚）",
+              "Secret Manager（密钥管理）：如何安全保存密码和密钥？",
+              "Authentication（身份认证）：你是谁？",
+              "Authorization（权限控制）：你能做什么？",
+              "Health Checker（健康检查）：服务是否正常？",
+              "Leader Election（Leader 选举）：多个节点谁负责协调？",
+              "Distributed Lock（分布式锁）：如何协调多个节点？（含租约 Lease 与 Fencing Token）",
+              "Idempotency Manager（幂等管理）：如何避免重复执行？（结合对账与最终修复兜底）",
+              "Schema Registry（Schema 注册中心）：如何管理消息格式与向前/向后兼容性？",
+              "CDC（变更数据捕获）：如何捕获数据库变化？",
+              "Audit Logger（审计日志）：谁在什么时候做了什么？（含金融合规时间戳与不可篡改轨迹）",
+              "Failure Detector（故障检测器）：如何区分慢节点、网络分区与真正宕机？（心跳、Phi Accrual、租约）",
+              "Reconciler（对账与修复器）：如何发现并自动/人工修复分布式状态差异与账务偏差？"
+            ]
+          },
+          {
+            "id": "02.11",
+            "title": "概念分类：系统组件 Component",
+            "title_en": "Component",
+            "subtopics": [
+              "Dispatcher",
+              "Cache",
+              "Database",
+              "API Gateway",
+              "Throttler",
+              "Sequencer",
+              "Matching Engine",
+              "WAL"
+            ]
+          },
+          {
+            "id": "02.12",
+            "title": "概念分类：设计模式 Design Pattern",
+            "title_en": "Design Pattern",
+            "subtopics": [
+              "Circuit Breaker",
+              "Bulkhead",
+              "CQRS",
+              "Event Sourcing",
+              "Sequencer + State Machine",
+              "Snapshot + Delta",
+              "Reactor / Proactor"
+            ]
+          },
+          {
+            "id": "02.13",
+            "title": "概念分类：算法 Algorithm",
+            "title_en": "Algorithm",
+            "subtopics": [
+              "Token Bucket",
+              "Leaky Bucket",
+              "Round Robin",
+              "Least Connections",
+              "Work Stealing",
+              "Consistent Hashing",
+              "P2C",
+              "Raft",
+              "Paxos",
+              "HLC"
+            ]
+          },
+          {
+            "id": "02.14",
+            "title": "概念分类：通信协议 Protocol",
+            "title_en": "Protocol",
+            "subtopics": [
+              "HTTP",
+              "gRPC",
+              "TCP",
+              "UDP Multicast",
+              "RDMA",
+              "PTP",
+              "NTP",
+              "mTLS"
+            ]
+          },
+          {
+            "id": "02.15",
+            "title": "概念分类：架构风格 Architecture",
+            "title_en": "Architecture",
+            "subtopics": [
+              "Microservices",
+              "Event-Driven",
+              "Deterministic & Replayable",
+              "Multi-Active"
+            ]
+          },
+          {
+            "id": "02.16",
+            "title": "概念分类：基础设施 Infrastructure",
+            "title_en": "Infrastructure",
+            "subtopics": [
+              "Kubernetes",
+              "Docker",
+              "DPDK",
+              "Solarflare Onload",
+              "io_uring",
+              "epoll"
+            ]
+          },
+          {
+            "id": "02.17",
+            "title": "概念分类：实现机制 Mechanism",
+            "title_en": "Mechanism",
+            "subtopics": [
+              "RCU",
+              "Hazard Pointer",
+              "Atomic",
+              "Lease & Fencing Token",
+              "Phi Accrual Failure Detector",
+              "Disruptor Ring Buffer"
+            ]
+          },
+          {
+            "id": "02.18",
+            "title": "高性能 C++ 分布式系统五大支柱",
+            "title_en": "Core Pillars for C++ Distributed Systems",
+            "subtopics": [
+              "Traffic Management：流量进入系统后如何控制（Throttler、Rate Limiter、Backpressure、自适应过载保护、熔断降级与隔离）",
+              "Request Dispatching：请求如何被分配和执行（Dispatcher、Thread Pool、Work Stealing、epoll/io_uring、Sequencer 定序与低延迟网络）",
+              "Data Management：数据如何存储、缓存和同步（Local Cache 快照+增量、CDC、异步消息分发、多级缓存、WAL/LSM/B+树与分区路由）",
+              "Concurrency：多个线程如何高效协作（Atomic、Lock-free、RCU、Hazard Pointer、Disruptor、内存模型、NUMA/亲和性与确定性编程）",
+              "Fault Tolerance：部分组件失效时系统如何继续运行（Circuit Breaker、Bulkhead、Retry、Timeout、Failover、Raft/共识、对账与确定性仿真/混沌测试）"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "03",
+        "title": "客户端与前端架构",
+        "title_en": "Client and Frontend Architecture",
+        "introduction": "客户端与前端层：浏览器、移动端、CDN 与前端状态管理。",
+        "topics": [
+          {
+            "id": "03.01",
+            "title": "客户端与前端架构（Client & Frontend）",
+            "title_en": "Client & Frontend",
+            "subtopics": [
+              "Browser",
+              "Mobile",
+              "CDN",
+              "State Management"
+            ]
+          },
+          {
+            "id": "03.02",
+            "title": "客户端层 Client Layer",
+            "title_en": "Client Layer",
+            "subtopics": [
+              "Web Browser",
+              "Mobile App",
+              "Desktop App"
+            ]
+          },
+          {
+            "id": "03.03",
+            "title": "前端层 Frontend Layer",
+            "title_en": "Frontend Layer",
+            "subtopics": [
+              "UI",
+              "State Management",
+              "Router",
+              "HTTP Client",
+              "CDN",
+              "Browser",
+              "Mobile"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "04",
+        "title": "网络与分布式通信",
+        "title_en": "Networking and Distributed Communication",
+        "topics": [
+          {
+            "id": "04.01",
+            "title": "网络通信基础",
+            "title_en": "Networking Fundamentals",
+            "subtopics": [
+              "OSI Model",
+              "TCP/IP Model",
+              "IP Addressing",
+              "DNS",
+              "Routing",
+              "NAT",
+              "MTU",
+              "Network Latency",
+              "Bandwidth",
+              "Packet Loss"
+            ]
+          },
+          {
+            "id": "04.02",
+            "title": "TCP 与 UDP",
+            "title_en": "TCP and UDP",
+            "subtopics": [
+              "TCP Connection Establishment",
+              "Three-Way Handshake",
+              "Four-Way Termination",
+              "TCP Flow Control",
+              "TCP Congestion Control",
+              "TCP Retransmission",
+              "TCP Keepalive",
+              "Nagle's Algorithm",
+              "Delayed ACK",
+              "UDP Communication",
+              "QUIC Overview"
+            ]
+          },
+          {
+            "id": "04.03",
+            "title": "RPC 远程过程调用",
+            "title_en": "Remote Procedure Call",
+            "subtopics": [
+              "RPC Fundamentals",
+              "RPC Architecture",
+              "Stub and Skeleton",
+              "Serialization and Deserialization",
+              "Request and Response",
+              "Synchronous RPC",
+              "Asynchronous RPC",
+              "RPC Timeout",
+              "RPC Retry",
+              "RPC Connection Pooling"
+            ]
+          },
+          {
+            "id": "04.04",
+            "title": "常见通信协议",
+            "title_en": "Communication Protocols",
+            "subtopics": [
+              "HTTP/1.1",
+              "HTTP/2",
+              "HTTP/3",
+              "WebSocket",
+              "gRPC",
+              "Protocol Buffers",
+              "REST API",
+              "GraphQL",
+              "Message-Based Protocols"
+            ]
+          },
+          {
+            "id": "04.05",
+            "title": "消息编码与序列化",
+            "title_en": "Serialization and Data Encoding",
+            "subtopics": [
+              "JSON",
+              "XML",
+              "Protocol Buffers",
+              "Apache Avro",
+              "MessagePack",
+              "FlatBuffers",
+              "Cap'n Proto",
+              "Schema Evolution",
+              "Backward Compatibility",
+              "Forward Compatibility",
+              "Zero-Copy Serialization"
+            ]
+          },
+          {
+            "id": "04.06",
+            "title": "连接管理",
+            "title_en": "Connection Management",
+            "subtopics": [
+              "Connection Pool",
+              "Connection Reuse",
+              "Connection Timeout",
+              "Idle Connection",
+              "Connection Keepalive",
+              "Connection Multiplexing",
+              "Connection Lifecycle",
+              "Connection Exhaustion"
+            ]
+          },
+          {
+            "id": "04.07",
+            "title": "服务通信模式",
+            "title_en": "Communication Patterns",
+            "subtopics": [
+              "Request-Response",
+              "Fire-and-Forget",
+              "Publish-Subscribe",
+              "Point-to-Point Messaging",
+              "Streaming",
+              "Bidirectional Streaming",
+              "Long Polling",
+              "Server-Sent Events"
+            ]
+          },
+          {
+            "id": "04.08",
+            "title": "Socket 与 epoll",
+            "introduction": "阻塞、非阻塞与事件驱动 IO 的基础。",
+            "subtopics": [
+              "阻塞与非阻塞 Socket：系统调用行为差异与编程模型影响。",
+              "select / poll / epoll 对比：水平触发与边缘触发的区别与性能。",
+              "epoll 的工程使用模式：事件循环、连接管理与常见陷阱。",
+              "在金融网关中的应用：高连接数与低延迟要求下的实现要点。"
+            ]
+          },
+          {
+            "id": "04.09",
+            "title": "Reactor 与 Proactor",
+            "introduction": "两种并发 IO 模式及适用场景。",
+            "subtopics": [
+              "Reactor 模式详解：事件分离与分发的核心结构。",
+              "Proactor 模式详解：异步操作完成通知的模型。",
+              "两种模式的对比与选择：实现复杂度、性能与可移植性权衡。",
+              "多线程 Reactor 变体：主从 Reactor 与多 Reactor 的常见架构。"
+            ]
+          },
+          {
+            "id": "04.10",
+            "title": "Asio 与 io_uring",
+            "introduction": "Boost.Asio / Standalone Asio 与 Linux io_uring 的使用与取舍。",
+            "subtopics": [
+              "Asio 核心概念：io_context、socket、timer 与异步操作链。",
+              "Asio 在低延迟场景的调优：strand、执行器与减少跨线程开销。",
+              "io_uring 原理与优势：提交队列与完成队列的零拷贝潜力。",
+              "Asio 与 io_uring 的结合与选择：何时使用纯 Asio，何时引入 io_uring。"
+            ]
+          },
+          {
+            "id": "04.11",
+            "title": "零拷贝与内核旁路入门",
+            "introduction": "sendfile、mmap、splice 与基础旁路思想。",
+            "subtopics": [
+              "传统数据路径的拷贝开销：用户态与内核态之间的多次拷贝。",
+              "sendfile 与 splice：内核内数据移动的系统调用。",
+              "mmap 的使用与限制：内存映射文件的适用场景与副作用。",
+              "内核旁路的基本思想：绕过内核协议栈的动机与代价。"
+            ]
+          },
+          {
+            "id": "04.12",
+            "title": "TCP 调优与延迟敏感参数",
+            "introduction": "Nagle、延迟 ACK、缓冲区、拥塞控制与金融场景常用调优。",
+            "subtopics": [
+              "Nagle 与 TCP_NODELAY：小包合并对延迟的影响与关闭时机。",
+              "延迟 ACK 与快速 ACK：与 Nagle 交互产生的延迟问题。",
+              "缓冲区与窗口调优：SO_RCVBUF、SO_SNDBUF 与自动调优。",
+              "拥塞控制算法选择：BBR、CUBIC 等在金融链路中的表现差异。"
+            ]
+          },
+          {
+            "id": "04.13",
+            "title": "UDP 组播与可靠传输基础",
+            "introduction": "行情分发中的组播模型与丢包恢复思路。",
+            "subtopics": [
+              "UDP 组播基础：组播地址、IGMP 与内核行为。",
+              "行情分发中的组播优势：一对多高效扇出与带宽节省。",
+              "丢包检测与恢复思路：序列号、NAK 与快照重建。",
+              "可靠组播协议简介：PGM、NORM 等协议的基本思想。"
+            ]
+          },
+          {
+            "id": "04.14",
+            "title": "RPC 框架设计",
+            "introduction": "同步/异步调用、连接管理、服务发现与负载均衡集成。",
+            "subtopics": [
+              "同步与异步调用语义：阻塞调用、Future/Promise 与回调模型。",
+              "连接管理与复用：长连接、连接池与健康检查。",
+              "服务发现集成：与注册中心的交互与变更通知。",
+              "负载均衡与路由策略：在 RPC 层实现的客户端负载均衡。"
+            ]
+          },
+          {
+            "id": "04.15",
+            "title": "Protobuf、FlatBuffers 与 SBE",
+            "introduction": "编码速度、体积与零拷贝访问的对比。",
+            "subtopics": [
+              "Protobuf 特点与适用场景：向前兼容、代码生成与性能特征。",
+              "FlatBuffers 零拷贝访问：无需解析即可访问字段的优势。",
+              "SBE 在金融中的地位：简单二进制编码与低延迟交易的匹配。",
+              "选型对比矩阵：编码速度、体积、兼容性与生态的综合比较。"
+            ]
+          },
+          {
+            "id": "04.16",
+            "title": "接口演进与兼容性",
+            "introduction": "向前/向后兼容与灰度升级。",
+            "subtopics": [
+              "向前兼容与向后兼容：字段增删改的兼容性规则。",
+              "版本化策略：URL、Header、内容协商等版本管理方式。",
+              "灰度与双写过渡：平滑升级中的数据与流量过渡。",
+              "破坏性变更的处理：何时必须引入新接口以及迁移路径。"
+            ]
+          },
+          {
+            "id": "04.17",
+            "title": "超时、重试与幂等",
+            "introduction": "至少一次、至多一次与恰好一次语义的实现。",
+            "subtopics": [
+              "超时的分层设置：客户端、中间件与服务端超时的协调。",
+              "重试策略与退避：指数退避、抖动与最大重试次数。",
+              "幂等键与去重：客户端生成唯一键与服务端去重表。",
+              "恰好一次的近似实现：端到端语义在工程上的折中。"
+            ]
+          },
+          {
+            "id": "04.18",
+            "title": "API 网关与协议转换",
+            "introduction": "南北向与东西向流量、协议桥接与限流入口。",
+            "subtopics": [
+              "南北向与东西向流量：外部接入与内部服务间通信的区别。",
+              "协议转换与适配：HTTP/REST 与内部二进制协议的桥接。",
+              "统一限流与鉴权入口：在网关层集中处理的安全与流量控制。",
+              "网关的高可用与扩展：无状态网关集群与会话保持的处理。"
+            ]
+          },
+          {
+            "id": "04.19",
+            "title": "服务发现与配置中心",
+            "introduction": "注册、健康检查、动态配置下发与版本化。",
+            "subtopics": [
+              "服务注册与注销：启动注册、优雅下线与租约续期。",
+              "健康检查机制：主动探测与被动感知的结合。",
+              "配置中心与动态下发：配置变更的推送、版本与回滚。",
+              "与 RPC/客户端的集成：客户端感知服务列表变化的方式。"
+            ]
+          },
+          {
+            "id": "04.20",
+            "title": "C++ 网络编程模型",
+            "introduction": "分布式系统的通信底座与 C++ 实现手段。",
+            "subtopics": [
+              "Socket与epoll",
+              "Reactor与Proactor",
+              "Asio与io_uring",
+              "零拷贝sendfile/mmap/splice",
+              "TCP调优",
+              "UDP组播与丢包恢复"
+            ]
+          },
+          {
+            "id": "04.21",
+            "title": "RPC 与序列化",
+            "title_en": "Distributed Communication",
+            "introduction": "分布式系统的通信底座与 C++ 实现手段。",
+            "subtopics": [
+              "RPC框架设计",
+              "Protobuf/FlatBuffers/SBE",
+              "接口演进与兼容性",
+              "超时/重试/幂等",
+              "API网关",
+              "服务发现与配置中心",
+              "REST",
+              "gRPC",
+              "RPC",
+              "Message Queue",
+              "Event Bus",
+              "Broker",
+              "Dead Letter Queue",
+              "Retry Queue",
+              "Schema Registry",
+              "Schema Evolution",
+              "Partitioned Log / Kafka Abstraction",
+              "Delivery Semantics & Ordering",
+              "Aeron & Low-Latency Multicast",
+              "Messaging Backpressure"
+            ]
+          },
+          {
+            "id": "04.22",
+            "title": "消息系统与发布订阅",
+            "introduction": "分布式系统的通信底座与 C++ 实现手段。",
+            "subtopics": [
+              "队列/主题/流/日志",
+              "Kafka分区日志作为事实来源",
+              "投递语义与顺序保证",
+              "低延迟组播与Aeron",
+              "消息层背压与流量整形"
+            ]
+          },
+          {
+            "id": "04.23",
+            "title": "内核旁路与用户态网络进阶",
+            "introduction": "分布式系统的通信底座与 C++ 实现手段。",
+            "subtopics": [
+              "DPDK轮询模式驱动",
+              "Solarflare Onload / TCPDirect",
+              "RDMA基础",
+              "硬件时间戳与精密时钟"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "05",
+        "title": "请求处理与并发执行",
+        "title_en": "Request Processing and Concurrent Execution",
+        "introduction": "请求如何被分发、排队并在线程池与事件循环中执行。",
+        "topics": [
+          {
+            "id": "05.01",
+            "title": "请求分发、网络IO与并发执行（Request Processing）",
+            "title_en": "Request Processing",
+            "subtopics": [
+              "Dispatcher",
+              "Router",
+              "Controller",
+              "Worker",
+              "Thread Pool",
+              "Scheduler",
+              "Executor",
+              "Work Stealing",
+              "Socket & epoll",
+              "Reactor & Proactor",
+              "Asio & io_uring",
+              "Zero Copy",
+              "TCP Tuning",
+              "UDP Multicast"
+            ]
+          },
+          {
+            "id": "05.02",
+            "title": "请求分发与执行组件",
+            "title_en": "Request Dispatching Components",
+            "subtopics": [
+              "Dispatcher",
+              "Router",
+              "Controller",
+              "Service",
+              "Handler",
+              "Worker",
+              "Scheduler",
+              "Executor",
+              "Thread Pool",
+              "Sequencer",
+              "Replicated State Machine",
+              "Matching Engine",
+              "Risk Control Engine",
+              "Entitlement Engine",
+              "Work Stealing"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "06",
+        "title": "分布式系统理论模型",
+        "title_en": "Distributed Systems Models and Theory",
+        "topics": [
+          {
+            "id": "06.01",
+            "title": "同步与异步模型",
+            "title_en": "Synchronous and Asynchronous Models",
+            "subtopics": [
+              "Synchronous System",
+              "Asynchronous System",
+              "Partially Synchronous System",
+              "Network Delay Assumptions",
+              "Process Failure Models"
+            ]
+          },
+          {
+            "id": "06.02",
+            "title": "故障模型",
+            "title_en": "Failure Models",
+            "subtopics": [
+              "Crash Failure",
+              "Omission Failure",
+              "Timing Failure",
+              "Byzantine Failure",
+              "Fail-Stop Model",
+              "Fail-Recovery Model",
+              "Failure Detector"
+            ]
+          },
+          {
+            "id": "06.03",
+            "title": "CAP 定理",
+            "title_en": "CAP Theorem",
+            "subtopics": [
+              "Consistency",
+              "Availability",
+              "Partition Tolerance",
+              "Network Partition",
+              "CAP Trade-Off",
+              "CAP 常见误解",
+              "实际系统中的 CAP"
+            ]
+          },
+          {
+            "id": "06.04",
+            "title": "PACELC 定理",
+            "title_en": "PACELC Theorem",
+            "subtopics": [
+              "PACELC Model",
+              "Partition 时的权衡",
+              "正常运行时的权衡",
+              "Latency versus Consistency",
+              "CAP 与 PACELC 的区别"
+            ]
+          },
+          {
+            "id": "06.05",
+            "title": "一致性模型",
+            "title_en": "Consistency Models",
+            "subtopics": [
+              "Strong Consistency",
+              "Sequential Consistency",
+              "Linearizability",
+              "Sequential Ordering",
+              "Causal Consistency",
+              "Eventual Consistency",
+              "Read-Your-Writes Consistency",
+              "Monotonic Reads",
+              "Monotonic Writes",
+              "Session Consistency"
+            ]
+          },
+          {
+            "id": "06.06",
+            "title": "分布式时间",
+            "title_en": "Time in Distributed Systems",
+            "subtopics": [
+              "Physical Clock",
+              "Logical Clock",
+              "Wall Clock",
+              "Monotonic Clock",
+              "Clock Drift",
+              "Clock Skew",
+              "NTP",
+              "PTP",
+              "Lamport Clock",
+              "Vector Clock",
+              "Hybrid Logical Clock"
+            ]
+          },
+          {
+            "id": "06.07",
+            "title": "事件排序与因果关系",
+            "title_en": "Event Ordering and Causality",
+            "subtopics": [
+              "Happens-Before Relation",
+              "Causal Ordering",
+              "Total Ordering",
+              "Partial Ordering",
+              "Lamport Timestamp",
+              "Vector Timestamp",
+              "Concurrent Events"
+            ]
+          },
+          {
+            "id": "06.08",
+            "title": "同步、异步与部分同步",
+            "introduction": "三种时间模型及其对可解问题的影响。",
+            "subtopics": [
+              "同步模型假设与局限：有界延迟与有界处理时间的理想假设。",
+              "异步模型与 FLP：无时间假设下共识的不可能性。",
+              "部分同步与 GST：全局稳定时间后系统进入同步的现实模型。",
+              "对算法设计的实际影响：超时、租约与选举在不同模型下的正确性。"
+            ]
+          },
+          {
+            "id": "06.09",
+            "title": "故障类型",
+            "introduction": "崩溃、遗漏、时序与拜占庭故障的区别。",
+            "subtopics": [
+              "崩溃故障（Crash）：进程停止响应，是最常见也最易处理的故障。",
+              "遗漏故障（Omission）：消息发送或接收失败，但进程本身继续运行。",
+              "时序故障（Timing）：响应超出预期时间边界，导致超时误判。",
+              "拜占庭故障（Byzantine）：任意行为，包括恶意与软件缺陷导致的不一致。",
+              "故障模型的选择与代价：金融系统通常假设崩溃+网络故障，而非完整拜占庭。"
+            ]
+          },
+          {
+            "id": "06.10",
+            "title": "网络分区与超时",
+            "introduction": "超时无法区分慢与死，以及由此带来的设计约束。",
+            "subtopics": [
+              "分区的本质与表现：网络断开、拥塞与路由黑洞导致的连通性丧失。",
+              "超时的二义性：慢与死不可区分，以及由此产生的重复执行风险。",
+              "分区下的可用性选择：CP 与 AP 系统在分区时的具体行为差异。",
+              "工程上的超时设置实践：分层超时、抖动与自适应超时的常见做法。"
+            ]
+          },
+          {
+            "id": "06.11",
+            "title": "故障检测器",
+            "introduction": "心跳、Phi Accrual 与租约机制。",
+            "subtopics": [
+              "心跳与超时检测：最简单的故障检测实现及其误报问题。",
+              "Phi Accrual 故障检测器：基于历史延迟分布的自适应怀疑值。",
+              "租约（Lease）机制：有时限的持有权，以及在 leader 选举中的应用。",
+              "检测器的完整性与准确性权衡：最终检测到所有故障 vs 不误判活节点。"
+            ]
+          },
+          {
+            "id": "06.12",
+            "title": "故障域与爆炸半径",
+            "introduction": "进程、机器、机架、可用区、地域的分层故障域设计。",
+            "subtopics": [
+              "故障域层次划分：从进程到地域的常见分层及隔离手段。",
+              "爆炸半径控制：限制故障影响范围的设计原则与实践。",
+              "亲和性与反亲和性部署：副本放置策略对可用性的影响。",
+              "金融系统中的典型故障域案例：撮合引擎、行情网关与权限服务的部署实践。"
+            ]
+          },
+          {
+            "id": "06.13",
+            "title": "物理时钟与时间同步",
+            "introduction": "NTP、PTP、时钟漂移与硬件时间戳。",
+            "subtopics": [
+              "时钟漂移与误差来源：晶振精度、温度与 OS 调度对时间的影响。",
+              "NTP 原理与局限：软件同步的精度上限与金融场景的不足。",
+              "PTP 与硬件时间戳：精密时间协议与网卡硬件辅助。",
+              "金融系统中的时钟要求：MiFID II 等监管对精度与可追溯性的具体要求。"
+            ]
+          },
+          {
+            "id": "06.14",
+            "title": "Lamport 逻辑时钟",
+            "introduction": "happens-before 关系与全序扩展。",
+            "subtopics": [
+              "happens-before 关系：因果先行的形式化定义。",
+              "Lamport 时钟算法：计数器更新与消息携带规则。",
+              "全序扩展与并发事件：如何把偏序扩展为全序，以及并发的判定。",
+              "在日志与调试中的应用：因果日志排序与分布式调试。"
+            ]
+          },
+          {
+            "id": "06.15",
+            "title": "向量时钟与版本向量",
+            "introduction": "并发检测与冲突识别。",
+            "subtopics": [
+              "向量时钟结构与更新规则：每个节点维护的版本向量及其合并。",
+              "并发检测：如何准确判断两个事件是否并发。",
+              "版本向量在复制中的应用：多副本下的冲突检测与解决提示。",
+              "空间开销与裁剪：节点动态变化时的向量膨胀与裁剪策略。"
+            ]
+          },
+          {
+            "id": "06.16",
+            "title": "混合逻辑时钟 HLC",
+            "introduction": "兼顾物理时间可读性与因果顺序。",
+            "subtopics": [
+              "HLC 的动机与结构：物理时间 + 逻辑计数器的组合。",
+              "HLC 更新与比较规则：发送、接收与本地事件的处理。",
+              "与 TrueTime 的对比：不确定性窗口与因果保证的差异。",
+              "在分布式数据库中的落地：CockroachDB 等系统中的实际使用。"
+            ]
+          },
+          {
+            "id": "06.17",
+            "title": "金融合规时间戳",
+            "introduction": "监管对时钟精度与可追溯性的要求（如 MiFID II）及工程落地。",
+            "subtopics": [
+              "监管精度要求概述：微秒级、纳秒级要求与适用业务。",
+              "时间戳的产生与绑定：在网关、撮合、行情路径上的打点位置。",
+              "可追溯与审计链：从原始事件到监管报告的完整时间链路。",
+              "工程落地常见问题：跨主机对齐、闰秒、夏令时与故障场景。"
+            ]
+          },
+          {
+            "id": "06.18",
+            "title": "事件时间、处理时间与水印",
+            "introduction": "流处理中的时间语义与乱序处理基础。",
+            "subtopics": [
+              "事件时间 vs 处理时间：两种时间语义的定义与适用场景。",
+              "水印机制：表示“不会再有更早事件”的进度信号。",
+              "乱序与延迟到达处理：允许的乱序窗口与迟到数据处理策略。",
+              "在金融流计算中的应用：成交统计、风险指标与窗口聚合的时间处理。"
+            ]
+          },
+          {
+            "id": "06.19",
+            "title": "线性一致性",
+            "introduction": "定义、验证方法与代价。",
+            "subtopics": [
+              "线性一致性的形式定义：实时全序与操作的原子外观。",
+              "验证方法与工具：历史记录检查与 Jepsen 类方法。",
+              "实现代价：协调开销与延迟影响。",
+              "金融场景中的必要性判断：哪些操作必须线性一致，哪些可以放宽。"
+            ]
+          },
+          {
+            "id": "06.20",
+            "title": "顺序一致性与因果一致性",
+            "introduction": "在性能与语义之间的折中。",
+            "subtopics": [
+              "顺序一致性定义：所有操作存在一个全局顺序，且符合程序顺序。",
+              "因果一致性定义：仅保证因果关系的操作被有序看到。",
+              "性能与实现复杂度对比：比线性一致更易实现的原因。",
+              "实际系统中的采用情况：哪些存储与中间件提供这些保证。"
+            ]
+          },
+          {
+            "id": "06.21",
+            "title": "最终一致性与 CRDT",
+            "introduction": "无协调收敛的数据结构。",
+            "subtopics": [
+              "最终一致性的含义：在没有更新的情况下最终达成一致。",
+              "CRDT 的基本思想：可交换、可结合的更新操作。",
+              "常见 CRDT 类型：G-Counter、OR-Set、LWW-Register 等。",
+              "在金融中的适用边界：适合计数、集合，不适合资金与订单状态。"
+            ]
+          },
+          {
+            "id": "06.22",
+            "title": "会话保证与客户端中心一致性",
+            "introduction": "读己之写、单调读、因果会话等。",
+            "subtopics": [
+              "读己之写（Read Your Writes）：客户端能读到自己刚写的数据。",
+              "单调读与单调写：不会读到更旧版本的保证。",
+              "写后读与因果会话：会话内因果顺序的维护。",
+              "实现方式与开销：会话粘性、版本向量与额外元数据。"
+            ]
+          },
+          {
+            "id": "06.23",
+            "title": "CAP 与 PACELC",
+            "introduction": "正确理解定理及其对金融系统选型的意义。",
+            "subtopics": [
+              "CAP 定理的准确表述：分区时一致性与可用性的二选一。",
+              "常见误解澄清：并非“三选二”，而是分区下的权衡。",
+              "PACELC 的扩展：无分区时延迟与一致性的额外权衡。",
+              "对金融系统选型的指导：撮合、行情、账务各自的 CAP 选择。"
+            ]
+          },
+          {
+            "id": "06.24",
+            "title": "一致性与延迟的权衡实践",
+            "introduction": "金融热路径上如何选择一致性级别。",
+            "subtopics": [
+              "热路径上的一致性需求：撮合与风控对强一致的刚需程度。",
+              "可放宽一致性的路径：行情展示、统计与非关键查询。",
+              "混合一致性架构：同一系统内不同路径采用不同级别。",
+              "测量与验证方法：如何量化一致性窗口与业务影响。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "07",
+        "title": "数据分布与存储架构",
+        "title_en": "Data Distribution and Storage Architecture",
+        "topics": [
+          {
+            "id": "07.01",
+            "title": "数据分布基础",
+            "title_en": "Data Distribution Fundamentals",
+            "subtopics": [
+              "Data Partitioning",
+              "Horizontal Partitioning",
+              "Vertical Partitioning",
+              "Sharding",
+              "Partition Key",
+              "Hot Partition",
+              "Data Locality"
+            ]
+          },
+          {
+            "id": "07.02",
+            "title": "分片策略",
+            "title_en": "Sharding Strategies",
+            "subtopics": [
+              "Range-Based Sharding",
+              "Hash-Based Sharding",
+              "Directory-Based Sharding",
+              "Consistent Hashing",
+              "Virtual Nodes",
+              "Shard Rebalancing",
+              "Shard Migration",
+              "Hot Key Problem"
+            ]
+          },
+          {
+            "id": "07.03",
+            "title": "数据复制",
+            "title_en": "Data Replication",
+            "subtopics": [
+              "Primary-Replica Architecture",
+              "Leader-Follower Replication",
+              "Multi-Leader Replication",
+              "Leaderless Replication",
+              "Synchronous Replication",
+              "Asynchronous Replication",
+              "Semi-Synchronous Replication",
+              "Replication Lag"
+            ]
+          },
+          {
+            "id": "07.04",
+            "title": "数据库架构",
+            "title_en": "Distributed Database Architecture",
+            "subtopics": [
+              "Distributed SQL",
+              "Distributed NoSQL",
+              "Key-Value Store",
+              "Document Database",
+              "Wide-Column Database",
+              "Graph Database",
+              "Time-Series Database",
+              "NewSQL"
+            ]
+          },
+          {
+            "id": "07.05",
+            "title": "数据一致性与复制冲突",
+            "title_en": "Replication Consistency and Conflict Resolution",
+            "subtopics": [
+              "Replication Conflict",
+              "Last-Write-Wins",
+              "Version Vector",
+              "Conflict-Free Replicated Data Types",
+              "CRDT",
+              "Read Repair",
+              "Anti-Entropy",
+              "Merkle Tree"
+            ]
+          },
+          {
+            "id": "07.06",
+            "title": "分布式存储引擎",
+            "title_en": "Distributed Storage Engines",
+            "introduction": "数据如何分布、存储与分发。",
+            "subtopics": [
+              "Log-Structured Storage",
+              "LSM Tree",
+              "B-Tree",
+              "Write-Ahead Logging",
+              "WAL",
+              "SSTable",
+              "Compaction",
+              "Bloom Filter",
+              "Storage Replication",
+              "B+树与LSM-Tree读写放大",
+              "WAL/检查点与恢复",
+              "内存数据库与事件溯源",
+              "列存与分析型存储"
+            ]
+          },
+          {
+            "id": "07.07",
+            "title": "数据迁移与再平衡",
+            "title_en": "Data Migration and Rebalancing",
+            "subtopics": [
+              "Online Migration",
+              "Offline Migration",
+              "Dual Write",
+              "Change Data Capture",
+              "CDC",
+              "Backfill",
+              "Data Reconciliation",
+              "Zero-Downtime Migration"
+            ]
+          },
+          {
+            "id": "07.08",
+            "title": "主从复制",
+            "introduction": "同步、异步、半同步复制与故障切换。",
+            "subtopics": [
+              "同步复制：强一致但延迟与可用性代价高。",
+              "异步复制：低延迟但存在数据丢失窗口。",
+              "半同步复制：折中方案与确认策略。",
+              "故障切换与数据丢失：提升与切换时的一致性保证。"
+            ]
+          },
+          {
+            "id": "07.09",
+            "title": "多主与无主复制",
+            "introduction": "冲突解决与 Quorum 读写。",
+            "subtopics": [
+              "多主复制的冲突：写冲突的检测与解决策略。",
+              "无主复制与 Quorum：W + R > N 的读写法定人数。",
+              "读修复与反熵：最终一致的收敛机制。",
+              "适用场景判断：何时适合多主/无主，何时应避免。"
+            ]
+          },
+          {
+            "id": "07.10",
+            "title": "复制状态机",
+            "introduction": "确定性状态机 + 复制日志的统一抽象。",
+            "subtopics": [
+              "复制状态机原理：相同输入序列产生相同状态。",
+              "日志复制与提交：从提议到提交的完整流程。",
+              "确定性要求：状态机代码必须避免的非确定性来源。",
+              "与共识算法的关系：Raft/Paxos 如何支撑复制状态机。"
+            ]
+          },
+          {
+            "id": "07.11",
+            "title": "复制延迟与读修复",
+            "introduction": "可见性延迟、读己之写与反熵。",
+            "subtopics": [
+              "复制延迟的来源：网络、磁盘与应用层处理。",
+              "可见性与读己之写：客户端如何感知到最新写入。",
+              "读修复机制：读时发现不一致并触发修复。",
+              "反熵与后台修复：Merkle 树等高效差异检测。"
+            ]
+          },
+          {
+            "id": "07.12",
+            "title": "Hash 分区与 Range 分区",
+            "introduction": "两种方案的取舍。",
+            "subtopics": [
+              "Hash 分区原理与优缺点：均匀分布与范围查询困难。",
+              "Range 分区原理与优缺点：有序与热点风险。",
+              "混合分区策略：Hash + Range 的常见组合。",
+              "金融数据的分区选择：按标的、按账户、按时间的典型做法。"
+            ]
+          },
+          {
+            "id": "07.13",
+            "title": "一致性哈希",
+            "introduction": "虚拟节点与负载均衡。",
+            "subtopics": [
+              "一致性哈希环：节点与数据映射到环上的基本结构。",
+              "虚拟节点：改善负载均衡与节点增减平滑度。",
+              "数据迁移量分析：节点增减时实际迁移的数据比例。",
+              "在缓存与存储中的应用：Memcached、分布式存储中的典型用法。"
+            ]
+          },
+          {
+            "id": "07.14",
+            "title": "再均衡与热点处理",
+            "introduction": "数据迁移、热点拆分与行情热点符号处理。",
+            "subtopics": [
+              "再均衡触发与策略：负载阈值、手动与自动触发。",
+              "在线数据迁移：双写、追赶与切换的无停机方案。",
+              "热点检测与拆分：识别热点分区并进一步拆分。",
+              "行情热点符号的特殊处理：热门标的的独立通道与限流。"
+            ]
+          },
+          {
+            "id": "07.15",
+            "title": "分区键设计与查询模式",
+            "introduction": "访问模式驱动的分区策略与跨分区查询代价。",
+            "subtopics": [
+              "访问模式分析：点查、范围查、聚合的分布特征。",
+              "分区键选择原则：高基、均匀、避免热点的原则。",
+              "跨分区查询的代价：散射聚集与二次排序的开销。",
+              "二次索引与全局索引：本地索引与全局索引的权衡。"
+            ]
+          },
+          {
+            "id": "07.16",
+            "title": "B+ 树与 LSM-Tree",
+            "introduction": "读写放大与适用场景。",
+            "subtopics": [
+              "B+ 树结构与读写特性：页式结构、范围扫描友好。",
+              "LSM-Tree 结构与特性：顺序写、多层压缩与读放大。",
+              "读写放大对比：写放大、读放大与空间放大的量化。",
+              "金融场景选型建议：订单簿、账务、行情历史的不同选择。"
+            ]
+          },
+          {
+            "id": "07.17",
+            "title": "WAL、检查点与恢复",
+            "introduction": "持久化与崩溃恢复的通用套路。",
+            "subtopics": [
+              "WAL 的作用与实现：先写日志再改数据的原子性保证。",
+              "检查点机制：定期将脏页落盘并截断日志。",
+              "崩溃恢复流程：分析、重做与撤销阶段。",
+              "与复制的结合：WAL 作为复制日志的来源。"
+            ]
+          },
+          {
+            "id": "07.18",
+            "title": "内存数据库与事件溯源",
+            "introduction": "以日志重建状态的架构。",
+            "subtopics": [
+              "内存数据库的特点：全内存驻留与持久化策略。",
+              "事件溯源原理：状态 = 事件序列的折叠。",
+              "快照与重放优化：加速恢复的快照点选择。",
+              "在撮合与账务中的应用：确定性重放带来的可审计与可调试。"
+            ]
+          },
+          {
+            "id": "07.19",
+            "title": "列存与分析型存储简介",
+            "introduction": "金融风控与报表场景的存储选择。",
+            "subtopics": [
+              "列存的基本优势：压缩率与向量化执行。",
+              "与行存的对比：OLTP 与 OLAP 的存储适配。",
+              "金融分析场景映射：风险指标、监管报表与历史回测。",
+              "实时与离线的结合：流式写入列存与批处理的协同。"
+            ]
+          },
+          {
+            "id": "07.20",
+            "title": "分区与路由",
+            "introduction": "数据如何分布、存储与分发。",
+            "subtopics": [
+              "Hash与Range分区",
+              "一致性哈希与虚拟节点",
+              "再均衡与行情热点处理",
+              "分区键设计"
+            ]
+          },
+          {
+            "id": "07.21",
+            "title": "缓存与数据分发",
+            "introduction": "数据如何分布、存储与分发。",
+            "subtopics": [
+              "Cache-Aside/Write-Through",
+              "快照加增量分发",
+              "多级缓存与本地副本",
+              "缓存穿透/击穿/雪崩防护"
+            ]
+          },
+          {
+            "id": "07.22",
+            "title": "流处理与复杂事件处理",
+            "introduction": "数据如何分布、存储与分发。",
+            "subtopics": [
+              "流处理窗口",
+              "检查点与精确一次语义",
+              "CEP模式匹配与实时风控",
+              "与消息及状态机集成"
+            ]
+          },
+          {
+            "id": "07.23",
+            "title": "数据存储、分区、缓存与流处理（Data Management）",
+            "title_en": "Data Management",
+            "subtopics": [
+              "SQL",
+              "NoSQL",
+              "Cache",
+              "Distributed Cache",
+              "Read Replica",
+              "Sharding",
+              "Search Engine",
+              "Object Storage",
+              "CDC",
+              "Hash & Range Partitioning",
+              "Consistent Hashing",
+              "Rebalancing & Hotspots",
+              "B+ Tree vs LSM-Tree",
+              "WAL & Checkpointing",
+              "In-Memory DB & Event Sourcing",
+              "Columnar Storage",
+              "Cache-Aside / Write-Through",
+              "Snapshot + Delta",
+              "Multi-Level Cache",
+              "Cache Penetration / Breakdown / Avalanche",
+              "Stream Processing & Windows",
+              "CEP (Complex Event Processing)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "08",
+        "title": "分布式事务与数据一致性",
+        "title_en": "Distributed Transactions and Data Consistency",
+        "topics": [
+          {
+            "id": "08.01",
+            "title": "事务基础",
+            "title_en": "Transaction Fundamentals",
+            "subtopics": [
+              "ACID",
+              "Atomicity",
+              "Consistency",
+              "Isolation",
+              "Durability",
+              "Transaction Isolation Levels",
+              "Dirty Read",
+              "Non-Repeatable Read",
+              "Phantom Read",
+              "Write Skew"
+            ]
+          },
+          {
+            "id": "08.02",
+            "title": "分布式事务问题",
+            "title_en": "Distributed Transaction Problems",
+            "subtopics": [
+              "Cross-Service Transaction",
+              "Atomic Commit",
+              "Partial Commit",
+              "Distributed Deadlock",
+              "Network Failure During Commit",
+              "Transaction Recovery"
+            ]
+          },
+          {
+            "id": "08.03",
+            "title": "两阶段提交",
+            "title_en": "Two-Phase Commit",
+            "subtopics": [
+              "2PC Protocol",
+              "Prepare Phase",
+              "Commit Phase",
+              "Coordinator",
+              "Participant",
+              "Blocking Problem",
+              "Coordinator Failure",
+              "Recovery"
+            ]
+          },
+          {
+            "id": "08.04",
+            "title": "三阶段提交",
+            "title_en": "Three-Phase Commit",
+            "subtopics": [
+              "3PC Protocol",
+              "CanCommit",
+              "PreCommit",
+              "DoCommit",
+              "2PC versus 3PC",
+              "Failure Assumptions"
+            ]
+          },
+          {
+            "id": "08.05",
+            "title": "Saga 模式",
+            "title_en": "Saga Pattern",
+            "subtopics": [
+              "Saga Fundamentals",
+              "Choreography",
+              "Orchestration",
+              "Compensating Transaction",
+              "Saga State Management",
+              "Failure Recovery"
+            ]
+          },
+          {
+            "id": "08.06",
+            "title": "Transactional Outbox",
+            "title_en": "Transactional Outbox Pattern",
+            "subtopics": [
+              "Dual Write Problem",
+              "Outbox Table",
+              "Message Relay",
+              "CDC-Based Outbox",
+              "Idempotent Consumer",
+              "Delivery Guarantees"
+            ]
+          },
+          {
+            "id": "08.07",
+            "title": "其他事务模式",
+            "title_en": "Other Transaction Patterns",
+            "subtopics": [
+              "Try-Confirm-Cancel",
+              "TCC",
+              "Reservation Pattern",
+              "Eventual Consistency",
+              "Compensation",
+              "Workflow-Based Transactions"
+            ]
+          },
+          {
+            "id": "08.08",
+            "title": "2PC 与 3PC",
+            "introduction": "原理、阻塞问题与恢复协议。",
+            "subtopics": [
+              "两阶段提交流程：准备与提交阶段的详细步骤。",
+              "阻塞问题与单点故障：协调者故障导致的阻塞。",
+              "三阶段提交的改进：引入预提交以减少阻塞。",
+              "工程上的使用现状：为何现代系统较少直接使用 2PC/3PC。"
+            ]
+          },
+          {
+            "id": "08.09",
+            "title": "Saga 与 TCC",
+            "introduction": "长事务与补偿式一致性。",
+            "subtopics": [
+              "Saga 模式原理：长事务拆分为本地事务 + 补偿。",
+              "TCC 模式详解：Try-Confirm-Cancel 的三阶段业务语义。",
+              "补偿的幂等与顺序：补偿操作必须满足的条件。",
+              "在金融业务中的映射：转账、下单等场景的 Saga/TCC 设计。"
+            ]
+          },
+          {
+            "id": "08.10",
+            "title": "Percolator 与 Spanner 思路",
+            "introduction": "基于时间戳的全局事务实现。",
+            "subtopics": [
+              "Percolator 的快照隔离：基于时间戳的多版本与锁。",
+              "TrueTime 与外部一致性：不确定性窗口与等待提交。",
+              "Spanner 的全球事务：Paxos 组 + TrueTime 的组合。",
+              "对自建系统的启发：可借鉴的时间戳与锁设计。"
+            ]
+          },
+          {
+            "id": "08.11",
+            "title": "分布式锁与租约",
+            "introduction": "互斥、fencing token、租约续期与死锁风险。",
+            "subtopics": [
+              "互斥锁的基本实现：基于共识或中心化存储的锁。",
+              "Fencing Token：防止旧锁持有者继续写的关键机制。",
+              "租约续期与过期：自动过期与续期失败的处理。",
+              "死锁与活锁风险：多锁获取顺序与超时策略。"
+            ]
+          },
+          {
+            "id": "08.12",
+            "title": "幂等、对账与最终修复",
+            "introduction": "金融场景中事务之外的兜底机制。",
+            "subtopics": [
+              "业务幂等设计：唯一业务键与状态机去重。",
+              "对账流程与差异分类：自动对账与人工介入的边界。",
+              "最终修复策略：补偿、冲正与人工调账。",
+              "不可变日志的支撑作用：审计与修复的数据基础。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "09",
+        "title": "分布式协调与共识算法",
+        "title_en": "Distributed Coordination and Consensus",
+        "topics": [
+          {
+            "id": "09.01",
+            "title": "分布式协调基础",
+            "title_en": "Distributed Coordination Fundamentals",
+            "subtopics": [
+              "Distributed Coordination",
+              "Leader Election",
+              "Membership Management",
+              "Distributed Lock",
+              "Distributed Barrier",
+              "Distributed Semaphore",
+              "Coordination Service"
+            ]
+          },
+          {
+            "id": "09.02",
+            "title": "分布式锁",
+            "title_en": "Distributed Lock",
+            "subtopics": [
+              "Redis Distributed Lock",
+              "ZooKeeper Distributed Lock",
+              "etcd Distributed Lock",
+              "Lease-Based Lock",
+              "Fencing Token",
+              "Lock Expiration",
+              "Lock Renewal",
+              "Split-Brain Problem",
+              "Distributed Lock Correctness"
+            ]
+          },
+          {
+            "id": "09.03",
+            "title": "共识问题",
+            "title_en": "Consensus Problem",
+            "introduction": "问题定义与理论边界。",
+            "subtopics": [
+              "Consensus Fundamentals",
+              "Agreement",
+              "Validity",
+              "Termination",
+              "FLP Impossibility",
+              "Quorum",
+              "Majority Voting",
+              "Fault Tolerance",
+              "共识问题的形式定义：一致性、合法性与终止性。",
+              "FLP 不可能性证明要点：异步系统中确定性共识的不可能。",
+              "绕过 FLP 的现实路径：部分同步、随机化与故障检测器。",
+              "对工程实践的启示：为什么需要超时与 leader。"
+            ]
+          },
+          {
+            "id": "09.04",
+            "title": "Paxos",
+            "title_en": "Paxos Algorithm",
+            "introduction": "基本 Paxos、Multi-Paxos 及其工程难点。",
+            "subtopics": [
+              "Basic Paxos",
+              "Proposer",
+              "Acceptor",
+              "Learner",
+              "Prepare",
+              "Promise",
+              "Accept",
+              "Multi-Paxos",
+              "Leader Optimization",
+              "基本 Paxos 角色与阶段：Proposer、Acceptor、Learner 与两阶段。",
+              "Multi-Paxos 的优化：稳定 leader 下的单轮提交。",
+              "工程实现难点：活锁、成员变更与日志管理。",
+              "与 Raft 的对比：可理解性与工程友好度的差异。"
+            ]
+          },
+          {
+            "id": "09.05",
+            "title": "Raft",
+            "title_en": "Raft Consensus Algorithm",
+            "introduction": "选举、日志复制与安全性论证。",
+            "subtopics": [
+              "Raft Fundamentals",
+              "Leader Election",
+              "Log Replication",
+              "Safety",
+              "Term",
+              "Commit Index",
+              "Log Matching Property",
+              "Membership Changes",
+              "Snapshotting",
+              "Log Compaction",
+              "Leader 选举：任期、投票与选举超时。",
+              "日志复制：AppendEntries 与提交规则。",
+              "安全性论证：Leader 完整性与状态机安全。",
+              "常见实现陷阱：日志匹配、提交限制与配置变更。",
+              "模块解耦",
+              "日志存储与WAL/fsync",
+              "状态机与快照",
+              "确定性测试与故障注入",
+              "批处理与流水线优化"
+            ]
+          },
+          {
+            "id": "09.06",
+            "title": "其他共识算法",
+            "title_en": "Other Consensus Algorithms",
+            "introduction": "分布式系统最核心的理论与实现。",
+            "subtopics": [
+              "Viewstamped Replication",
+              "Zab Protocol",
+              "PBFT",
+              "HotStuff",
+              "BFT Consensus",
+              "Proof of Work Overview",
+              "Proof of Stake Overview",
+              "FLP不可能性",
+              "Paxos与Multi-Paxos",
+              "Raft详解",
+              "成员变更与快照",
+              "拜占庭容错简介",
+              "共识在金融中的使用边界"
+            ]
+          },
+          {
+            "id": "09.07",
+            "title": "分布式配置与协调服务",
+            "title_en": "Coordination Services",
+            "subtopics": [
+              "ZooKeeper Architecture",
+              "etcd Architecture",
+              "Consul Architecture",
+              "Watch Mechanism",
+              "Lease",
+              "Distributed Configuration",
+              "Service Membership"
+            ]
+          },
+          {
+            "id": "09.08",
+            "title": "成员变更与快照",
+            "introduction": "联合共识、单步变更与日志压缩。",
+            "subtopics": [
+              "联合共识（Joint Consensus）：两阶段成员变更的安全方式。",
+              "单步成员变更：更简单但需额外约束的方案。",
+              "快照与日志压缩：安装快照与截断旧日志。",
+              "变更过程中的可用性：如何最小化变更窗口的影响。"
+            ]
+          },
+          {
+            "id": "09.09",
+            "title": "拜占庭容错简介",
+            "introduction": "PBFT 与现代 BFT 协议的适用场景。",
+            "subtopics": [
+              "拜占庭故障模型回顾：任意行为与恶意节点的假设。",
+              "PBFT 基本流程：三阶段提交与视图切换。",
+              "现代 BFT 协议概览：HotStuff、Tendermint 等改进方向。",
+              "金融系统中的适用性：高开销与信任模型限制了使用范围。"
+            ]
+          },
+          {
+            "id": "09.10",
+            "title": "共识在金融系统中的使用边界",
+            "introduction": "何时用共识、何时用定序器或主备。",
+            "subtopics": [
+              "需要共识的场景：配置、元数据与强一致关键路径。",
+              "定序器模式的替代：单点定序 + 多副本状态机的高效方案。",
+              "主备在低延迟路径的地位：简单可靠且延迟更优的常见选择。",
+              "混合架构实践：不同组件采用不同协调机制的组合。"
+            ]
+          },
+          {
+            "id": "09.11",
+            "title": "模块划分与接口设计",
+            "introduction": "将网络、存储、定时器与状态机解耦。",
+            "subtopics": [
+              "核心模块划分：Raft 核心、网络、存储、定时器、状态机。",
+              "接口抽象与依赖倒置：便于测试与替换的接口设计。",
+              "消息与日志条目定义：RPC 消息与 LogEntry 的序列化友好结构。",
+              "配置与成员管理接口：动态成员变更的对外接口。"
+            ]
+          },
+          {
+            "id": "09.12",
+            "title": "日志存储与 WAL",
+            "introduction": "追加写、fsync 策略与崩溃恢复。",
+            "subtopics": [
+              "日志条目的持久化格式：追加写友好的二进制布局。",
+              "fsync 策略与延迟：每次提交 vs 批量 vs 组提交。",
+              "崩溃恢复流程：从 WAL 与快照重建内存状态。",
+              "存储引擎选型考虑：自研 vs RocksDB 等现成引擎。"
+            ]
+          },
+          {
+            "id": "09.13",
+            "title": "状态机与快照",
+            "introduction": "应用层接口与快照传输。",
+            "subtopics": [
+              "状态机接口设计：Apply、Snapshot、Restore 的抽象。",
+              "快照生成与安装：触发条件、分块传输与一致性。",
+              "与业务状态的集成：KV、订单簿等具体状态机示例。",
+              "快照与日志截断的协调：保证可恢复的截断点选择。"
+            ]
+          },
+          {
+            "id": "09.14",
+            "title": "确定性测试与故障注入",
+            "introduction": "模拟时钟与网络，复现并发与故障场景。",
+            "subtopics": [
+              "模拟时钟与定时器：可控时间推进的测试基础设施。",
+              "网络分区与消息延迟模拟：丢包、乱序、延迟与分区的注入。",
+              "确定性调度与重放：相同种子产生相同执行轨迹。",
+              "故障场景覆盖清单：选举、日志分歧、成员变更等关键场景。"
+            ]
+          },
+          {
+            "id": "09.15",
+            "title": "性能优化与批处理",
+            "introduction": "批量追加、流水线与网络合并。",
+            "subtopics": [
+              "日志批处理与组提交：合并多次追加与 fsync。",
+              "流水线复制：未确认前继续发送后续条目。",
+              "网络消息合并：减少小包与系统调用。",
+              "性能基线与回归测试：建立可对比的性能指标与自动化检测。"
+            ]
+          },
+          {
+            "id": "09.16",
+            "title": "一致性模型",
+            "introduction": "分布式系统最核心的理论与实现。",
+            "subtopics": [
+              "线性一致性",
+              "顺序/因果一致性",
+              "最终一致性与CRDT",
+              "会话保证",
+              "CAP与PACELC",
+              "金融热路径一致性与延迟权衡"
+            ]
+          },
+          {
+            "id": "09.17",
+            "title": "数据复制",
+            "introduction": "分布式系统最核心的理论与实现。",
+            "subtopics": [
+              "主从/多主/无主复制",
+              "复制状态机",
+              "复制延迟与读修复"
+            ]
+          },
+          {
+            "id": "09.18",
+            "title": "分布式事务与协调",
+            "introduction": "分布式系统最核心的理论与实现。",
+            "subtopics": [
+              "2PC与3PC",
+              "Saga与TCC",
+              "Percolator与Spanner",
+              "分布式锁与租约/fencing token",
+              "幂等/对账与最终修复"
+            ]
+          },
+          {
+            "id": "09.19",
+            "title": "分布式一致性、共识与分布式事务（Distributed Systems）",
+            "title_en": "Distributed Systems",
+            "subtopics": [
+              "Consistency (Linearizability / Sequential / Causal / Eventual / CRDT / Client-Centric)",
+              "Consensus",
+              "CAP",
+              "PACELC",
+              "Replication (Leader-Follower / Multi-Leader / Leaderless / Replicated State Machine / Lag & Read Repair)",
+              "FLP Impossibility",
+              "Paxos & Multi-Paxos",
+              "Raft & C++ Raft Implementation",
+              "Byzantine Fault Tolerance (BFT)",
+              "2PC & 3PC",
+              "Saga & TCC",
+              "Percolator & Spanner",
+              "Leader Election",
+              "Distributed Lock & Fencing Token",
+              "Idempotency Manager & Reconciliation"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "10",
+        "title": "消息队列与事件驱动架构",
+        "title_en": "Message Queues and Event-Driven Architecture",
+        "topics": [
+          {
+            "id": "10.01",
+            "title": "消息队列基础",
+            "title_en": "Message Queue Fundamentals",
+            "subtopics": [
+              "Message Queue",
+              "Producer",
+              "Consumer",
+              "Broker",
+              "Topic",
+              "Partition",
+              "Consumer Group",
+              "Message Ordering"
+            ]
+          },
+          {
+            "id": "10.02",
+            "title": "消息投递语义",
+            "title_en": "Message Delivery Semantics",
+            "subtopics": [
+              "At-Most-Once",
+              "At-Least-Once",
+              "Exactly-Once Semantics",
+              "Duplicate Delivery",
+              "Message Acknowledgment",
+              "Offset Management",
+              "Idempotent Processing"
+            ]
+          },
+          {
+            "id": "10.03",
+            "title": "消息可靠性",
+            "title_en": "Message Reliability",
+            "subtopics": [
+              "Message Persistence",
+              "Replication",
+              "Message Retry",
+              "Dead Letter Queue",
+              "DLQ",
+              "Poison Message",
+              "Message Ordering Guarantee",
+              "Consumer Recovery"
+            ]
+          },
+          {
+            "id": "10.04",
+            "title": "Kafka 架构",
+            "title_en": "Apache Kafka Architecture",
+            "subtopics": [
+              "Kafka Broker",
+              "Partition Leader",
+              "Replica",
+              "ISR",
+              "Producer Acknowledgment",
+              "Consumer Offset",
+              "Consumer Rebalance",
+              "Log Retention",
+              "Kafka Transactions"
+            ]
+          },
+          {
+            "id": "10.05",
+            "title": "事件驱动架构",
+            "title_en": "Event-Driven Architecture",
+            "subtopics": [
+              "Event-Driven Design",
+              "Event Notification",
+              "Event-Carried State Transfer",
+              "Event Sourcing",
+              "CQRS",
+              "Domain Events",
+              "Event Schema Evolution"
+            ]
+          },
+          {
+            "id": "10.06",
+            "title": "流处理",
+            "title_en": "Stream Processing",
+            "subtopics": [
+              "Stream Processing",
+              "Windowing",
+              "Event Time",
+              "Processing Time",
+              "Watermark",
+              "Late Arrival",
+              "Stateful Processing",
+              "Stream Joins",
+              "Apache Flink",
+              "Kafka Streams"
+            ]
+          },
+          {
+            "id": "10.07",
+            "title": "消息模型",
+            "introduction": "队列、主题、流与日志的区别。",
+            "subtopics": [
+              "点对点队列模型：竞争消费者与负载分担。",
+              "发布订阅主题模型：一对多广播与订阅过滤。",
+              "日志与流抽象：以追加日志为核心的统一模型。",
+              "模型选择的业务映射：订单、行情、审计等场景的匹配。"
+            ]
+          },
+          {
+            "id": "10.08",
+            "title": "Kafka 与日志抽象",
+            "introduction": "分区日志作为系统的“事实来源”。",
+            "subtopics": [
+              "分区与副本机制：Kafka 分区的并行与容错基础。",
+              "生产者与消费者语义：确认机制、消费位移与重平衡。",
+              "日志作为事实来源：事件溯源与状态重建的基础。",
+              "在金融系统中的使用边界：何时用 Kafka，何时用更低延迟的方案。"
+            ]
+          },
+          {
+            "id": "10.09",
+            "title": "投递语义与顺序保证",
+            "introduction": "有序、去重、重放与消费位点管理。",
+            "subtopics": [
+              "至少一次与至多一次：两种基本语义的实现与代价。",
+              "顺序保证的粒度：分区内有序 vs 全局有序的代价。",
+              "消费位点与重放：位移提交策略与历史重放能力。",
+              "端到端去重：业务层与中间件层的去重协作。"
+            ]
+          },
+          {
+            "id": "10.10",
+            "title": "低延迟组播与 Aeron",
+            "introduction": "UDP 组播、可靠单播/组播与 Aeron 的设计思想。",
+            "subtopics": [
+              "Aeron 核心设计思想：介质（Media Driver）与发布/订阅抽象。",
+              "可靠传输机制：NAK、重传与流量控制。",
+              "与传统消息中间件的对比：延迟、吞吐与功能完整性的权衡。",
+              "在行情与订单路径的适用性：哪些路径适合引入 Aeron 类方案。"
+            ]
+          },
+          {
+            "id": "10.11",
+            "title": "背压与流量整形在消息层的实现",
+            "introduction": "生产者限速、消费者拉取与信用机制。",
+            "subtopics": [
+              "推模式与拉模式：两种模式下背压的自然程度。",
+              "信用（Credit）机制：消费者主动授予发送额度。",
+              "生产者限速策略：基于队列深度或延迟的反馈控制。",
+              "金融场景中的流量整形：开盘尖峰与突发行情的平滑处理。"
+            ]
+          },
+          {
+            "id": "10.12",
+            "title": "流处理模型与窗口",
+            "introduction": "事件时间、处理时间、滚动/滑动/会话窗口。",
+            "subtopics": [
+              "无界流与有界批：流处理与批处理的统一视角。",
+              "窗口类型详解：滚动、滑动、会话与全局窗口。",
+              "触发器与清理：何时输出结果与状态清理。",
+              "金融窗口计算示例：成交量、VWAP、波动率的窗口实现。"
+            ]
+          },
+          {
+            "id": "10.13",
+            "title": "状态管理与精确一次语义",
+            "introduction": "检查点、两阶段提交与端到端语义。",
+            "subtopics": [
+              "状态后端与检查点：本地状态与分布式快照。",
+              "端到端精确一次：源、计算、汇的协同保证。",
+              "两阶段提交在流中的应用：与外部系统交互时的原子性。",
+              "性能与语义的权衡：精确一次的代价与近似方案。"
+            ]
+          },
+          {
+            "id": "10.14",
+            "title": "复杂事件处理 CEP 简介",
+            "introduction": "模式匹配与实时风控规则引擎。",
+            "subtopics": [
+              "CEP 的核心概念：事件模式、序列与时间约束。",
+              "规则引擎与模式匹配：从规则到可执行自动机的编译。",
+              "实时风控中的应用：异常交易模式的实时检测。",
+              "与流处理框架的集成：在 Flink 等框架上的 CEP 实现。"
+            ]
+          },
+          {
+            "id": "10.15",
+            "title": "与消息系统、状态机的集成",
+            "introduction": "从日志到物化视图的闭环。",
+            "subtopics": [
+              "以日志为中心的架构：消息队列作为事实来源。",
+              "物化视图的维护：从事件流持续更新查询视图。",
+              "与复制状态机的协同：确定性状态机消费事件流。",
+              "端到端延迟与一致性：从写入到可查询的完整路径分析。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "11",
+        "title": "微服务与服务治理",
+        "title_en": "Microservices and Service Governance",
+        "topics": [
+          {
+            "id": "11.01",
+            "title": "微服务架构基础",
+            "title_en": "Microservices Fundamentals",
+            "subtopics": [
+              "Monolithic Architecture",
+              "Microservices Architecture",
+              "Service Decomposition",
+              "Bounded Context",
+              "Domain-Driven Design",
+              "Service Ownership",
+              "Independent Deployment"
+            ]
+          },
+          {
+            "id": "11.02",
+            "title": "服务发现",
+            "title_en": "Service Discovery",
+            "subtopics": [
+              "Client-Side Discovery",
+              "Server-Side Discovery",
+              "Service Registry",
+              "Health Check",
+              "Heartbeat",
+              "Service Registration",
+              "Service Deregistration"
+            ]
+          },
+          {
+            "id": "11.03",
+            "title": "负载均衡",
+            "title_en": "Load Balancing",
+            "subtopics": [
+              "Round Robin",
+              "Weighted Round Robin",
+              "Least Connections",
+              "Random",
+              "Consistent Hashing",
+              "Rendezvous Hashing",
+              "Latency-Aware Routing",
+              "Locality-Aware Routing",
+              "Layer 4 Load Balancing",
+              "Layer 7 Load Balancing"
+            ]
+          },
+          {
+            "id": "11.04",
+            "title": "API Gateway",
+            "title_en": "API Gateway",
+            "subtopics": [
+              "Gateway Architecture",
+              "Request Routing",
+              "Authentication",
+              "Authorization",
+              "Rate Limiting",
+              "Request Aggregation",
+              "Protocol Translation",
+              "Gateway High Availability"
+            ]
+          },
+          {
+            "id": "11.05",
+            "title": "服务网格",
+            "title_en": "Service Mesh",
+            "subtopics": [
+              "Service Mesh Architecture",
+              "Data Plane",
+              "Control Plane",
+              "Sidecar Proxy",
+              "Envoy",
+              "Istio",
+              "Traffic Routing",
+              "mTLS",
+              "Observability"
+            ]
+          },
+          {
+            "id": "11.06",
+            "title": "服务版本管理",
+            "title_en": "Service Versioning",
+            "subtopics": [
+              "API Versioning",
+              "Backward Compatibility",
+              "Forward Compatibility",
+              "Rolling Upgrade",
+              "Canary Release",
+              "Blue-Green Deployment",
+              "Feature Flag"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "12",
+        "title": "缓存架构与缓存工程",
+        "title_en": "Caching Architecture and Engineering",
+        "topics": [
+          {
+            "id": "12.01",
+            "title": "缓存基础",
+            "title_en": "Caching Fundamentals",
+            "subtopics": [
+              "Why Caching",
+              "Cache Hit",
+              "Cache Miss",
+              "Hit Ratio",
+              "Cache Locality",
+              "Temporal Locality",
+              "Spatial Locality",
+              "Cache Hierarchy"
+            ]
+          },
+          {
+            "id": "12.02",
+            "title": "缓存架构",
+            "title_en": "Cache Architecture",
+            "subtopics": [
+              "Client-Side Cache",
+              "Thread-Local Cache",
+              "Process-Level Cache",
+              "Shared Cache",
+              "Distributed Cache",
+              "Hybrid Cache",
+              "Sharded Cache",
+              "Cache-aside",
+              "Read-through Cache",
+              "Write-through Cache",
+              "Write-behind Cache"
+            ]
+          },
+          {
+            "id": "12.03",
+            "title": "缓存淘汰策略",
+            "title_en": "Cache Eviction Policies",
+            "subtopics": [
+              "LRU",
+              "LFU",
+              "FIFO",
+              "Random Replacement",
+              "ARC",
+              "CLOCK",
+              "Segmented LRU",
+              "Eviction Cost"
+            ]
+          },
+          {
+            "id": "12.04",
+            "title": "缓存过期机制",
+            "title_en": "Cache Expiration",
+            "subtopics": [
+              "TTL",
+              "Time To Live",
+              "Expiration Time",
+              "Lazy Expiration",
+              "Active Expiration",
+              "TTL Jitter",
+              "Refresh-Ahead",
+              "Sliding Expiration",
+              "Absolute Expiration"
+            ]
+          },
+          {
+            "id": "12.05",
+            "title": "缓存一致性",
+            "title_en": "Cache Consistency",
+            "introduction": "Cache-Aside、Write-Through 与失效传播。",
+            "subtopics": [
+              "Cache Invalidation",
+              "Cache Invalidation Strategies",
+              "Cache Coherence",
+              "Stale Data",
+              "Version Number",
+              "Generation Counter",
+              "Write Invalidation",
+              "Cache-Database Consistency",
+              "Cache Synchronization",
+              "Cache-Aside 模式：应用负责读写缓存与数据库。",
+              "Write-Through 与 Write-Behind：写路径上的一致性与性能权衡。",
+              "失效传播机制：主动失效、TTL 与版本号。",
+              "金融数据的一致性要求：权限、参考数据与行情的不同要求。"
+            ]
+          },
+          {
+            "id": "12.06",
+            "title": "缓存常见问题",
+            "title_en": "Common Cache Problems",
+            "subtopics": [
+              "Cache Penetration",
+              "Cache Breakdown",
+              "Cache Stampede",
+              "Cache Avalanche",
+              "Hot Key",
+              "Cold Start",
+              "Cache Pollution",
+              "Cache Thundering Herd"
+            ]
+          },
+          {
+            "id": "12.07",
+            "title": "缓存优化技术",
+            "title_en": "Cache Optimization",
+            "subtopics": [
+              "Request Coalescing",
+              "Singleflight",
+              "Cache Warming",
+              "Cache Preloading",
+              "Probabilistic Early Expiration",
+              "Negative Caching",
+              "Bloom Filter",
+              "Local Cache",
+              "Cache Compression"
+            ]
+          },
+          {
+            "id": "12.08",
+            "title": "缓存系统实践",
+            "title_en": "Cache System Implementation",
+            "subtopics": [
+              "Redis Cache",
+              "In-Memory Cache",
+              "Distributed Cache",
+              "Sharded Cache Implementation",
+              "Concurrent Cache",
+              "Cache Benchmarking",
+              "Cache Monitoring"
+            ]
+          },
+          {
+            "id": "12.09",
+            "title": "快照加增量分发",
+            "introduction": "行情与参考数据常用的订阅模式。",
+            "subtopics": [
+              "快照的生成与版本：全量状态的周期性导出。",
+              "增量流的设计：变更事件的顺序与完整性。",
+              "订阅端重建流程：先快照后追增量的标准流程。",
+              "缺口检测与恢复：序列号连续性检查与重传请求。"
+            ]
+          },
+          {
+            "id": "12.10",
+            "title": "多级缓存与本地副本",
+            "introduction": "进程内、共享内存与远程缓存的组合。",
+            "subtopics": [
+              "进程内缓存：最低延迟但一致性最难维护。",
+              "共享内存缓存：同机多进程的高效共享。",
+              "远程分布式缓存：Redis 等集中式缓存的定位。",
+              "多级协作策略：命中路径与失效路径的设计。"
+            ]
+          },
+          {
+            "id": "12.11",
+            "title": "缓存穿透、击穿与雪崩的系统级防护",
+            "introduction": "布隆过滤器、互斥锁、永不过期与随机过期。",
+            "subtopics": [
+              "缓存穿透防护：布隆过滤器与空值缓存。",
+              "缓存击穿防护：热点 key 的互斥重建。",
+              "缓存雪崩防护：随机过期与多级降级。",
+              "综合防护架构：多层防护的组合与监控。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "13",
+        "title": "高并发与流量治理",
+        "title_en": "High Concurrency and Traffic Management",
+        "topics": [
+          {
+            "id": "13.01",
+            "title": "高并发基础",
+            "title_en": "High-Concurrency Fundamentals",
+            "subtopics": [
+              "Concurrency",
+              "Parallelism",
+              "Throughput",
+              "Latency",
+              "Response Time",
+              "Queueing Theory",
+              "Little's Law",
+              "Amdahl's Law",
+              "Bottleneck Analysis"
+            ]
+          },
+          {
+            "id": "13.02",
+            "title": "限流",
+            "title_en": "Rate Limiting",
+            "subtopics": [
+              "Rate Limiting Fundamentals",
+              "Fixed Window Counter",
+              "Sliding Window Log",
+              "Sliding Window Counter",
+              "Token Bucket",
+              "Leaky Bucket",
+              "Global Rate Limiting",
+              "Distributed Rate Limiting",
+              "Per-User Rate Limiting",
+              "Per-IP Rate Limiting"
+            ]
+          },
+          {
+            "id": "13.03",
+            "title": "背压",
+            "title_en": "Backpressure",
+            "subtopics": [
+              "Backpressure Fundamentals",
+              "Producer-Consumer Rate Mismatch",
+              "Bounded Queue",
+              "Unbounded Queue",
+              "Flow Control",
+              "Reactive Streams",
+              "Demand Signaling",
+              "Queue Saturation"
+            ]
+          },
+          {
+            "id": "13.04",
+            "title": "负载卸载",
+            "title_en": "Load Shedding",
+            "subtopics": [
+              "Load Shedding Fundamentals",
+              "Priority-Based Shedding",
+              "Adaptive Load Shedding",
+              "Early Rejection",
+              "Overload Protection",
+              "Admission Control"
+            ]
+          },
+          {
+            "id": "13.05",
+            "title": "请求排队与调度",
+            "title_en": "Request Queuing and Scheduling",
+            "subtopics": [
+              "Request Queue",
+              "Bounded Queue",
+              "Queue Discipline",
+              "FIFO",
+              "Priority Queue",
+              "Fair Scheduling",
+              "Work Stealing",
+              "Queueing Delay",
+              "Queue Overflow"
+            ]
+          },
+          {
+            "id": "13.06",
+            "title": "并发控制",
+            "title_en": "Concurrency Control",
+            "subtopics": [
+              "Concurrency Limit",
+              "Semaphore",
+              "Bulkhead Isolation",
+              "Thread Pool",
+              "Connection Pool",
+              "Resource Pool",
+              "Workload Isolation",
+              "Adaptive Concurrency"
+            ]
+          },
+          {
+            "id": "13.07",
+            "title": "请求合并与去重",
+            "title_en": "Request Coalescing and Deduplication",
+            "subtopics": [
+              "Request Coalescing",
+              "Singleflight",
+              "Duplicate Request Suppression",
+              "In-Flight Request Deduplication",
+              "Idempotency Key",
+              "Concurrent Request Collapsing"
+            ]
+          },
+          {
+            "id": "13.08",
+            "title": "热点与流量倾斜",
+            "title_en": "Hotspots and Traffic Skew",
+            "subtopics": [
+              "Hot Key",
+              "Hot Partition",
+              "Traffic Skew",
+              "Load Distribution",
+              "Request Replication",
+              "Hotspot Mitigation"
+            ]
+          },
+          {
+            "id": "13.09",
+            "title": "排队论基础",
+            "introduction": "利特尔法则与利用率-延迟曲线。",
+            "subtopics": [
+              "利特尔法则：L = λW 的直观理解与应用。",
+              "利用率与延迟关系：接近满负载时延迟的急剧上升。",
+              "多级队列与优先级：区分关键与非关键流量。",
+              "对系统设计的启示：预留容量与主动限流的必要性。"
+            ]
+          },
+          {
+            "id": "13.10",
+            "title": "限流、熔断与降级",
+            "introduction": "常见算法与参数选择。",
+            "subtopics": [
+              "限流算法对比：令牌桶、漏桶、固定/滑动窗口。",
+              "熔断器设计细节：失败率阈值、半开探测与恢复。",
+              "降级策略层次：功能降级、数据降级与拒绝服务。",
+              "参数调优与监控：如何根据实际流量调整参数。"
+            ]
+          },
+          {
+            "id": "13.11",
+            "title": "负载均衡",
+            "introduction": "一致性哈希、P2C 与会话保持。",
+            "subtopics": [
+              "负载均衡算法回顾：轮询、加权、最少连接、一致性哈希。",
+              "P2C 的优势：在动态负载下的优秀表现。",
+              "会话保持的实现：源地址哈希与 cookie 粘性。",
+              "健康检查与摘除：快速发现并隔离故障节点。"
+            ]
+          },
+          {
+            "id": "13.12",
+            "title": "过载保护与自适应策略",
+            "introduction": "基于延迟或队列长度的动态限流。",
+            "subtopics": [
+              "基于队列长度的反馈：当队列超过阈值时主动限流。",
+              "基于延迟的自适应：目标延迟驱动的动态调整。",
+              "客户端与服务端协同：服务端背压信号向客户端传播。",
+              "过载下的优雅降级：保证核心功能在极端压力下仍可用。"
+            ]
+          },
+          {
+            "id": "13.13",
+            "title": "流量管理与接入控制（Traffic Management）",
+            "title_en": "Traffic Management",
+            "subtopics": [
+              "Load Balancer",
+              "API Gateway",
+              "Throttler",
+              "Rate Limiter",
+              "Token Bucket",
+              "Leaky Bucket",
+              "Fixed Window",
+              "Sliding Window",
+              "Consistent Hashing",
+              "P2C",
+              "Circuit Breaker",
+              "Retry",
+              "Timeout",
+              "Bulkhead",
+              "Graceful Degradation",
+              "Backpressure & Flow Control"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "14",
+        "title": "可靠性工程与容错设计",
+        "title_en": "Reliability Engineering and Fault Tolerance",
+        "topics": [
+          {
+            "id": "14.01",
+            "title": "可靠性基础",
+            "title_en": "Reliability Fundamentals",
+            "subtopics": [
+              "Reliability",
+              "Availability",
+              "Durability",
+              "Resilience",
+              "Fault Tolerance",
+              "Single Point of Failure",
+              "Redundancy",
+              "Failure Domain"
+            ]
+          },
+          {
+            "id": "14.02",
+            "title": "超时机制",
+            "title_en": "Timeout Management",
+            "subtopics": [
+              "Connection Timeout",
+              "Request Timeout",
+              "Read Timeout",
+              "Write Timeout",
+              "End-to-End Deadline",
+              "Deadline Propagation",
+              "Timeout Budget",
+              "Timeout Selection"
+            ]
+          },
+          {
+            "id": "14.03",
+            "title": "重试机制",
+            "title_en": "Retry Strategies",
+            "subtopics": [
+              "Retry Fundamentals",
+              "Immediate Retry",
+              "Fixed Delay Retry",
+              "Exponential Backoff",
+              "Exponential Backoff with Jitter",
+              "Retry Budget",
+              "Retry Storm",
+              "Retry Amplification",
+              "Idempotent Retry"
+            ]
+          },
+          {
+            "id": "14.04",
+            "title": "熔断器",
+            "title_en": "Circuit Breaker",
+            "subtopics": [
+              "Circuit Breaker Fundamentals",
+              "Closed State",
+              "Open State",
+              "Half-Open State",
+              "Failure Threshold",
+              "Recovery Timeout",
+              "Slow Call Detection",
+              "Fallback",
+              "Circuit Breaker Metrics"
+            ]
+          },
+          {
+            "id": "14.05",
+            "title": "舱壁隔离",
+            "title_en": "Bulkhead Pattern",
+            "subtopics": [
+              "Bulkhead Fundamentals",
+              "Thread Pool Isolation",
+              "Connection Pool Isolation",
+              "Resource Isolation",
+              "Tenant Isolation",
+              "Failure Containment"
+            ]
+          },
+          {
+            "id": "14.06",
+            "title": "降级与故障隔离",
+            "title_en": "Graceful Degradation and Fault Isolation",
+            "subtopics": [
+              "Graceful Degradation",
+              "Fallback Strategy",
+              "Fail-Fast",
+              "Fail-Safe",
+              "Fault Containment",
+              "Dependency Isolation",
+              "Partial Service Degradation"
+            ]
+          },
+          {
+            "id": "14.07",
+            "title": "故障恢复",
+            "title_en": "Failure Recovery",
+            "subtopics": [
+              "Automatic Recovery",
+              "Leader Failover",
+              "Replica Promotion",
+              "Checkpoint",
+              "Recovery Point Objective",
+              "Recovery Time Objective",
+              "RPO",
+              "RTO",
+              "Disaster Recovery"
+            ]
+          },
+          {
+            "id": "14.08",
+            "title": "混沌工程",
+            "title_en": "Chaos Engineering",
+            "introduction": "故障注入的方法与边界。",
+            "subtopics": [
+              "Chaos Engineering Fundamentals",
+              "Failure Injection",
+              "Network Partition Testing",
+              "Latency Injection",
+              "Process Termination",
+              "Dependency Failure",
+              "Game Day",
+              "Steady-State Hypothesis",
+              "混沌工程原则：假设、实验、观察与改进。",
+              "故障注入类型：网络、进程、资源与时钟故障。",
+              "在生产环境的边界：安全实验与爆炸半径控制。",
+              "与确定性架构的结合：在可重放系统中更安全地注入故障。"
+            ]
+          },
+          {
+            "id": "14.09",
+            "title": "故障域与多活架构",
+            "introduction": "同城、异地与多活的取舍。",
+            "subtopics": [
+              "故障域分层回顾：进程到地域的隔离层次。",
+              "同城多活：低延迟同步与快速切换。",
+              "异地多活挑战：延迟与一致性的根本矛盾。",
+              "架构选型决策树：根据 RTO/RPO 与成本选择架构。"
+            ]
+          },
+          {
+            "id": "14.10",
+            "title": "灾备演练与恢复目标",
+            "introduction": "RTO/RPO 与演练流程。",
+            "subtopics": [
+              "RTO 与 RPO 定义：恢复时间与数据丢失目标。",
+              "演练类型与频率：桌面推演、部分演练与全量切换。",
+              "演练流程与记录：准备、执行、复盘的标准化。",
+              "演练发现问题的闭环：从发现到修复的跟踪。"
+            ]
+          },
+          {
+            "id": "14.11",
+            "title": "故障演练在确定性架构中的实践",
+            "introduction": "如何安全地注入故障并验证恢复。",
+            "subtopics": [
+              "确定性环境下的故障注入：可精确复现的故障场景。",
+              "恢复正确性验证：状态比对与业务结果检查。",
+              "演练自动化：将故障演练纳入 CI/CD。",
+              "经验沉淀与知识库：故障模式与应对的文档化。"
+            ]
+          },
+          {
+            "id": "14.12",
+            "title": "可观测性",
+            "introduction": "把系统做到可运维、可验证。",
+            "subtopics": [
+              "日志/指标/追踪与OpenTelemetry",
+              "HdrHistogram延迟直方图与采样",
+              "基于SLO的告警",
+              "低延迟系统追踪落地"
+            ]
+          },
+          {
+            "id": "14.13",
+            "title": "容错与容灾",
+            "introduction": "把系统做到可运维、可验证。",
+            "subtopics": [
+              "故障域与多活架构",
+              "RTO/RPO与灾备演练",
+              "混沌工程",
+              "确定性架构故障演练"
+            ]
+          },
+          {
+            "id": "14.14",
+            "title": "测试与形式化验证",
+            "introduction": "把系统做到可运维、可验证。",
+            "subtopics": [
+              "确定性模拟测试",
+              "Jepsen与线性一致性检查",
+              "TLA+模型检验",
+              "并发属性测试与模糊测试"
+            ]
+          },
+          {
+            "id": "14.15",
+            "title": "综合项目",
+            "title_en": "Fault Tolerance",
+            "introduction": "把系统做到可运维、可验证。",
+            "subtopics": [
+              "项目一：基于Raft的分布式KV；项目二：带复制的订单簿服务；项目三：Entitlement权限服务；项目四可选：端到端迷你交易链路",
+              "Circuit Breaker",
+              "Retry",
+              "Timeout",
+              "Bulkhead",
+              "Failover",
+              "Health Checker",
+              "Failure Domains & Multi-Active DR",
+              "RTO / RPO & DR Drills",
+              "Chaos Engineering",
+              "Deterministic Simulation Testing",
+              "Jepsen & Linearizability Checkers",
+              "TLA+ Model Checking",
+              "Property & Fuzz Testing",
+              "Capstone Projects (Raft KV, Replicated OrderBook, Entitlement Service, Mini Trading Pipeline)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "15",
+        "title": "C++ 高并发与低延迟底层机制",
+        "title_en": "C++ Concurrency and Low-Latency Internals",
+        "introduction": "无锁、内存模型、RCU、Disruptor、NUMA 与内核旁路等 C++ 底层机制。",
+        "topics": [
+          {
+            "id": "15.01",
+            "title": "DPDK 与轮询模式驱动",
+            "introduction": "用户态收发包、内存池与 CPU 绑定。",
+            "subtopics": [
+              "DPDK 基本架构：PMD、内存管理与无中断收发。",
+              "轮询 vs 中断：延迟与 CPU 利用率的权衡。",
+              "内存池与大页：零拷贝与减少缺页的关键配置。",
+              "在交易系统中的落地考虑：适用路径、运维复杂度与回退方案。"
+            ]
+          },
+          {
+            "id": "15.02",
+            "title": "Solarflare Onload / TCPDirect 等技术概览",
+            "introduction": "透明加速与应用层改造的取舍。",
+            "subtopics": [
+              "透明加速原理：LD_PRELOAD 与协议栈旁路。",
+              "TCPDirect 等用户态栈：更彻底的用户态 TCP 实现。",
+              "应用改造成本：从零改动到深度适配的光谱。",
+              "选型决策因素：延迟收益、兼容性与厂商锁定。"
+            ]
+          },
+          {
+            "id": "15.03",
+            "title": "RDMA 基础与适用场景",
+            "introduction": "零拷贝远程内存访问在存储与消息中的应用边界。",
+            "subtopics": [
+              "RDMA 操作类型：Write、Read、Send/Recv 与原子操作。",
+              "零拷贝与内核旁路：CPU 不参与数据搬运的优势。",
+              "在存储与消息中的应用：分布式存储与超低延迟消息的典型用法。",
+              "部署与运维挑战：网卡、交换机与软件栈的匹配要求。"
+            ]
+          },
+          {
+            "id": "15.04",
+            "title": "硬件时间戳与精密时钟在网络中的使用",
+            "introduction": "PTP 硬件辅助与延迟测量。",
+            "subtopics": [
+              "硬件时间戳的工作原理：网卡在收发时打上的精确时间。",
+              "与软件时间戳的对比：精度与抖动的数量级差异。",
+              "在延迟测量中的应用：端到端与分段延迟的精确计算。",
+              "与 PTP 的协同：时钟同步与时间戳的统一时间基。"
+            ]
+          },
+          {
+            "id": "15.05",
+            "title": "C++ 内存模型与原子操作",
+            "introduction": "memory_order 与可见性。",
+            "subtopics": [
+              "happens-before 与同步：C++ 内存模型中的核心关系。",
+              "memory_order 详解：relaxed、acquire、release、seq_cst 的语义。",
+              "原子操作的正确使用：常见模式与错误用法。",
+              "与硬件内存模型的对应：x86、ARM 等架构的实际保证。"
+            ]
+          },
+          {
+            "id": "15.06",
+            "title": "无锁队列与 Disruptor 模式",
+            "introduction": "SPSC/MPMC 环形队列与伪共享。",
+            "subtopics": [
+              "SPSC 环形队列：单生产者单消费者的高效实现。",
+              "MPMC 队列的挑战：多生产者多消费者的正确性与性能。",
+              "Disruptor 模式：预分配、缓存行填充与依赖序列。",
+              "伪共享与缓存行对齐：避免多核缓存一致性流量。"
+            ]
+          },
+          {
+            "id": "15.07",
+            "title": "线程模型与任务调度",
+            "introduction": "线程池、协程与 Run-to-completion 模型。",
+            "subtopics": [
+              "线程池设计：工作窃取、优先级与拒绝策略。",
+              "协程与用户态调度：C++20 协程与栈切换开销。",
+              "Run-to-completion 模型：单线程事件循环与确定性。",
+              "金融系统中的线程模型选择：关键路径单线程 vs 多线程流水线。"
+            ]
+          },
+          {
+            "id": "15.08",
+            "title": "内存分配器与对象池",
+            "introduction": "定制分配器与 PMR。",
+            "subtopics": [
+              "标准分配器的问题：锁、碎片与不可控延迟。",
+              "对象池设计：固定大小与可变大小对象的池化。",
+              "C++ PMR 与多态分配器：标准库支持的定制分配接口。",
+              "低延迟分配策略总结：预分配、线程本地与无锁分配器。"
+            ]
+          },
+          {
+            "id": "15.09",
+            "title": "读写锁、RCU 与无锁数据结构进阶",
+            "introduction": "读多写少场景下的高效同步。",
+            "subtopics": [
+              "读写锁的适用与局限：写饥饿与缓存行竞争。",
+              "RCU 基本思想：读无锁、写时复制与宽限期。",
+              "用户态 RCU 实现要点：在 C++ 中实现 RCU 的关键点。",
+              "无锁数据结构进阶模式：Hazard Pointer、Epoch 与内存回收。"
+            ]
+          },
+          {
+            "id": "15.10",
+            "title": "Sequencer 架构",
+            "introduction": "单一定序点加多副本状态机。",
+            "subtopics": [
+              "定序器的职责：为所有输入事件分配全局唯一序号。",
+              "多副本状态机消费：所有副本按相同顺序执行相同逻辑。",
+              "定序器的高可用：主备切换与序号连续性保证。",
+              "与共识的对比：更简单、更低延迟的适用边界。"
+            ]
+          },
+          {
+            "id": "15.11",
+            "title": "事件溯源与回放",
+            "introduction": "用日志回放进行恢复、审计与调试。",
+            "subtopics": [
+              "事件存储与查询：追加写日志与按序号/时间查询。",
+              "状态重建流程：从快照 + 事件重放到当前状态。",
+              "审计与合规支撑：完整历史记录满足监管要求。",
+              "调试与问题复现：用历史事件精确复现线上问题。"
+            ]
+          },
+          {
+            "id": "15.12",
+            "title": "确定性编程约束",
+            "introduction": "避免非确定性来源：时间、随机数、浮点与容器顺序。",
+            "subtopics": [
+              "时间与随机数：禁止直接调用系统时间与随机源。",
+              "浮点与并行计算：浮点运算顺序与多线程归约的不确定性。",
+              "容器遍历顺序：hash 容器与指针排序的陷阱。",
+              "确定性代码审查清单：提交前必须检查的非确定性来源。"
+            ]
+          },
+          {
+            "id": "15.13",
+            "title": "确定性架构下的测试与调试",
+            "introduction": "输入录制、状态比对与差异定位。",
+            "subtopics": [
+              "输入录制与重放：完整记录外部输入以便重放。",
+              "状态比对与差异定位：副本间或重放与线上的状态对比。",
+              "确定性测试框架：模拟环境与故障注入的集成。",
+              "线上问题复现流程：从日志到本地可调试环境的闭环。"
+            ]
+          },
+          {
+            "id": "15.14",
+            "title": "低延迟系统设计",
+            "introduction": "C++ 工程能力的核心战场。",
+            "subtopics": [
+              "延迟预算与P99/P99.9/Coordinated Omission",
+              "CPU亲和性与NUMA",
+              "内核旁路",
+              "避免内存与系统调用抖动",
+              "perf/火焰图/HdrHistogram基准测试"
+            ]
+          },
+          {
+            "id": "15.15",
+            "title": "C++ 高并发编程",
+            "introduction": "C++ 工程能力的核心战场。",
+            "subtopics": [
+              "内存模型与memory_order",
+              "无锁队列与Disruptor环形队列/伪共享",
+              "线程池/协程/Run-to-completion",
+              "定制分配器与PMR",
+              "读写锁/RCU与无锁进阶"
+            ]
+          },
+          {
+            "id": "15.16",
+            "title": "背压、流控与过载保护",
+            "introduction": "C++ 工程能力的核心战场。",
+            "subtopics": [
+              "排队论/利特尔法则",
+              "限流/熔断/降级",
+              "负载均衡",
+              "基于延迟或队列长度的自适应过载保护"
+            ]
+          },
+          {
+            "id": "15.17",
+            "title": "确定性与可重放架构",
+            "introduction": "C++ 工程能力的核心战场。",
+            "subtopics": [
+              "Sequencer架构",
+              "事件溯源与回放",
+              "避免时间/随机数/浮点/容器顺序等非确定性来源",
+              "输入录制与状态比对"
+            ]
+          },
+          {
+            "id": "15.18",
+            "title": "高并发、低延迟与无锁底层机制（Concurrency）",
+            "title_en": "Concurrency",
+            "subtopics": [
+              "Thread Pool",
+              "Lock-free",
+              "Atomic & Memory Order",
+              "RCU",
+              "Hazard Pointer",
+              "Disruptor & SPSC/MPMC Ring Buffer",
+              "False Sharing",
+              "PMR & Custom Allocators",
+              "Latency Budget & Tail Latency (P99/P99.9, Coordinated Omission)",
+              "CPU Affinity & NUMA",
+              "Kernel Bypass (DPDK, Solarflare Onload, RDMA, PTP Hardware Timestamps)",
+              "Jitter Avoidance",
+              "Queueing Theory (Little's Law)",
+              "Adaptive Overload Protection",
+              "Deterministic & Replayable Architecture (Sequencer + State Machine)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "16",
+        "title": "分布式系统安全",
+        "title_en": "Distributed Systems Security",
+        "topics": [
+          {
+            "id": "16.01",
+            "title": "安全基础",
+            "title_en": "Security Fundamentals",
+            "introduction": "金融分布式系统不可缺少的横向能力。",
+            "subtopics": [
+              "Confidentiality",
+              "Integrity",
+              "Availability",
+              "Authentication",
+              "Authorization",
+              "Accounting",
+              "Least Privilege",
+              "Zero Trust",
+              "mTLS/Token/证书与细粒度授权",
+              "传输TLS与存储加密/密钥管理",
+              "最小权限",
+              "安全审计与入侵检测"
+            ]
+          },
+          {
+            "id": "16.02",
+            "title": "身份认证",
+            "title_en": "Authentication",
+            "subtopics": [
+              "Password Authentication",
+              "Token Authentication",
+              "JWT",
+              "OAuth 2.0",
+              "OpenID Connect",
+              "API Key",
+              "Mutual TLS",
+              "Certificate Authentication"
+            ]
+          },
+          {
+            "id": "16.03",
+            "title": "授权与访问控制",
+            "title_en": "Authorization and Access Control",
+            "subtopics": [
+              "RBAC",
+              "ABAC",
+              "ACL",
+              "Policy-Based Access Control",
+              "Role Hierarchy",
+              "Permission Caching",
+              "Authorization Revocation"
+            ]
+          },
+          {
+            "id": "16.04",
+            "title": "通信安全",
+            "title_en": "Communication Security",
+            "subtopics": [
+              "TLS",
+              "mTLS",
+              "Certificate Management",
+              "Certificate Rotation",
+              "Encryption in Transit",
+              "Replay Attack",
+              "Man-in-the-Middle Attack"
+            ]
+          },
+          {
+            "id": "16.05",
+            "title": "分布式系统安全问题",
+            "title_en": "Distributed Security Threats",
+            "subtopics": [
+              "DDoS",
+              "Rate Abuse",
+              "Replay Attack",
+              "Credential Leakage",
+              "Service Impersonation",
+              "Privilege Escalation",
+              "Secret Management",
+              "Audit Logging"
+            ]
+          },
+          {
+            "id": "16.06",
+            "title": "认证与授权模型",
+            "introduction": "mTLS、Token、证书与细粒度授权。",
+            "subtopics": [
+              "mTLS 双向认证：服务间身份确认的基础。",
+              "Token 与会话：短时令牌与刷新机制。",
+              "细粒度授权：与 Entitlement 的结合点。",
+              "零信任思想：默认不信任网络的设计原则。"
+            ]
+          },
+          {
+            "id": "16.07",
+            "title": "传输与存储加密",
+            "introduction": "TLS 配置、密钥管理与静态数据保护。",
+            "subtopics": [
+              "TLS 配置最佳实践：协议版本、密码套件与证书管理。",
+              "密钥管理：密钥生成、轮换与安全存储。",
+              "静态数据加密：磁盘与备份的加密。",
+              "性能影响与硬件加速：加密对延迟的影响与 AES-NI 等加速。"
+            ]
+          },
+          {
+            "id": "16.08",
+            "title": "最小权限与攻击面缩小",
+            "introduction": "网络隔离、进程权限与依赖最小化。",
+            "subtopics": [
+              "网络隔离与微分段：最小必要连通性。",
+              "进程与容器权限：非 root、capabilities 与 seccomp。",
+              "依赖最小化：减少第三方库与攻击面。",
+              "定期攻击面审查：持续评估与缩减。"
+            ]
+          },
+          {
+            "id": "16.09",
+            "title": "安全审计与入侵检测基础",
+            "introduction": "日志完整性与异常行为。",
+            "subtopics": [
+              "安全审计日志：认证、授权失败与敏感操作记录。",
+              "日志完整性保护：防篡改与防删除。",
+              "异常行为检测：基线与偏差告警。",
+              "响应与取证：事件响应流程与证据保全。"
+            ]
+          },
+          {
+            "id": "16.10",
+            "title": "时钟、时间戳与审计轨迹",
+            "introduction": "监管对时间精度与不可抵赖的要求。",
+            "subtopics": [
+              "监管时间精度要求：微秒/纳秒级要求的来源。",
+              "时间戳的绑定与传递：从产生到报告的完整链路。",
+              "审计轨迹完整性：不可抵赖与完整历史。",
+              "工程落地检查清单：满足监管的常见检查点。"
+            ]
+          },
+          {
+            "id": "16.11",
+            "title": "数据保留与销毁",
+            "introduction": "合规保留期与安全删除。",
+            "subtopics": [
+              "保留期要求：不同数据类型的保留时长。",
+              "安全删除：覆盖、加密擦除与证明。",
+              "归档与检索：长期归档的成本与可访问性。",
+              "策略自动化：基于策略的自动保留与销毁。"
+            ]
+          },
+          {
+            "id": "16.12",
+            "title": "跨区域数据与主权",
+            "introduction": "数据驻留与跨境传输约束。",
+            "subtopics": [
+              "数据驻留要求：数据必须存储在指定区域。",
+              "跨境传输限制：允许与禁止的传输场景。",
+              "架构应对策略：区域部署与数据隔离。",
+              "合规证明与审计：如何向监管证明合规。"
+            ]
+          },
+          {
+            "id": "16.13",
+            "title": "合规与监管要求",
+            "introduction": "金融分布式系统不可缺少的横向能力。",
+            "subtopics": [
+              "时钟精度与不可抵赖审计轨迹",
+              "数据保留与销毁",
+              "跨区域数据驻留与主权"
+            ]
+          },
+          {
+            "id": "16.14",
+            "title": "部署、配置与运维基础",
+            "introduction": "金融分布式系统不可缺少的横向能力。",
+            "subtopics": [
+              "版本化配置/灰度/回滚",
+              "滚动升级/蓝绿/金丝雀",
+              "依赖管理与供应链安全",
+              "容量与弹性伸缩/预热"
+            ]
+          },
+          {
+            "id": "16.15",
+            "title": "安全、合规与监管审计（Security）",
+            "title_en": "Security",
+            "subtopics": [
+              "Authentication",
+              "Authorization",
+              "Encryption (mTLS / TLS / At-Rest)",
+              "Audit",
+              "Secret Manager",
+              "Least Privilege",
+              "Regulatory Timestamps & Retention",
+              "Data Sovereignty"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "17",
+        "title": "Entitlement 权限与数据许可",
+        "title_en": "Entitlement Systems",
+        "introduction": "金融数据许可、分布式权限系统设计与 C++ 实现。",
+        "topics": [
+          {
+            "id": "17.01",
+            "title": "为什么金融数据需要 Entitlement",
+            "introduction": "数据许可、合规与按需计费的背景。",
+            "subtopics": [
+              "数据许可与版权：交易所与供应商的数据使用协议。",
+              "合规与监管要求：谁可以看什么数据的监管约束。",
+              "按需计费模式：订阅与实际使用量的计费基础。",
+              "业务影响与风险：未授权访问的法律与商业风险。"
+            ]
+          },
+          {
+            "id": "17.02",
+            "title": "身份、资源与权限的建模",
+            "introduction": "用户、应用、数据字段与 EID 概念的抽象。",
+            "subtopics": [
+              "身份模型：用户、应用、服务账号的层次。",
+              "资源与 EID：数据字段、数据集与 Entitlement ID。",
+              "权限关系：身份对资源的允许/拒绝关系。",
+              "模型的可扩展性：支持新数据源与新权限类型的扩展。"
+            ]
+          },
+          {
+            "id": "17.03",
+            "title": "Entitlement 的典型流程",
+            "introduction": "认证、授权、订阅过滤与撤销。",
+            "subtopics": [
+              "认证阶段：建立身份与会话。",
+              "授权与权限检查：在订阅与查询时的实时检查。",
+              "订阅过滤：仅推送有权限的数据。",
+              "撤销与生效：权限变更后的及时生效。"
+            ]
+          },
+          {
+            "id": "17.04",
+            "title": "BLPAPI 中的 Entitlement 概念",
+            "introduction": "基于公开 API 文档理解 Identity、EID 与权限检查的使用方式。",
+            "subtopics": [
+              "Identity 对象：公开文档中的身份表示。",
+              "EID 与权限查询：如何查询与使用 EID。",
+              "权限检查 API 模式：同步检查与异步通知的使用方式。",
+              "对自建系统的启发：从公开接口抽象出的通用设计。"
+            ]
+          },
+          {
+            "id": "17.05",
+            "title": "权限与计费、合规的交叉点",
+            "introduction": "使用量统计、审计与监管要求。",
+            "subtopics": [
+              "使用量统计：为计费提供准确的使用数据。",
+              "审计日志要求：谁在何时访问了什么数据。",
+              "监管报告支撑：满足监管查询与报告的数据基础。",
+              "交叉系统的一致性：权限、计费、审计系统间的数据一致。"
+            ]
+          },
+          {
+            "id": "17.06",
+            "title": "策略模型：RBAC 与 ABAC",
+            "introduction": "两种模型的表达能力与复杂度。",
+            "subtopics": [
+              "RBAC 模型：角色、权限与用户的分配。",
+              "ABAC 模型：基于属性的细粒度策略。",
+              "表达能力与复杂度对比：何时用 RBAC，何时需要 ABAC。",
+              "金融权限的模型选择：数据字段级权限的常见建模方式。"
+            ]
+          },
+          {
+            "id": "17.07",
+            "title": "权限数据的分发与缓存",
+            "introduction": "本地缓存、版本号与批量下发。",
+            "subtopics": [
+              "权限数据的存储：中心化存储与版本管理。",
+              "批量下发与增量更新：全量快照 + 增量变更的推送。",
+              "本地缓存设计：热路径上的无锁只读快照。",
+              "版本号与一致性：缓存与中心数据的版本对齐。"
+            ]
+          },
+          {
+            "id": "17.08",
+            "title": "实时撤销与一致性窗口",
+            "introduction": "撤销生效时间、租约与失效广播。",
+            "subtopics": [
+              "撤销的业务语义：立即生效 vs 允许短暂窗口。",
+              "租约机制：权限的有时限持有与续期。",
+              "失效广播：权限变更后的主动通知。",
+              "一致性窗口的量化与监控：实际生效延迟的测量与告警。"
+            ]
+          },
+          {
+            "id": "17.09",
+            "title": "审计与合规日志",
+            "introduction": "不可篡改日志与访问追溯。",
+            "subtopics": [
+              "审计日志内容：身份、资源、操作、时间与结果。",
+              "不可篡改存储：追加写、哈希链与签名。",
+              "查询与追溯接口：支持按用户、资源、时间的检索。",
+              "保留策略与合规：满足监管的保留期与销毁。"
+            ]
+          },
+          {
+            "id": "17.10",
+            "title": "权限系统的可扩展性与多租户",
+            "introduction": "租户隔离、配额与热点权限处理。",
+            "subtopics": [
+              "多租户隔离：数据与计算的租户级隔离。",
+              "配额与限流：防止单一租户耗尽资源。",
+              "热点权限处理：高频检查的权限结果缓存。",
+              "水平扩展架构：无状态检查服务 + 分片权限数据。"
+            ]
+          },
+          {
+            "id": "17.11",
+            "title": "低延迟权限检查",
+            "introduction": "位图、集合与无锁只读快照。",
+            "subtopics": [
+              "位图与集合表示：高效表达大量 EID 的权限集合。",
+              "无锁只读快照：读路径完全无锁的数据结构。",
+              "检查热路径优化：缓存行对齐、分支预测与批量检查。",
+              "性能目标与测量：纳秒级检查的延迟预算与验证。"
+            ]
+          },
+          {
+            "id": "17.12",
+            "title": "热更新与版本切换",
+            "introduction": "RCU 风格的数据结构更新。",
+            "subtopics": [
+              "RCU 风格更新：写时复制与宽限期等待。",
+              "版本切换原子性：读者看到一致的新旧版本。",
+              "更新频率与开销：高频更新下的内存与 CPU 代价。",
+              "与分发系统的衔接：接收增量后触发本地热更新。"
+            ]
+          },
+          {
+            "id": "17.13",
+            "title": "服务接口与客户端 SDK",
+            "introduction": "接口设计、超时与降级策略。",
+            "subtopics": [
+              "服务接口设计：检查、订阅变更、批量查询等接口。",
+              "客户端 SDK 封装：本地缓存、异步通知与降级逻辑。",
+              "超时与重试策略：权限检查失败时的安全默认行为。",
+              "降级与安全默认：服务不可用时拒绝访问的保守策略。"
+            ]
+          },
+          {
+            "id": "17.14",
+            "title": "压测与故障演练",
+            "introduction": "延迟分布与缓存失效风暴场景。",
+            "subtopics": [
+              "延迟分布压测：高 QPS 下的 P99/P99.9 验证。",
+              "缓存失效风暴：大规模权限变更时的系统行为。",
+              "故障注入场景：网络分区、节点宕机下的表现。",
+              "回归与基准管理：性能与正确性的持续回归检测。"
+            ]
+          },
+          {
+            "id": "17.15",
+            "title": "Entitlement 服务端到端设计案例",
+            "introduction": "从数据模型、分发、检查到审计的完整架构。",
+            "subtopics": [
+              "整体架构图与组件：中心服务、分发、检查节点与审计的协作。",
+              "数据流与一致性：从权限变更到生效的完整路径。",
+              "延迟与可用性目标：检查延迟与服务可用性的量化目标。",
+              "运维与演进考虑：扩容、升级与多区域部署。"
+            ]
+          },
+          {
+            "id": "17.16",
+            "title": "Entitlement 基础",
+            "introduction": "围绕金融数据平台的 Entitlement 场景讲授通用权限系统设计（基于公开接口概念，不涉及内部实现）。",
+            "subtopics": [
+              "数据许可/合规/计费背景",
+              "身份/资源/权限/EID抽象",
+              "认证/授权/订阅过滤/撤销流程",
+              "BLPAPI公开概念中的Identity与EID",
+              "权限与计费合规交叉点"
+            ]
+          },
+          {
+            "id": "17.17",
+            "title": "分布式权限系统设计",
+            "introduction": "围绕金融数据平台的 Entitlement 场景讲授通用权限系统设计（基于公开接口概念，不涉及内部实现）。",
+            "subtopics": [
+              "RBAC与ABAC",
+              "本地缓存/版本号/批量下发",
+              "实时撤销与一致性窗口",
+              "不可篡改审计日志",
+              "多租户与热点权限处理"
+            ]
+          },
+          {
+            "id": "17.18",
+            "title": "C++ 实现 Entitlement 服务",
+            "introduction": "围绕金融数据平台的 Entitlement 场景讲授通用权限系统设计（基于公开接口概念，不涉及内部实现）。",
+            "subtopics": [
+              "位图/集合/无锁只读快照低延迟检查",
+              "RCU风格热更新",
+              "服务接口与客户端SDK",
+              "压测与缓存失效风暴演练",
+              "端到端设计案例"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "18",
+        "title": "可观测性与分布式监控",
+        "title_en": "Observability and Distributed Monitoring",
+        "topics": [
+          {
+            "id": "18.01",
+            "title": "可观测性基础",
+            "title_en": "Observability Fundamentals",
+            "subtopics": [
+              "Observability",
+              "Monitoring",
+              "Logging",
+              "Metrics",
+              "Tracing",
+              "Monitoring versus Observability"
+            ]
+          },
+          {
+            "id": "18.02",
+            "title": "分布式日志",
+            "title_en": "Distributed Logging",
+            "subtopics": [
+              "Structured Logging",
+              "Log Aggregation",
+              "Centralized Logging",
+              "Correlation ID",
+              "Trace ID",
+              "Log Sampling",
+              "Log Retention",
+              "Audit Log"
+            ]
+          },
+          {
+            "id": "18.03",
+            "title": "系统指标",
+            "title_en": "System Metrics",
+            "subtopics": [
+              "Throughput",
+              "Latency",
+              "Error Rate",
+              "CPU Utilization",
+              "Memory Usage",
+              "Network Utilization",
+              "Queue Length",
+              "Cache Hit Ratio",
+              "Resource Saturation"
+            ]
+          },
+          {
+            "id": "18.04",
+            "title": "分布式追踪",
+            "title_en": "Distributed Tracing",
+            "introduction": "采样策略与开销控制。",
+            "subtopics": [
+              "Trace",
+              "Span",
+              "Trace Context",
+              "Context Propagation",
+              "Parent-Child Span",
+              "Sampling",
+              "OpenTelemetry",
+              "Jaeger",
+              "Zipkin",
+              "热路径上的开销控制：最小化追踪对延迟的影响。",
+              "自适应采样：根据负载与错误率调整采样率。",
+              "关键路径强制采样：错误与高延迟请求的完整追踪。",
+              "与日志、指标的关联：统一上下文实现三大支柱联动。"
+            ]
+          },
+          {
+            "id": "18.05",
+            "title": "监控与告警",
+            "title_en": "Monitoring and Alerting",
+            "subtopics": [
+              "Prometheus",
+              "Grafana",
+              "Alertmanager",
+              "Threshold Alert",
+              "Anomaly Detection",
+              "SLO-Based Alerting",
+              "Alert Fatigue",
+              "Dashboard Design"
+            ]
+          },
+          {
+            "id": "18.06",
+            "title": "SRE 与服务等级目标",
+            "title_en": "Site Reliability Engineering",
+            "subtopics": [
+              "SRE Fundamentals",
+              "SLI",
+              "SLO",
+              "SLA",
+              "Error Budget",
+              "Availability Calculation",
+              "Incident Management",
+              "Postmortem",
+              "Blameless Culture"
+            ]
+          },
+          {
+            "id": "18.07",
+            "title": "日志、指标与追踪",
+            "introduction": "三大支柱与 OpenTelemetry。",
+            "subtopics": [
+              "结构化日志：机器可读与上下文关联。",
+              "指标类型与采集：Counter、Gauge、Histogram 的使用。",
+              "分布式追踪：Trace、Span 与上下文传播。",
+              "OpenTelemetry 实践：统一采集与导出的标准。"
+            ]
+          },
+          {
+            "id": "18.08",
+            "title": "延迟直方图与采样",
+            "introduction": "HdrHistogram 与低开销埋点。",
+            "subtopics": [
+              "HdrHistogram 原理：高精度、低开销的延迟记录。",
+              "采样策略：全量 vs 采样的权衡与偏差控制。",
+              "低开销埋点：在热路径上最小化观测开销。",
+              "与告警的结合：基于百分位的告警规则。"
+            ]
+          },
+          {
+            "id": "18.09",
+            "title": "告警与 SLO",
+            "introduction": "基于 SLO 的告警设计。",
+            "subtopics": [
+              "SLO 定义：服务级别目标的量化。",
+              "错误预算：允许的不可靠程度与发布决策。",
+              "告警规则设计：避免告警疲劳的原则。",
+              "值班与升级：告警到人的响应流程。"
+            ]
+          },
+          {
+            "id": "18.10",
+            "title": "可观测性体系（Observability）",
+            "title_en": "Observability",
+            "subtopics": [
+              "Logging",
+              "Metrics",
+              "Tracing",
+              "Alerting",
+              "OpenTelemetry",
+              "HdrHistogram & Sampling",
+              "SLO-based Alerting",
+              "Low-Latency Tracing"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "19",
+        "title": "分布式系统性能工程",
+        "title_en": "Distributed Systems Performance Engineering",
+        "topics": [
+          {
+            "id": "19.01",
+            "title": "性能分析基础",
+            "title_en": "Performance Fundamentals",
+            "subtopics": [
+              "Latency",
+              "Throughput",
+              "Concurrency",
+              "Queueing Delay",
+              "Service Time",
+              "Little's Law",
+              "Amdahl's Law",
+              "Utilization"
+            ]
+          },
+          {
+            "id": "19.02",
+            "title": "延迟分析",
+            "title_en": "Latency Analysis",
+            "subtopics": [
+              "Average Latency",
+              "Median Latency",
+              "P90",
+              "P95",
+              "P99",
+              "P99.9",
+              "Tail Latency",
+              "Coordinated Omission",
+              "Latency Distribution"
+            ]
+          },
+          {
+            "id": "19.03",
+            "title": "性能测试",
+            "title_en": "Performance Testing",
+            "subtopics": [
+              "Load Testing",
+              "Stress Testing",
+              "Soak Testing",
+              "Spike Testing",
+              "Scalability Testing",
+              "Benchmark Design",
+              "HdrHistogram",
+              "wrk",
+              "wrk2",
+              "k6",
+              "JMeter"
+            ]
+          },
+          {
+            "id": "19.04",
+            "title": "系统瓶颈分析",
+            "title_en": "Bottleneck Analysis",
+            "subtopics": [
+              "CPU Bottleneck",
+              "Memory Bottleneck",
+              "Network Bottleneck",
+              "Disk I/O Bottleneck",
+              "Lock Contention",
+              "False Sharing",
+              "Context Switching",
+              "Cache Miss",
+              "NUMA"
+            ]
+          },
+          {
+            "id": "19.05",
+            "title": "低延迟架构",
+            "title_en": "Low-Latency Architecture",
+            "subtopics": [
+              "Zero-Copy",
+              "Memory Pool",
+              "Object Pool",
+              "CPU Affinity",
+              "Busy Polling",
+              "Batching",
+              "Vectorization",
+              "Data Locality",
+              "Kernel Bypass",
+              "Network Stack Optimization"
+            ]
+          },
+          {
+            "id": "19.06",
+            "title": "高吞吐架构",
+            "title_en": "High-Throughput Architecture",
+            "subtopics": [
+              "Batch Processing",
+              "Pipelining",
+              "Asynchronous I/O",
+              "Parallel Processing",
+              "Work Stealing",
+              "Backpressure",
+              "Load Balancing",
+              "Resource Pooling"
+            ]
+          },
+          {
+            "id": "19.07",
+            "title": "分布式系统容量规划",
+            "title_en": "Capacity Planning",
+            "subtopics": [
+              "Capacity Estimation",
+              "Traffic Forecasting",
+              "Resource Sizing",
+              "Horizontal Scaling",
+              "Vertical Scaling",
+              "Headroom",
+              "Cost-Performance Trade-Off"
+            ]
+          },
+          {
+            "id": "19.08",
+            "title": "延迟预算与尾延迟",
+            "introduction": "P99/P99.9、Coordinated Omission 与测量方法。",
+            "subtopics": [
+              "延迟预算分解：将端到端延迟分配到各组件。",
+              "尾延迟的重要性：P99/P99.9 对用户体验与系统稳定性的影响。",
+              "Coordinated Omission：测量中的常见陷阱与正确测量方法。",
+              "HdrHistogram 与延迟分布：高精度延迟直方图的使用。"
+            ]
+          },
+          {
+            "id": "19.09",
+            "title": "CPU 亲和性与 NUMA",
+            "introduction": "线程绑核、隔离核与内存本地性。",
+            "subtopics": [
+              "CPU 亲和性设置：pthread_setaffinity 与隔离核配置。",
+              "NUMA 架构与本地性：跨 NUMA 节点访问的代价。",
+              "内存分配与绑定：numactl 与代码级内存策略。",
+              "低延迟线程的部署实践：关键路径线程的绑核与隔离。"
+            ]
+          },
+          {
+            "id": "19.10",
+            "title": "内核旁路与用户态网络",
+            "introduction": "DPDK、Solarflare Onload 等技术概览。",
+            "subtopics": [
+              "内核协议栈的开销分析：中断、拷贝与锁的延迟贡献。",
+              "DPDK 回顾与适用路径：在哪些组件值得引入 DPDK。",
+              "透明加速方案：Onload 类方案的部署便利性。",
+              "混合架构选择：关键路径旁路，非关键路径保留内核。"
+            ]
+          },
+          {
+            "id": "19.11",
+            "title": "避免抖动：内存与系统调用",
+            "introduction": "预分配、大页、避免缺页与锁。",
+            "subtopics": [
+              "内存预分配与对象池：消除运行时分配的延迟尖峰。",
+              "大页与透明大页：减少 TLB 未命中的配置。",
+              "避免缺页与交换：mlock 与关闭交换的实践。",
+              "减少系统调用与锁竞争：批处理、用户态同步与无锁结构。"
+            ]
+          },
+          {
+            "id": "19.12",
+            "title": "延迟剖析与基准测试方法论",
+            "introduction": "perf、火焰图、HdrHistogram 与可复现基准。",
+            "subtopics": [
+              "perf 与火焰图：CPU 热点与调用栈可视化。",
+              "延迟分布采集：在关键路径埋点与聚合。",
+              "可复现基准设计：固定负载、隔离环境与统计显著性。",
+              "回归检测与 CI 集成：性能退化的自动化发现。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "20",
+        "title": "部署、运维与基础设施",
+        "title_en": "Deployment, Operations and Infrastructure",
+        "topics": [
+          {
+            "id": "20.01",
+            "title": "容器技术",
+            "title_en": "Container Technology",
+            "subtopics": [
+              "Docker",
+              "Container Runtime",
+              "Image Layer",
+              "Container Networking",
+              "Container Storage",
+              "Resource Limits",
+              "Container Isolation"
+            ]
+          },
+          {
+            "id": "20.02",
+            "title": "Kubernetes",
+            "title_en": "Kubernetes Architecture",
+            "subtopics": [
+              "Kubernetes Architecture",
+              "Pod",
+              "Deployment",
+              "Service",
+              "Ingress",
+              "ConfigMap",
+              "Secret",
+              "StatefulSet",
+              "DaemonSet",
+              "Horizontal Pod Autoscaler",
+              "Readiness Probe",
+              "Liveness Probe"
+            ]
+          },
+          {
+            "id": "20.03",
+            "title": "自动化部署",
+            "title_en": "Automated Deployment",
+            "subtopics": [
+              "CI/CD",
+              "Continuous Integration",
+              "Continuous Delivery",
+              "Rolling Deployment",
+              "Blue-Green Deployment",
+              "Canary Deployment",
+              "Rollback",
+              "Infrastructure as Code"
+            ]
+          },
+          {
+            "id": "20.04",
+            "title": "服务配置管理",
+            "title_en": "Configuration Management",
+            "subtopics": [
+              "Centralized Configuration",
+              "Dynamic Configuration",
+              "Configuration Versioning",
+              "Configuration Watch",
+              "Secret Rotation",
+              "Feature Flag"
+            ]
+          },
+          {
+            "id": "20.05",
+            "title": "故障处理与运维",
+            "title_en": "Operations and Incident Response",
+            "subtopics": [
+              "Incident Response",
+              "Runbook",
+              "On-Call",
+              "Service Recovery",
+              "Disaster Recovery",
+              "Backup and Restore",
+              "Data Replication",
+              "Operational Readiness"
+            ]
+          },
+          {
+            "id": "20.06",
+            "title": "配置管理与动态下发",
+            "introduction": "版本化配置、灰度与回滚。",
+            "subtopics": [
+              "配置版本化：配置变更的可追溯与回滚。",
+              "动态下发机制：推送、拉取与一致性保证。",
+              "灰度发布配置：按比例或按标签的配置生效。",
+              "配置与代码的边界：哪些适合配置，哪些应在代码中。"
+            ]
+          },
+          {
+            "id": "20.07",
+            "title": "滚动升级与蓝绿/金丝雀",
+            "introduction": "有状态服务的升级难点与策略。",
+            "subtopics": [
+              "滚动升级：逐个替换实例的无停机升级。",
+              "蓝绿部署：两套环境切换的快速回滚。",
+              "金丝雀发布：小流量验证后全量。",
+              "有状态服务的特殊处理：数据迁移与成员变更的协调。"
+            ]
+          },
+          {
+            "id": "20.08",
+            "title": "依赖管理与供应链安全简介",
+            "introduction": "第三方库、镜像与漏洞响应。",
+            "subtopics": [
+              "依赖锁定与审计：可复现构建与已知漏洞扫描。",
+              "镜像与制品安全：签名、扫描与最小基础镜像。",
+              "漏洞响应流程：发现、评估、修复与验证。",
+              "内部制品库：代理与缓存可信依赖。"
+            ]
+          },
+          {
+            "id": "20.09",
+            "title": "容量与弹性伸缩实践",
+            "introduction": "基于指标的扩缩与预热。",
+            "subtopics": [
+              "扩缩容指标选择：CPU、队列、延迟等信号。",
+              "预热与冷启动：新实例就绪前的准备。",
+              "金融系统中的谨慎使用：为何自动扩缩在关键路径较少使用。",
+              "容量规划与弹性的结合：预留 + 有限弹性的 pragmatic 方案。"
+            ]
+          },
+          {
+            "id": "20.10",
+            "title": "部署、配置与基础设施（Deployment & Infrastructure）",
+            "title_en": "Deployment & Infrastructure",
+            "subtopics": [
+              "Docker",
+              "Kubernetes",
+              "Service Discovery",
+              "Configuration Manager",
+              "CI/CD",
+              "Blue-Green / Canary / Rolling Release",
+              "Supply Chain Security",
+              "Autoscaling & Warmup"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "21",
+        "title": "分布式系统架构模式",
+        "title_en": "Distributed System Architectural Patterns",
+        "topics": [
+          {
+            "id": "21.01",
+            "title": "基础架构模式",
+            "title_en": "Fundamental Architectural Patterns",
+            "subtopics": [
+              "Layered Architecture",
+              "Hexagonal Architecture",
+              "Clean Architecture",
+              "Service-Oriented Architecture",
+              "Microservices",
+              "Modular Monolith"
+            ]
+          },
+          {
+            "id": "21.02",
+            "title": "数据与事件模式",
+            "title_en": "Data and Event Patterns",
+            "subtopics": [
+              "CQRS",
+              "Event Sourcing",
+              "Transactional Outbox",
+              "Saga",
+              "Materialized View",
+              "Change Data Capture",
+              "Event Notification",
+              "Event-Carried State Transfer"
+            ]
+          },
+          {
+            "id": "21.03",
+            "title": "可靠性模式",
+            "title_en": "Resilience Patterns",
+            "subtopics": [
+              "Circuit Breaker",
+              "Bulkhead",
+              "Retry",
+              "Timeout",
+              "Fallback",
+              "Rate Limiter",
+              "Health Endpoint",
+              "Graceful Degradation"
+            ]
+          },
+          {
+            "id": "21.04",
+            "title": "流量与扩展模式",
+            "title_en": "Traffic and Scalability Patterns",
+            "subtopics": [
+              "Load Balancer",
+              "API Gateway",
+              "Service Discovery",
+              "Sharding",
+              "Replication",
+              "Scatter-Gather",
+              "Fan-Out",
+              "Fan-In",
+              "Request Hedging"
+            ]
+          },
+          {
+            "id": "21.05",
+            "title": "多租户架构",
+            "title_en": "Multi-Tenant Architecture",
+            "subtopics": [
+              "Multi-Tenancy",
+              "Tenant Isolation",
+              "Shared Database",
+              "Database per Tenant",
+              "Resource Quota",
+              "Tenant-Level Rate Limiting",
+              "Noisy Neighbor Problem"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "22",
+        "title": "金融系统架构",
+        "title_en": "Financial System Architecture",
+        "introduction": "交易、行情、清结算与典型金融架构模式。",
+        "topics": [
+          {
+            "id": "22.01",
+            "title": "订单流与网关",
+            "introduction": "接入、校验、路由与会话管理。",
+            "subtopics": [
+              "接入协议与会话：FIX、专用二进制协议与会话状态。",
+              "校验与风控前置：格式、权限、限额的前置检查。",
+              "智能路由：多市场、多通道的订单分流。",
+              "网关高可用设计：无状态化与会话迁移。"
+            ]
+          },
+          {
+            "id": "22.02",
+            "title": "撮合引擎设计",
+            "introduction": "订单簿数据结构与确定性撮合。",
+            "subtopics": [
+              "订单簿数据结构：价格档位、队列与高效匹配。",
+              "撮合算法与优先级：价格优先、时间优先等规则。",
+              "确定性与可重放：保证相同输入产生相同撮合结果。",
+              "性能优化要点：缓存友好布局与无锁设计。"
+            ]
+          },
+          {
+            "id": "22.03",
+            "title": "风控前置与实时风控",
+            "introduction": "低延迟下的限额检查与状态同步。",
+            "subtopics": [
+              "前置风控检查项：资金、持仓、频率、价格偏离等。",
+              "实时风控状态维护：订单与成交驱动的状态更新。",
+              "低延迟实现技术：内存数据结构与无锁更新。",
+              "与撮合的协同：检查点与撮合结果的原子性。"
+            ]
+          },
+          {
+            "id": "22.04",
+            "title": "高可用与切换",
+            "introduction": "主备、双活与切换期间的一致性保证。",
+            "subtopics": [
+              "主备切换流程：故障检测、提升与客户端重连。",
+              "双活架构挑战：写冲突与定序问题。",
+              "切换期间的一致性：未完成订单与状态同步。",
+              "演练与自动化：定期故障演练与自动切换可靠性。"
+            ]
+          },
+          {
+            "id": "22.05",
+            "title": "交易系统端到端系统设计案例",
+            "introduction": "从容量、延迟、一致性到故障场景的完整权衡。",
+            "subtopics": [
+              "需求分析与目标设定：延迟、吞吐、可用性的量化目标。",
+              "架构选型与权衡：定序器、共识、主备的选择理由。",
+              "关键路径设计：从网关到撮合的延迟优化。",
+              "故障场景与恢复：节点、网络、机房级故障的应对。"
+            ]
+          },
+          {
+            "id": "22.06",
+            "title": "行情采集与标准化",
+            "introduction": "多源接入、归一化与序列号管理。",
+            "subtopics": [
+              "多源接入架构：交易所、供应商与内部源的统一接入。",
+              "归一化与字段映射：不同协议到统一内部模型的转换。",
+              "序列号与连续性：每源独立序号与全局序号的设计。",
+              "质量监控与告警：延迟、缺口、异常值的实时监控。"
+            ]
+          },
+          {
+            "id": "22.07",
+            "title": "丢包恢复与快照重建",
+            "introduction": "序号缺口检测与重传、快照恢复。",
+            "subtopics": [
+              "缺口检测机制：连续序号检查与超时判定。",
+              "重传请求与响应：点对点重传与组播恢复的结合。",
+              "快照重建流程：全量快照 + 增量追赶的标准流程。",
+              "恢复过程中的一致性：恢复期间的数据可见性控制。"
+            ]
+          },
+          {
+            "id": "22.08",
+            "title": "订阅管理与扇出",
+            "introduction": "大规模订阅下的扇出与带宽控制。",
+            "subtopics": [
+              "订阅模型与过滤：按标的、按字段的订阅粒度。",
+              "扇出架构：树形扇出与负载均衡。",
+              "带宽与流量控制：限速、合并与优先级。",
+              "大规模订阅的扩展：百万级订阅下的内存与 CPU 优化。"
+            ]
+          },
+          {
+            "id": "22.09",
+            "title": "参考数据与版本管理",
+            "introduction": "证券主数据、生效日期与一致性分发。",
+            "subtopics": [
+              "参考数据模型：证券、公司、日历等主数据实体。",
+              "版本与生效日期：时间旅行查询与未来生效数据。",
+              "一致性分发：全市场统一视图的保证。",
+              "变更通知与缓存更新：订阅式更新与本地缓存失效。"
+            ]
+          },
+          {
+            "id": "22.10",
+            "title": "行情系统的延迟与吞吐设计",
+            "introduction": "组播、TCP 回退与本地缓存策略。",
+            "subtopics": [
+              "组播主路径设计：低延迟主路径的架构。",
+              "TCP 回退与补救：组播失败时的可靠补充通道。",
+              "本地缓存与合并：客户端与中间层的缓存策略。",
+              "端到端延迟优化：从交易所到最终用户的全链路优化。"
+            ]
+          },
+          {
+            "id": "22.11",
+            "title": "账务模型与不变量",
+            "introduction": "复式记账与系统不变量。",
+            "subtopics": [
+              "复式记账原理：借贷平衡与账户体系。",
+              "系统不变量定义：资金守恒、持仓匹配等关键不变量。",
+              "不变量的运行时检查：在关键路径与后台的校验。",
+              "与事件溯源的结合：从事件重建账务状态的验证。"
+            ]
+          },
+          {
+            "id": "22.12",
+            "title": "日终批处理与流式处理",
+            "introduction": "两种处理模式的组合。",
+            "subtopics": [
+              "日终批处理流程：清算、对账、报表的典型步骤。",
+              "流式处理的优势：更低延迟与更细粒度状态。",
+              "批流结合架构：Lambda 与 Kappa 架构在清结算中的应用。",
+              "切换与演进路径：从纯批到批流混合的平滑演进。"
+            ]
+          },
+          {
+            "id": "22.13",
+            "title": "对账与差异修复",
+            "introduction": "自动对账、差异分类与补偿。",
+            "subtopics": [
+              "对账数据源与粒度：内部账务与外部清算所数据的比对。",
+              "差异分类与优先级：金额、数量、缺失等类型的处理优先级。",
+              "自动修复与人工介入：可自动处理的规则与必须人工的边界。",
+              "对账结果的审计：修复操作的完整记录与可追溯。"
+            ]
+          },
+          {
+            "id": "22.14",
+            "title": "清结算系统的一致性与审计设计",
+            "introduction": "最终一致性窗口与不可篡改日志。",
+            "subtopics": [
+              "最终一致性窗口：业务可接受的不一致时间范围。",
+              "不可篡改日志设计：哈希链、签名与防篡改存储。",
+              "审计查询接口：支持监管与内部审计的查询能力。",
+              "与实时交易系统的边界：前台与后台的一致性责任划分。"
+            ]
+          },
+          {
+            "id": "22.15",
+            "title": "定序器 + 状态机模式",
+            "introduction": "高可靠低延迟业务的核心模式。",
+            "subtopics": [
+              "模式结构回顾：定序器、日志、多副本状态机的协作。",
+              "适用业务特征：需要强顺序与可重放的业务。",
+              "扩展与分片：按业务键分片后的多定序器架构。",
+              "与微服务的结合：在服务边界内使用该模式。"
+            ]
+          },
+          {
+            "id": "22.16",
+            "title": "CQRS 与读写分离在金融中的应用",
+            "introduction": "命令与查询路径的拆分。",
+            "subtopics": [
+              "CQRS 基本思想：命令模型与查询模型的分离。",
+              "金融中的读写路径：下单路径与持仓/行情查询路径。",
+              "一致性与同步延迟：查询侧最终一致的可接受范围。",
+              "实现与运维复杂度：双写、同步与故障处理的额外成本。"
+            ]
+          },
+          {
+            "id": "22.17",
+            "title": "事件驱动与异步解耦",
+            "introduction": "边界划分与最终一致性处理。",
+            "subtopics": [
+              "事件驱动的边界划分：哪些交互适合异步事件。",
+              "最终一致性处理模式：补偿、重试与人工介入。",
+              "事件契约与演进：事件 schema 的兼容性管理。",
+              "可观测性要求：异步链路的追踪与问题定位。"
+            ]
+          },
+          {
+            "id": "22.18",
+            "title": "多活与异地容灾架构选型",
+            "introduction": "同城双活、两地三中心与数据同步策略。",
+            "subtopics": [
+              "同城双活：低延迟同步与故障切换。",
+              "两地三中心：异地灾备与数据同步延迟。",
+              "数据同步策略：同步复制、异步复制与冲突处理。",
+              "RTO/RPO 与成本权衡：恢复目标与投入的平衡。"
+            ]
+          },
+          {
+            "id": "22.19",
+            "title": "交易系统架构",
+            "introduction": "把前面的技术映射到真实业务系统。",
+            "subtopics": [
+              "订单流与网关",
+              "撮合引擎与订单簿",
+              "前置与实时风控",
+              "高可用切换",
+              "端到端交易系统案例"
+            ]
+          },
+          {
+            "id": "22.20",
+            "title": "行情与参考数据系统",
+            "introduction": "把前面的技术映射到真实业务系统。",
+            "subtopics": [
+              "行情采集与标准化",
+              "丢包恢复与快照重建",
+              "订阅管理与扇出",
+              "参考数据与版本管理",
+              "延迟与吞吐设计"
+            ]
+          },
+          {
+            "id": "22.21",
+            "title": "清结算与对账",
+            "introduction": "把前面的技术映射到真实业务系统。",
+            "subtopics": [
+              "复式记账与不变量",
+              "日终批处理与流式处理",
+              "自动对账与差异修复",
+              "清结算一致性与审计"
+            ]
+          },
+          {
+            "id": "22.22",
+            "title": "典型金融系统架构模式",
+            "introduction": "把前面的技术映射到真实业务系统。",
+            "subtopics": [
+              "定序器+状态机",
+              "CQRS与读写分离",
+              "事件驱动解耦",
+              "多活与异地容灾"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "23",
+        "title": "典型分布式系统案例研究",
+        "title_en": "Distributed Systems Case Studies",
+        "topics": [
+          {
+            "id": "23.01",
+            "title": "分布式数据库案例",
+            "title_en": "Distributed Database Case Studies",
+            "subtopics": [
+              "Google Spanner",
+              "CockroachDB",
+              "TiDB",
+              "Cassandra",
+              "MongoDB",
+              "DynamoDB",
+              "FoundationDB",
+              "Redis Cluster"
+            ]
+          },
+          {
+            "id": "23.02",
+            "title": "消息系统案例",
+            "title_en": "Messaging System Case Studies",
+            "subtopics": [
+              "Apache Kafka",
+              "RabbitMQ",
+              "Apache Pulsar",
+              "NATS",
+              "Redis Streams"
+            ]
+          },
+          {
+            "id": "23.03",
+            "title": "协调系统案例",
+            "title_en": "Coordination System Case Studies",
+            "subtopics": [
+              "ZooKeeper",
+              "etcd",
+              "Consul",
+              "Raft-Based Systems"
+            ]
+          },
+          {
+            "id": "23.04",
+            "title": "大型互联网架构案例",
+            "title_en": "Large-Scale Internet Architecture",
+            "subtopics": [
+              "Google Distributed Systems",
+              "Amazon Dynamo Architecture",
+              "Netflix Microservices",
+              "Uber Distributed Architecture",
+              "Facebook Distributed Infrastructure",
+              "Cloudflare Edge Architecture"
+            ]
+          },
+          {
+            "id": "23.05",
+            "title": "金融与低延迟系统",
+            "title_en": "Financial and Low-Latency Systems",
+            "subtopics": [
+              "Trading Systems",
+              "Market Data Distribution",
+              "Order Management",
+              "Distributed Authorization",
+              "Entitlement Systems",
+              "In-Memory Data Distribution",
+              "Low-Latency Messaging",
+              "High-Availability Financial Services"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "24",
+        "title": "测试、验证与形式化方法",
+        "title_en": "Testing, Verification and Formal Methods",
+        "introduction": "确定性模拟、Jepsen、TLA+ 与属性/模糊测试。",
+        "topics": [
+          {
+            "id": "24.01",
+            "title": "确定性模拟测试",
+            "introduction": "可复现的并发与故障测试。",
+            "subtopics": [
+              "模拟环境构建：可控的网络、时钟与调度。",
+              "并发交错探索：系统化探索可能的执行交错。",
+              "故障场景覆盖：崩溃、分区、延迟的组合。",
+              "与单元/集成测试的关系：分层测试策略中的定位。"
+            ]
+          },
+          {
+            "id": "24.02",
+            "title": "Jepsen 与线性一致性检查",
+            "introduction": "黑盒一致性验证。",
+            "subtopics": [
+              "Jepsen 方法论：黑盒测试与历史分析。",
+              "线性一致性检查器：从操作历史验证线性一致。",
+              "其他一致性模型检查：顺序一致、因果一致等的检查。",
+              "在自研系统中的应用：如何将 Jepsen 思想用于内部系统。"
+            ]
+          },
+          {
+            "id": "24.03",
+            "title": "TLA+ 建模入门",
+            "introduction": "对协议做模型检验。",
+            "subtopics": [
+              "TLA+ 基本概念：状态、动作与时序逻辑。",
+              "建模分布式协议：Raft、2PC 等的 TLA+ 描述。",
+              "模型检验与反例：发现设计缺陷的典型流程。",
+              "从模型到实现的桥梁：如何让模型指导实现与测试。"
+            ]
+          },
+          {
+            "id": "24.04",
+            "title": "属性测试与模糊测试在并发中的应用",
+            "introduction": "发现竞态与边界条件。",
+            "subtopics": [
+              "属性测试原理：随机生成输入验证通用属性。",
+              "并发属性测试：探索线程交错下的正确性。",
+              "模糊测试基础：随机变异输入发现崩溃与异常。",
+              "在 C++ 并发代码中的实践：工具与集成到开发流程的方法。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "25",
+        "title": "分布式系统工程实践项目",
+        "title_en": "Distributed Systems Engineering Projects",
+        "topics": [
+          {
+            "id": "25.01",
+            "title": "项目一：分布式缓存系统",
+            "title_en": "Project 1: Distributed Cache",
+            "subtopics": [
+              "In-Memory Cache",
+              "Sharded Cache",
+              "TTL",
+              "LRU",
+              "Cache Invalidation",
+              "Request Coalescing",
+              "Cache Warming",
+              "Redis Protocol",
+              "Cache Benchmark"
+            ]
+          },
+          {
+            "id": "25.02",
+            "title": "项目二：RPC 框架",
+            "title_en": "Project 2: RPC Framework",
+            "subtopics": [
+              "TCP Transport",
+              "Message Framing",
+              "Serialization",
+              "Request Correlation",
+              "Connection Pool",
+              "Timeout",
+              "Retry",
+              "Asynchronous RPC",
+              "RPC Benchmark"
+            ]
+          },
+          {
+            "id": "25.03",
+            "title": "项目三：消息队列",
+            "title_en": "Project 3: Message Queue",
+            "subtopics": [
+              "Producer",
+              "Consumer",
+              "Message Persistence",
+              "Message Ordering",
+              "Acknowledgment",
+              "Retry",
+              "Dead Letter Queue",
+              "Consumer Group"
+            ]
+          },
+          {
+            "id": "25.04",
+            "title": "项目四：分布式锁服务",
+            "title_en": "Project 4: Distributed Lock Service",
+            "subtopics": [
+              "Lock Acquisition",
+              "Lease",
+              "Lock Renewal",
+              "Fencing Token",
+              "Failure Recovery",
+              "Concurrent Client Testing"
+            ]
+          },
+          {
+            "id": "25.05",
+            "title": "项目五：Raft 共识系统",
+            "title_en": "Project 5: Raft Consensus System",
+            "subtopics": [
+              "Node Membership",
+              "Leader Election",
+              "Log Replication",
+              "Persistent State",
+              "Snapshot",
+              "Leader Failover",
+              "Network Partition Testing"
+            ]
+          },
+          {
+            "id": "25.06",
+            "title": "项目六：分布式任务调度器",
+            "title_en": "Project 6: Distributed Job Scheduler",
+            "subtopics": [
+              "Job Submission",
+              "Job Queue",
+              "Worker Registration",
+              "Task Assignment",
+              "Lease-Based Execution",
+              "Retry",
+              "Dead Letter Handling",
+              "Job Recovery"
+            ]
+          },
+          {
+            "id": "25.07",
+            "title": "项目七：高可用 HTTP 服务",
+            "title_en": "Project 7: Highly Available HTTP Service",
+            "subtopics": [
+              "HTTP Server",
+              "Worker Thread Pool",
+              "Shared Cache",
+              "Sharded Cache",
+              "Rate Limiting",
+              "Backpressure",
+              "Circuit Breaker",
+              "Bulkhead",
+              "Graceful Degradation",
+              "Load Testing"
+            ]
+          },
+          {
+            "id": "25.08",
+            "title": "项目八：分布式订单系统",
+            "title_en": "Project 8: Distributed Order Processing System",
+            "subtopics": [
+              "Order Service",
+              "Inventory Service",
+              "Payment Service",
+              "Saga",
+              "Transactional Outbox",
+              "Message Queue",
+              "Idempotency",
+              "Compensation",
+              "Failure Recovery"
+            ]
+          },
+          {
+            "id": "25.09",
+            "title": "项目九：可观测性平台",
+            "title_en": "Project 9: Observability Platform",
+            "subtopics": [
+              "Centralized Logging",
+              "Metrics Collection",
+              "Distributed Tracing",
+              "OpenTelemetry",
+              "Prometheus",
+              "Grafana",
+              "Alerting",
+              "SLO Dashboard"
+            ]
+          },
+          {
+            "id": "25.10",
+            "title": "项目十：分布式系统综合实践",
+            "title_en": "Project 10: Integrated Distributed System",
+            "subtopics": [
+              "System Architecture Design",
+              "Service Discovery",
+              "Load Balancing",
+              "RPC",
+              "Distributed Cache",
+              "Message Queue",
+              "Distributed Database",
+              "Consensus",
+              "Fault Tolerance",
+              "Observability",
+              "Performance Benchmark",
+              "Chaos Testing",
+              "Production Deployment"
+            ]
+          },
+          {
+            "id": "25.11",
+            "title": "项目一：分布式 KV（基于 Raft）",
+            "introduction": "把共识库封装为可用的 KV 服务，包含客户端、快照与成员变更。",
+            "subtopics": [
+              "项目目标与验收标准：功能、性能与正确性的明确标准。",
+              "Raft 库集成：将前面实现的 Raft 封装为服务。",
+              "KV 语义与客户端：Get/Put/Delete 与线性一致保证。",
+              "快照、成员变更与测试：完整功能与确定性测试覆盖。"
+            ]
+          },
+          {
+            "id": "25.12",
+            "title": "项目二：带复制的订单簿服务",
+            "introduction": "Sequencer + 撮合 + 副本回放，覆盖确定性与故障切换。",
+            "subtopics": [
+              "项目目标与验收标准：撮合正确性、确定性与故障恢复。",
+              "定序器与日志设计：全局序号与持久化日志。",
+              "订单簿状态机：确定性撮合逻辑的实现。",
+              "复制、切换与重放验证：多副本一致性与故障演练。"
+            ]
+          },
+          {
+            "id": "25.13",
+            "title": "项目三：Entitlement 权限服务",
+            "introduction": "低延迟判定、热更新、审计与压测。",
+            "subtopics": [
+              "项目目标与验收标准：检查延迟、热更新正确性与审计完整性。",
+              "数据模型与存储：身份、资源、权限的持久化设计。",
+              "低延迟检查与热更新：无锁快照与 RCU 更新实现。",
+              "审计、压测与故障演练：完整闭环验证。"
+            ]
+          },
+          {
+            "id": "25.14",
+            "title": "项目四（可选）：端到端迷你交易链路",
+            "introduction": "网关 → 风控 → 撮合 → 行情分发的简化闭环，综合运用全书技术。",
+            "subtopics": [
+              "项目范围与简化假设：单市场、有限功能的可完成范围。",
+              "组件划分与接口：网关、风控、撮合、行情的边界。",
+              "确定性与可重放要求：全链路可重放验证。",
+              "综合验收与演示：功能、性能、故障恢复的完整演示。"
+            ]
+          }
+        ]
+      }
+    ],
+    "appendices": [
+      {
+        "id": "A",
+        "title": "数学与理论基础",
+        "title_en": "Mathematical and Theoretical Foundations",
+        "topics": [
+          "Probability Theory",
+          "Statistics",
+          "Queueing Theory",
+          "Graph Theory",
+          "Set Theory",
+          "Information Theory",
+          "Formal Methods",
+          "State Machine",
+          "Temporal Logic"
+        ]
+      },
+      {
+        "id": "B",
+        "title": "Linux 系统基础",
+        "title_en": "Linux System Fundamentals",
+        "topics": [
+          "Process and Thread",
+          "Socket Programming",
+          "epoll",
+          "io_uring",
+          "Shared Memory",
+          "IPC",
+          "File Descriptor",
+          "Signals",
+          "Scheduling",
+          "Memory Management"
+        ]
+      },
+      {
+        "id": "C",
+        "title": "C++ 分布式系统开发",
+        "title_en": "C++ Development for Distributed Systems",
+        "topics": [
+          "C++11 Concurrency",
+          "std::thread",
+          "std::mutex",
+          "std::shared_mutex",
+          "std::condition_variable",
+          "std::atomic",
+          "std::future",
+          "std::promise",
+          "Asynchronous Programming",
+          "Executors",
+          "Memory Model",
+          "Lock-Free Programming",
+          "Memory Pool",
+          "Zero-Copy",
+          "Networking Libraries"
+        ]
+      },
+      {
+        "id": "D",
+        "title": "常见分布式系统术语",
+        "title_en": "Distributed Systems Glossary",
+        "topics": [
+          "CAP",
+          "PACELC",
+          "RPC",
+          "CDC",
+          "CQRS",
+          "CRDT",
+          "SLA",
+          "SLO",
+          "SLI",
+          "RPO",
+          "RTO",
+          "WAL",
+          "ISR",
+          "DLQ",
+          "TTL",
+          "HPA",
+          "MTTR",
+          "MTBF"
+        ]
+      },
+      {
+        "id": "E",
+        "title": "经典论文与参考书籍",
+        "title_en": "Classic Papers and Reference Books",
+        "topics": [
+          "The Google File System",
+          "MapReduce: Simplified Data Processing on Large Clusters",
+          "Bigtable",
+          "Dynamo: Amazon's Highly Available Key-value Store",
+          "The Chubby Lock Service",
+          "Paxos Made Simple",
+          "In Search of an Understandable Consensus Algorithm",
+          "Time, Clocks, and the Ordering of Events in a Distributed System",
+          "Impossibility of Distributed Consensus with One Faulty Process",
+          "Designing Data-Intensive Applications",
+          "Distributed Systems: Principles and Paradigms",
+          "Database Internals"
+        ]
+      }
+    ]
+  }
+}

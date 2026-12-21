@@ -1,0 +1,6 @@
+import weakref
+
+a = 10
+b = weakref.ref(a)
+
+print(b)

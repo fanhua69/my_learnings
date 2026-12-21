@@ -1,0 +1,63 @@
+"""Shared bits for the Python dashboard (~/Python/3_python/dashboard/)."""
+import json
+import os
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path.home() / "Learning" / "my_exercises" / "3_python"
+DATA = ROOT / "dashboard" / "data.js"
+MAX_RECORDS = 100
+EXTS = {".py", ".md", ".txt", ".ipynb"}
+SKIP_DIRS = {".git", "build", "node_modules", "__pycache__", ".vscode",
+             "dashboard", "scripts", ".idea", "venv", ".venv", "target"}
+
+
+def load_data() -> dict:
+    text = DATA.read_text(encoding="utf-8")
+    return json.loads(text[text.index("{"):text.rindex("}") + 1])
+
+
+def save_data(data: dict) -> None:
+    data["generated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    data["total_books"] = len(data["books"])
+    data["total_files"] = sum(b["count"] for b in data["books"])
+    DATA.parent.mkdir(parents=True, exist_ok=True)
+    DATA.write_text(
+        "window.PYTHON_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n",
+        encoding="utf-8",
+    )
+
+
+def category_of(file_path: Path):
+    try:
+        rel = file_path.resolve().relative_to(ROOT)
+    except ValueError:
+        return None
+    if len(rel.parts) == 1 or rel.parts[0] in SKIP_DIRS:
+        return None
+    return ROOT / rel.parts[0]
+
+
+def iter_files(category: Path):
+    for dirpath, dirnames, filenames in os.walk(category):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS
+                       and not d.startswith(".")]
+        for f in filenames:
+            p = Path(dirpath) / f
+            if p.suffix.lower() in EXTS or f == "CMakeLists.txt":
+                yield p
+
+
+def count_files(category: Path) -> int:
+    return sum(1 for _ in iter_files(category))
+
+
+def find_project_root(file_path: Path) -> str:
+    home = Path.home()
+    d = file_path.resolve().parent
+    while True:
+        if (d / "CMakeLists.txt").exists():
+            return str(d)
+        if d == home or d.parent == d:
+            return str(category_of(file_path) or file_path.resolve().parent)
+        d = d.parent

@@ -1,0 +1,1474 @@
+{
+  "title": "Oracle 数据库原理、SQL 开发与性能优化完整学习教材（Oracle Database Internals, SQL Development & Performance Tuning）",
+  "language": "zh-CN / en-US",
+  "parts": [
+    {
+      "title": "第 1 部分：Oracle 数据库基础与开发环境（Part 1: Oracle Database Fundamentals & Environment）",
+      "slug": "第1部分_Oracle数据库基础与开发环境",
+      "subsections": [
+        {
+          "title": "Oracle 数据库概述（Oracle Database Overview）",
+          "slug": "Oracle数据库概述",
+          "subsections": [
+            {
+              "title": "关系型数据库、RDBMS 与 Oracle 的定位（Relational Databases, RDBMS & Oracle）",
+              "slug": "关系型数据库、RDBMS与Oracle的定位"
+            },
+            {
+              "title": "Oracle Database 版本演进：11g、12c、19c、21c、23ai（Oracle Release Evolution）",
+              "slug": "OracleDatabase版本演进：11g、12c、19c、21c、23ai"
+            },
+            {
+              "title": "Oracle Database、Oracle Client、SQL*Plus 与 SQLcl 的区别（Database, Client & Command-Line Tools）",
+              "slug": "OracleDatabase、OracleClient、SQL*Plus与SQLcl的区别"
+            },
+            {
+              "title": "Oracle 典型应用场景：OLTP、OLAP 与混合负载（Oracle Workloads: OLTP, OLAP & HTAP）",
+              "slug": "Oracle典型应用场景：OLTP、OLAP与混合负载"
+            }
+          ]
+        },
+        {
+          "title": "安装、连接与开发工具（Installation, Connectivity & Developer Tools）",
+          "slug": "安装连接与开发工具",
+          "subsections": [
+            {
+              "title": "Oracle Database 安装方式：本地、虚拟机与容器（Installation Options）",
+              "slug": "OracleDatabase安装方式：本地、虚拟机与容器"
+            },
+            {
+              "title": "SQL*Plus 与 SQLcl 基本使用（SQL*Plus & SQLcl Essentials）",
+              "slug": "SQL*Plus与SQLcl基本使用"
+            },
+            {
+              "title": "rlwrap：为交互式命令行增加 Readline 编辑能力（rlwrap & Readline）",
+              "slug": "rlwrap：为交互式命令行增加Readline编辑能力"
+            },
+            {
+              "title": "连接字符串、Easy Connect 与 TNS Names（Connection Strings & Naming）",
+              "slug": "连接字符串、EasyConnect与TNSNames"
+            },
+            {
+              "title": "用户、密码、服务名与监听器连接流程（User, Service Name & Listener）",
+              "slug": "用户、密码、服务名与监听器连接流程"
+            }
+          ]
+        },
+        {
+          "title": "SQL 基础与客户端交互（SQL Fundamentals & Client Interaction）",
+          "slug": "SQL基础与客户端交互",
+          "subsections": [
+            {
+              "title": "SQL、SQL*Plus 命令与 PL/SQL 的区别（SQL vs. SQL*Plus Commands vs. PL/SQL）",
+              "slug": "SQL、SQL*Plus命令与PL/SQL的区别"
+            },
+            {
+              "title": "语句执行、提交与脚本运行（Statement Execution, Commit & Scripts）",
+              "slug": "语句执行、提交与脚本运行"
+            },
+            {
+              "title": "常见数据字典视图：USER_、ALL_ 与 DBA_（Data Dictionary Views）",
+              "slug": "常见数据字典视图：USER_、ALL_与DBA_"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第 2 部分：Oracle 核心架构（Part 2: Oracle Database Architecture）",
+      "slug": "第2部分_Oracle核心架构",
+      "subsections": [
+        {
+          "title": "实例与数据库（Instance vs. Database）",
+          "slug": "实例与数据库",
+          "subsections": [
+            {
+              "title": "Oracle Instance 的组成：SGA 与 Background Processes（Instance Components）",
+              "slug": "OracleInstance的组成：SGA与BackgroundProcesses"
+            },
+            {
+              "title": "Database 的物理文件：Data Files、Control Files 与 Online Redo Logs（Physical Files）",
+              "slug": "Database的物理文件：DataFiles、ControlFiles与OnlineRedoLogs"
+            },
+            {
+              "title": "实例启动与关闭阶段：NOMOUNT、MOUNT、OPEN（Startup & Shutdown Phases）",
+              "slug": "实例启动与关闭阶段：NOMOUNT、MOUNT、OPEN"
+            },
+            {
+              "title": "单实例架构与多租户架构的关系（Single-Instance & Multitenant Architecture）",
+              "slug": "单实例架构与多租户架构的关系"
+            }
+          ]
+        },
+        {
+          "title": "内存架构：SGA 与 PGA（Memory Architecture: SGA & PGA）",
+          "slug": "内存架构SGA与PGA",
+          "subsections": [
+            {
+              "title": "System Global Area：Shared Pool、Database Buffer Cache、Redo Log Buffer（SGA Components）",
+              "slug": "SystemGlobalArea：SharedPool、DatabaseBufferCache、RedoLogBuffer"
+            },
+            {
+              "title": "Shared Pool：Library Cache 与 Data Dictionary Cache（Shared Pool Internals）",
+              "slug": "SharedPool：LibraryCache与DataDictionaryCache"
+            },
+            {
+              "title": "Database Buffer Cache：缓存块与脏块（Buffer Cache & Dirty Buffers）",
+              "slug": "DatabaseBufferCache：缓存块与脏块"
+            },
+            {
+              "title": "Program Global Area：排序区、Hash 区与会话私有内存（PGA & Work Areas）",
+              "slug": "ProgramGlobalArea：排序区、Hash区与会话私有内存"
+            },
+            {
+              "title": "Automatic Memory Management 与 Automatic Shared Memory Management（AMM & ASMM）",
+              "slug": "AutomaticMemoryManagement与AutomaticSharedMemoryManagement"
+            }
+          ]
+        },
+        {
+          "title": "后台进程与实例运行机制（Background Processes & Instance Operations）",
+          "slug": "后台进程与实例运行机制",
+          "subsections": [
+            {
+              "title": "DBWn：数据库缓冲区脏块写入（Database Writer）",
+              "slug": "DBWn：数据库缓冲区脏块写入"
+            },
+            {
+              "title": "LGWR：Redo Log Buffer 写入在线日志（Log Writer）",
+              "slug": "LGWR：RedoLogBuffer写入在线日志"
+            },
+            {
+              "title": "CKPT：检查点与文件头更新（Checkpoint Process）",
+              "slug": "CKPT：检查点与文件头更新"
+            },
+            {
+              "title": "SMON 与 PMON：实例恢复和进程清理（System Monitor & Process Monitor）",
+              "slug": "SMON与PMON：实例恢复和进程清理"
+            },
+            {
+              "title": "ARCn、RECO、MMON 与其他后台进程（Archiver & Auxiliary Processes）",
+              "slug": "ARCn、RECO、MMON与其他后台进程"
+            },
+            {
+              "title": "一次 COMMIT 背后的进程协作（What Happens During COMMIT）",
+              "slug": "一次COMMIT背后的进程协作"
+            }
+          ]
+        },
+        {
+          "title": "多租户架构（Multitenant Architecture）",
+          "slug": "多租户架构",
+          "subsections": [
+            {
+              "title": "CDB 与 PDB：容器数据库和可插拔数据库（Container & Pluggable Databases）",
+              "slug": "CDB与PDB：容器数据库和可插拔数据库"
+            },
+            {
+              "title": "CDB$ROOT、PDB$SEED 与用户 PDB（Root, Seed & User PDBs）",
+              "slug": "CDB$ROOT、PDB$SEED与用户PDB"
+            },
+            {
+              "title": "创建、打开、关闭与插拔 PDB（Create, Open, Close & Plug PDB）",
+              "slug": "创建、打开、关闭与插拔PDB"
+            },
+            {
+              "title": "CDB 与 PDB 范围的数据字典和用户管理（Container-Level Metadata & Users）",
+              "slug": "CDB与PDB范围的数据字典和用户管理"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第 3 部分：Oracle SQL 语言基础（Part 3: Oracle SQL Language Fundamentals）",
+      "slug": "第3部分_Oracle_SQL语言基础",
+      "subsections": [
+        {
+          "title": "数据定义语言 DDL（Data Definition Language）",
+          "slug": "数据定义语言DDL",
+          "subsections": [
+            {
+              "title": "CREATE、ALTER、DROP 与 TRUNCATE（DDL Statements）",
+              "slug": "CREATE、ALTER、DROP与TRUNCATE"
+            },
+            {
+              "title": "表、视图、序列与同义词的创建（Create Tables, Views, Sequences & Synonyms）",
+              "slug": "表、视图、序列与同义词的创建"
+            },
+            {
+              "title": "约束：PRIMARY KEY、FOREIGN KEY、UNIQUE、CHECK、NOT NULL（Constraints）",
+              "slug": "约束：PRIMARYKEY、FOREIGNKEY、UNIQUE、CHECK、NOTNULL"
+            },
+            {
+              "title": "DDL 隐式提交与事务边界（DDL Implicit Commits & Transaction Boundaries）",
+              "slug": "DDL隐式提交与事务边界"
+            }
+          ]
+        },
+        {
+          "title": "数据操作语言 DML（Data Manipulation Language）",
+          "slug": "数据操作语言DML",
+          "subsections": [
+            {
+              "title": "INSERT、UPDATE、DELETE 与 MERGE（DML Statements）",
+              "slug": "INSERT、UPDATE、DELETE与MERGE"
+            },
+            {
+              "title": "INSERT ALL 与多表插入（Multitable INSERT）",
+              "slug": "INSERTALL与多表插入"
+            },
+            {
+              "title": "RETURNING INTO 子句（RETURNING Clause）",
+              "slug": "RETURNINGINTO子句"
+            },
+            {
+              "title": "批量 DML 与 FORALL 的适用场景（Bulk DML Overview）",
+              "slug": "批量DML与FORALL的适用场景"
+            }
+          ]
+        },
+        {
+          "title": "SELECT 查询基础（SELECT Query Fundamentals）",
+          "slug": "SELECT查询基础",
+          "subsections": [
+            {
+              "title": "SELECT、FROM、WHERE 与列别名（Basic SELECT Syntax）",
+              "slug": "SELECT、FROM、WHERE与列别名"
+            },
+            {
+              "title": "DISTINCT、ORDER BY 与 NULL 排序（Distinct, Ordering & NULLs）",
+              "slug": "DISTINCT、ORDERBY与NULL排序"
+            },
+            {
+              "title": "三值逻辑：TRUE、FALSE 与 UNKNOWN（Three-Valued Logic）",
+              "slug": "三值逻辑：TRUE、FALSE与UNKNOWN"
+            },
+            {
+              "title": "字符串、数值、日期与类型转换函数（Built-in Functions & Type Conversion）",
+              "slug": "字符串、数值、日期与类型转换函数"
+            },
+            {
+              "title": "CASE、COALESCE、NVL 与 NULLIF（Conditional Expressions）",
+              "slug": "CASE、COALESCE、NVL与NULLIF"
+            }
+          ]
+        },
+        {
+          "title": "分组、聚合与分析函数（Grouping, Aggregates & Analytic Functions）",
+          "slug": "分组聚合与分析函数",
+          "subsections": [
+            {
+              "title": "GROUP BY 与 HAVING（Grouping and Filtering Groups）",
+              "slug": "GROUPBY与HAVING"
+            },
+            {
+              "title": "COUNT、SUM、AVG、MIN 与 MAX（Aggregate Functions）",
+              "slug": "COUNT、SUM、AVG、MIN与MAX"
+            },
+            {
+              "title": "窗口函数基础：OVER、PARTITION BY 与 ORDER BY（Analytic Function Syntax）",
+              "slug": "窗口函数基础：OVER、PARTITIONBY与ORDERBY"
+            },
+            {
+              "title": "ROW_NUMBER、RANK、DENSE_RANK 与 NTILE（Ranking Functions）",
+              "slug": "ROW_NUMBER、RANK、DENSE_RANK与NTILE"
+            },
+            {
+              "title": "LAG、LEAD、FIRST_VALUE 与 LAST_VALUE（Window Navigation Functions）",
+              "slug": "LAG、LEAD、FIRST_VALUE与LAST_VALUE"
+            },
+            {
+              "title": "窗口帧：ROWS、RANGE 与 GROUPS（Window Frames）",
+              "slug": "窗口帧：ROWS、RANGE与GROUPS"
+            }
+          ]
+        },
+        {
+          "title": "子查询与集合运算（Subqueries & Set Operators）",
+          "slug": "子查询与集合运算",
+          "subsections": [
+            {
+              "title": "单行子查询与多行子查询（Single-Row & Multiple-Row Subqueries）",
+              "slug": "单行子查询与多行子查询"
+            },
+            {
+              "title": "相关子查询与非相关子查询（Correlated & Non-Correlated Subqueries）",
+              "slug": "相关子查询与非相关子查询"
+            },
+            {
+              "title": "EXISTS、IN、ANY 与 ALL（Subquery Predicates）",
+              "slug": "EXISTS、IN、ANY与ALL"
+            },
+            {
+              "title": "UNION、UNION ALL、INTERSECT 与 MINUS（Set Operators）",
+              "slug": "UNION、UNIONALL、INTERSECT与MINUS"
+            },
+            {
+              "title": "WITH 子句与子查询因子化（Subquery Factoring / CTE）",
+              "slug": "WITH子句与子查询因子化"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第 4 部分：Oracle 表、数据类型与存储结构（Part 4: Tables, Data Types & Storage Structures）",
+      "slug": "第4部分_Oracle表数据类型与存储结构",
+      "subsections": [
+        {
+          "title": "Oracle 数据类型（Oracle Data Types）",
+          "slug": "Oracle数据类型",
+          "subsections": [
+            {
+              "title": "NUMBER、BINARY_FLOAT 与 BINARY_DOUBLE（Numeric Types）",
+              "slug": "NUMBER、BINARY_FLOAT与BINARY_DOUBLE"
+            },
+            {
+              "title": "CHAR、VARCHAR2、NCHAR 与 NVARCHAR2（Character Types）",
+              "slug": "CHAR、VARCHAR2、NCHAR与NVARCHAR2"
+            },
+            {
+              "title": "DATE、TIMESTAMP 与时区数据类型（Date & Time Types）",
+              "slug": "DATE、TIMESTAMP与时区数据类型"
+            },
+            {
+              "title": "RAW、BLOB、CLOB、NCLOB 与 BFILE（Binary & Large Object Types）",
+              "slug": "RAW、BLOB、CLOB、NCLOB与BFILE"
+            },
+            {
+              "title": "隐式转换、显式转换与 NLS 设置（Type Conversion & NLS）",
+              "slug": "隐式转换、显式转换与NLS设置"
+            }
+          ]
+        },
+        {
+          "title": "表与行存储机制（Tables & Row Storage）",
+          "slug": "表与行存储机制",
+          "subsections": [
+            {
+              "title": "Heap-Organized Table 与行片段（Heap Tables & Row Pieces）",
+              "slug": "Heap-OrganizedTable与行片段"
+            },
+            {
+              "title": "ROWID、物理地址与逻辑行标识（ROWID Internals）",
+              "slug": "ROWID、物理地址与逻辑行标识"
+            },
+            {
+              "title": "数据块、区与段：Block、Extent、Segment（Logical Storage Units）",
+              "slug": "数据块、区与段：Block、Extent、Segment"
+            },
+            {
+              "title": "PCTFREE、PCTUSED 与块空间管理（Block Space Management）",
+              "slug": "PCTFREE、PCTUSED与块空间管理"
+            },
+            {
+              "title": "ASSM 与 MSSM：自动与手动段空间管理（Segment Space Management）",
+              "slug": "ASSM与MSSM：自动与手动段空间管理"
+            }
+          ]
+        },
+        {
+          "title": "表空间与数据文件（Tablespaces & Data Files）",
+          "slug": "表空间与数据文件",
+          "subsections": [
+            {
+              "title": "表空间、数据文件与段之间的关系（Tablespace, Data File & Segment）",
+              "slug": "表空间、数据文件与段之间的关系"
+            },
+            {
+              "title": "SYSTEM、SYSAUX、UNDO 与 TEMP 表空间（Core Tablespaces）",
+              "slug": "SYSTEM、SYSAUX、UNDO与TEMP表空间"
+            },
+            {
+              "title": "永久、临时与撤销表空间（Permanent, Temporary & Undo Tablespaces）",
+              "slug": "永久、临时与撤销表空间"
+            },
+            {
+              "title": "Bigfile 与 Smallfile Tablespaces（Tablespace File Types）",
+              "slug": "Bigfile与SmallfileTablespaces"
+            },
+            {
+              "title": "自动扩展、数据文件调整与空间监控（Autoextend & Space Monitoring）",
+              "slug": "自动扩展、数据文件调整与空间监控"
+            }
+          ]
+        },
+        {
+          "title": "特殊表结构（Special Table Organizations）",
+          "slug": "特殊表结构",
+          "subsections": [
+            {
+              "title": "索引组织表 IOT（Index-Organized Tables）",
+              "slug": "索引组织表IOT"
+            },
+            {
+              "title": "外部表 External Tables（External Tables）",
+              "slug": "外部表ExternalTables"
+            },
+            {
+              "title": "临时表 GTT 与 Private Temporary Tables（Temporary Tables）",
+              "slug": "临时表GTT与PrivateTemporaryTables"
+            },
+            {
+              "title": "簇表 Clustered Tables 与嵌套表概览（Clustered & Nested Tables）",
+              "slug": "簇表ClusteredTables与嵌套表概览"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第 5 部分：Oracle 索引原理与设计（Part 5: Oracle Indexing Internals & Design）",
+      "slug": "第5部分_Oracle索引原理与设计",
+      "subsections": [
+        {
+          "title": "B-tree 索引结构（B-tree Index Structure）",
+          "slug": "Btree索引结构",
+          "subsections": [
+            {
+              "title": "根节点、分支节点与叶子节点（Root, Branch & Leaf Blocks）",
+              "slug": "根节点、分支节点与叶子节点"
+            },
+            {
+              "title": "键值排序、ROWID 与索引条目（Index Entries & ROWID）",
+              "slug": "键值排序、ROWID与索引条目"
+            },
+            {
+              "title": "索引高度、选择性与聚簇因子（Height, Selectivity & Clustering Factor）",
+              "slug": "索引高度、选择性与聚簇因子"
+            },
+            {
+              "title": "索引范围扫描、唯一扫描与全扫描（Range, Unique & Full Index Scans）",
+              "slug": "索引范围扫描、唯一扫描与全扫描"
+            }
+          ]
+        },
+        {
+          "title": "索引类型与适用场景（Index Types & Use Cases）",
+          "slug": "索引类型与适用场景",
+          "subsections": [
+            {
+              "title": "B-tree 与 Bitmap Index（B-tree vs. Bitmap Indexes）",
+              "slug": "B-tree与BitmapIndex"
+            },
+            {
+              "title": "复合索引与列顺序设计（Composite Indexes & Column Ordering）",
+              "slug": "复合索引与列顺序设计"
+            },
+            {
+              "title": "函数索引与基于表达式的访问（Function-Based Indexes）",
+              "slug": "函数索引与基于表达式的访问"
+            },
+            {
+              "title": "反向键索引 Reverse Key Index（Reverse Key Indexes）",
+              "slug": "反向键索引ReverseKeyIndex"
+            },
+            {
+              "title": "降序索引、不可见索引与压缩索引（Descending, Invisible & Compressed Indexes）",
+              "slug": "降序索引、不可见索引与压缩索引"
+            },
+            {
+              "title": "域索引与 Oracle Text 索引概览（Domain & Oracle Text Indexes）",
+              "slug": "域索引与OracleText索引概览"
+            }
+          ]
+        },
+        {
+          "title": "索引访问路径与成本（Index Access Paths & Costs）",
+          "slug": "索引访问路径与成本",
+          "subsections": [
+            {
+              "title": "Index Range Scan 与回表（Index Range Scan & Table Access by ROWID）",
+              "slug": "IndexRangeScan与回表"
+            },
+            {
+              "title": "Index Unique Scan 与 Index Skip Scan（Unique & Skip Scans）",
+              "slug": "IndexUniqueScan与IndexSkipScan"
+            },
+            {
+              "title": "Index Fast Full Scan 与 Index Full Scan（Index Full Scans）",
+              "slug": "IndexFastFullScan与IndexFullScan"
+            },
+            {
+              "title": "覆盖访问、回表次数与聚簇因子（Covering Access & Table Lookup Cost）",
+              "slug": "覆盖访问、回表次数与聚簇因子"
+            },
+            {
+              "title": "索引维护成本：INSERT、UPDATE 与 DELETE（Index Maintenance Overhead）",
+              "slug": "索引维护成本：INSERT、UPDATE与DELETE"
+            }
+          ]
+        },
+        {
+          "title": "索引设计与常见误区（Index Design & Anti-Patterns）",
+          "slug": "索引设计与常见误区",
+          "subsections": [
+            {
+              "title": "低选择性列、NULL 与索引使用条件（Low Selectivity & NULL Behavior）",
+              "slug": "低选择性列、NULL与索引使用条件"
+            },
+            {
+              "title": "函数包裹、隐式转换与索引访问（Functions, Implicit Conversion & Index Usage）",
+              "slug": "函数包裹、隐式转换与索引访问"
+            },
+            {
+              "title": "复合索引的前导列与跳跃扫描（Leading Columns & Skip Scan）",
+              "slug": "复合索引的前导列与跳跃扫描"
+            },
+            {
+              "title": "过多索引对写入性能的影响（Index Overhead on DML）",
+              "slug": "过多索引对写入性能的影响"
+            },
+            {
+              "title": "索引重建、COALESCE 与维护判断（Rebuild vs. Coalesce）",
+              "slug": "索引重建、COALESCE与维护判断"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第 6 部分：事务、锁与并发控制（Part 6: Transactions, Locking & Concurrency Control）",
+      "slug": "第6部分_事务锁与并发控制",
+      "subsections": [
+        {
+          "title": "事务基础与 ACID（Transaction Fundamentals & ACID）",
+          "slug": "事务基础与ACID",
+          "subsections": [
+            {
+              "title": "事务边界：BEGIN、COMMIT 与 ROLLBACK（Transaction Boundaries）",
+              "slug": "事务边界：BEGIN、COMMIT与ROLLBACK"
+            },
+            {
+              "title": "SAVEPOINT 与部分回滚（Savepoints & Partial Rollback）",
+              "slug": "SAVEPOINT与部分回滚"
+            },
+            {
+              "title": "原子性、一致性、隔离性与持久性（Atomicity, Consistency, Isolation & Durability）",
+              "slug": "原子性、一致性、隔离性与持久性"
+            },
+            {
+              "title": "自动提交、DDL 隐式提交与客户端行为（Autocommit & Client Behavior）",
+              "slug": "自动提交、DDL隐式提交与客户端行为"
+            }
+          ]
+        },
+        {
+          "title": "UNDO、REDO 与一致性读（UNDO, REDO & Read Consistency）",
+          "slug": "UNDOREDO与一致性读",
+          "subsections": [
+            {
+              "title": "UNDO 数据与回滚段（Undo Data & Undo Segments）",
+              "slug": "UNDO数据与回滚段"
+            },
+            {
+              "title": "REDO 记录与 Online Redo Log（Redo Records & Online Redo Logs）",
+              "slug": "REDO记录与OnlineRedoLog"
+            },
+            {
+              "title": "UNDO 与 REDO 的职责区别（Undo vs. Redo）",
+              "slug": "UNDO与REDO的职责区别"
+            },
+            {
+              "title": "SCN：System Change Number（SCN Fundamentals）",
+              "slug": "SCN：SystemChangeNumber"
+            },
+            {
+              "title": "多版本读一致性 MVCC 与一致性读（Multi-Version Concurrency Control）",
+              "slug": "多版本读一致性MVCC与一致性读"
+            },
+            {
+              "title": "Read Consistency、CR 构造与一致性读块（Consistent Read & CR Blocks）",
+              "slug": "ReadConsistency、CR构造与一致性读块"
+            },
+            {
+              "title": "ORA-01555 Snapshot Too Old 的原因与诊断（Snapshot Too Old）",
+              "slug": "ORA-01555SnapshotTooOld的原因与诊断"
+            }
+          ]
+        },
+        {
+          "title": "锁机制与并发问题（Locking & Concurrency Problems）",
+          "slug": "锁机制与并发问题",
+          "subsections": [
+            {
+              "title": "行级锁、表级锁与 TM/TX 锁（Row, Table, TM & TX Locks）",
+              "slug": "行级锁、表级锁与TM/TX锁"
+            },
+            {
+              "title": "锁定读取与 SELECT FOR UPDATE（SELECT FOR UPDATE）",
+              "slug": "锁定读取与SELECTFORUPDATE"
+            },
+            {
+              "title": "死锁检测、ORA-00060 与诊断（Deadlocks & Diagnosis）",
+              "slug": "死锁检测、ORA-00060与诊断"
+            },
+            {
+              "title": "阻塞会话、锁等待与等待链（Blocking Sessions & Wait Chains）",
+              "slug": "阻塞会话、锁等待与等待链"
+            },
+            {
+              "title": "乐观并发控制与版本列设计（Optimistic Concurrency Control）",
+              "slug": "乐观并发控制与版本列设计"
+            }
+          ]
+        },
+        {
+          "title": "隔离级别与并发语义（Isolation Levels & Concurrency Semantics）",
+          "slug": "隔离级别与并发语义",
+          "subsections": [
+            {
+              "title": "READ COMMITTED：语句级一致性（Statement-Level Read Consistency）",
+              "slug": "READCOMMITTED：语句级一致性"
+            },
+            {
+              "title": "SERIALIZABLE：事务级一致性与 ORA-08177（Transaction-Level Consistency）",
+              "slug": "SERIALIZABLE：事务级一致性与ORA-08177"
+            },
+            {
+              "title": "READ ONLY 事务（Read-Only Transactions）",
+              "slug": "READONLY事务"
+            },
+            {
+              "title": "Oracle 隔离语义与其他数据库的差异（Oracle vs. Other RDBMS Isolation）",
+              "slug": "Oracle隔离语义与其他数据库的差异"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第 7 部分：Oracle 查询优化器与执行计划（Part 7: Oracle Optimizer & Execution Plans）",
+      "slug": "第7部分_Oracle查询优化器与执行计划",
+      "subsections": [
+        {
+          "title": "SQL 执行生命周期（SQL Execution Lifecycle）",
+          "slug": "SQL执行生命周期",
+          "subsections": [
+            {
+              "title": "SQL 解析、语义检查与权限检查（Parsing, Semantic & Privilege Checks）",
+              "slug": "SQL解析、语义检查与权限检查"
+            },
+            {
+              "title": "软解析与硬解析（Soft Parse vs. Hard Parse）",
+              "slug": "软解析与硬解析"
+            },
+            {
+              "title": "共享池、游标与 Parent/Child Cursor（Shared Pool & Cursors）",
+              "slug": "共享池、游标与Parent/ChildCursor"
+            },
+            {
+              "title": "绑定变量、绑定窥探与游标共享（Bind Variables & Cursor Sharing）",
+              "slug": "绑定变量、绑定窥探与游标共享"
+            },
+            {
+              "title": "执行、取数与客户端往返（Execute, Fetch & Client Round Trips）",
+              "slug": "执行、取数与客户端往返"
+            }
+          ]
+        },
+        {
+          "title": "优化器基础（Cost-Based Optimizer Fundamentals）",
+          "slug": "优化器基础",
+          "subsections": [
+            {
+              "title": "基于成本的优化器 CBO（Cost-Based Optimizer）",
+              "slug": "基于成本的优化器CBO"
+            },
+            {
+              "title": "查询转换：视图合并、谓词推进与子查询展开（Query Transformations）",
+              "slug": "查询转换：视图合并、谓词推进与子查询展开"
+            },
+            {
+              "title": "基数估算 Cardinality Estimation（Cardinality Estimation）",
+              "slug": "基数估算CardinalityEstimation"
+            },
+            {
+              "title": "选择率 Selectivity 与数据分布（Selectivity & Data Distribution）",
+              "slug": "选择率Selectivity与数据分布"
+            },
+            {
+              "title": "系统统计信息、对象统计信息与直方图（System Stats, Object Stats & Histograms）",
+              "slug": "系统统计信息、对象统计信息与直方图"
+            },
+            {
+              "title": "动态采样与自适应优化（Dynamic Sampling & Adaptive Optimization）",
+              "slug": "动态采样与自适应优化"
+            }
+          ]
+        },
+        {
+          "title": "执行计划阅读（Reading Oracle Execution Plans）",
+          "slug": "执行计划阅读",
+          "subsections": [
+            {
+              "title": "EXPLAIN PLAN 与 DBMS_XPLAN（Explain Plan & DBMS_XPLAN）",
+              "slug": "EXPLAINPLAN与DBMS_XPLAN"
+            },
+            {
+              "title": "DISPLAY、DISPLAY_CURSOR 与 ALLSTATS LAST（Plan Display Functions）",
+              "slug": "DISPLAY、DISPLAY_CURSOR与ALLSTATSLAST"
+            },
+            {
+              "title": "估算行数 E-Rows 与实际行数 A-Rows（Estimated vs. Actual Rows）",
+              "slug": "估算行数E-Rows与实际行数A-Rows"
+            },
+            {
+              "title": "Starts、Buffers、Reads、A-Time 与执行次数（Plan Runtime Metrics）",
+              "slug": "Starts、Buffers、Reads、A-Time与执行次数"
+            },
+            {
+              "title": "Predicate Information：Access 与 Filter Predicate（Access vs. Filter Predicates）",
+              "slug": "PredicateInformation：Access与FilterPredicate"
+            },
+            {
+              "title": "Plan Hash Value 与执行计划稳定性（Plan Hash Value & Stability）",
+              "slug": "PlanHashValue与执行计划稳定性"
+            },
+            {
+              "title": "V$SQL_PLAN、V$SQL 与相关动态性能视图（Dynamic Performance Views）",
+              "slug": "V$SQL_PLAN、V$SQL与相关动态性能视图"
+            }
+          ]
+        },
+        {
+          "title": "Oracle 执行计划操作符（Oracle Plan Operations）",
+          "slug": "Oracle执行计划操作符",
+          "subsections": [
+            {
+              "title": "TABLE ACCESS FULL 与 TABLE ACCESS BY INDEX ROWID（Table Access Operations）",
+              "slug": "TABLEACCESSFULL与TABLEACCESSBYINDEXROWID"
+            },
+            {
+              "title": "INDEX RANGE SCAN、UNIQUE SCAN 与 FAST FULL SCAN（Index Operations）",
+              "slug": "INDEXRANGESCAN、UNIQUESCAN与FASTFULLSCAN"
+            },
+            {
+              "title": "NESTED LOOPS 与 NESTED LOOPS OUTER（Nested Loop Operations）",
+              "slug": "NESTEDLOOPS与NESTEDLOOPSOUTER"
+            },
+            {
+              "title": "HASH JOIN 与 HASH JOIN OUTER（Hash Join Operations）",
+              "slug": "HASHJOIN与HASHJOINOUTER"
+            },
+            {
+              "title": "MERGE JOIN 与 SORT MERGE JOIN（Sort Merge Join Operations）",
+              "slug": "MERGEJOIN与SORTMERGEJOIN"
+            },
+            {
+              "title": "SORT、HASH GROUP BY 与 WINDOW SORT（Sort & Aggregation Operations）",
+              "slug": "SORT、HASHGROUPBY与WINDOWSORT"
+            },
+            {
+              "title": "FILTER、VIEW、UNION-ALL 与 CONCATENATION（Other Plan Operations）",
+              "slug": "FILTER、VIEW、UNION-ALL与CONCATENATION"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第 8 部分：Oracle SQL 查询优化实战（Part 8: Oracle SQL Query Optimization in Practice）",
+      "slug": "第8部分_Oracle_SQL查询优化实战",
+      "subsections": [
+        {
+          "title": "JOIN 算法与连接顺序（Join Algorithms & Join Ordering）",
+          "slug": "JOIN算法与连接顺序",
+          "subsections": [
+            {
+              "title": "Nested Loop Join：驱动表、内表与探测次数（Nested Loop Join）",
+              "slug": "NestedLoopJoin：驱动表、内表与探测次数"
+            },
+            {
+              "title": "Hash Join：构建侧、探测侧与 Hash Area（Hash Join）",
+              "slug": "HashJoin：构建侧、探测侧与HashArea"
+            },
+            {
+              "title": "Sort Merge Join：排序、归并与适用场景（Sort Merge Join）",
+              "slug": "SortMergeJoin：排序、归并与适用场景"
+            },
+            {
+              "title": "连接顺序、连接基数与 Join Order（Join Order & Cardinality）",
+              "slug": "连接顺序、连接基数与JoinOrder"
+            },
+            {
+              "title": "外连接、半连接与反连接（Outer, Semi & Anti Joins）",
+              "slug": "外连接、半连接与反连接"
+            },
+            {
+              "title": "笛卡尔连接与意外行数膨胀（Cartesian Joins & Row Explosion）",
+              "slug": "笛卡尔连接与意外行数膨胀"
+            }
+          ]
+        },
+        {
+          "title": "谓词与过滤优化（Predicate & Filter Optimization）",
+          "slug": "谓词与过滤优化",
+          "subsections": [
+            {
+              "title": "尽早过滤与谓词下推（Filter Early & Predicate Pushdown）",
+              "slug": "尽早过滤与谓词下推"
+            },
+            {
+              "title": "SARGability 与可搜索谓词（SARGable Predicates）",
+              "slug": "SARGability与可搜索谓词"
+            },
+            {
+              "title": "OR Expansion、IN-list 与谓词改写（Predicate Transformations）",
+              "slug": "ORExpansion、IN-list与谓词改写"
+            },
+            {
+              "title": "函数、隐式类型转换与日期范围条件（Functions, Implicit Conversion & Date Ranges）",
+              "slug": "函数、隐式类型转换与日期范围条件"
+            },
+            {
+              "title": "EXISTS 与 JOIN 的语义和执行差异（EXISTS vs. JOIN）",
+              "slug": "EXISTS与JOIN的语义和执行差异"
+            }
+          ]
+        },
+        {
+          "title": "排序、聚合与分页优化（Sorting, Aggregation & Pagination）",
+          "slug": "排序聚合与分页优化",
+          "subsections": [
+            {
+              "title": "ORDER BY 与 SORT ORDER BY 的成本（Sorting Cost）",
+              "slug": "ORDERBY与SORTORDERBY的成本"
+            },
+            {
+              "title": "GROUP BY：Hash Aggregation 与 Sort Aggregation（Aggregation Strategies）",
+              "slug": "GROUPBY：HashAggregation与SortAggregation"
+            },
+            {
+              "title": "Top-N 查询与 STOPKEY（Top-N & STOPKEY）",
+              "slug": "Top-N查询与STOPKEY"
+            },
+            {
+              "title": "ROWNUM、OFFSET/FETCH 与分页实现（Pagination Techniques）",
+              "slug": "ROWNUM、OFFSET/FETCH与分页实现"
+            },
+            {
+              "title": "深分页问题与 Keyset Pagination（Deep Pagination & Keyset Pagination）",
+              "slug": "深分页问题与KeysetPagination"
+            },
+            {
+              "title": "窗口函数的排序与内存开销（Analytic Functions & Sort Cost）",
+              "slug": "窗口函数的排序与内存开销"
+            }
+          ]
+        },
+        {
+          "title": "子查询、视图与物化视图优化（Subqueries, Views & Materialized Views）",
+          "slug": "子查询视图与物化视图优化",
+          "subsections": [
+            {
+              "title": "子查询展开与相关子查询改写（Subquery Unnesting）",
+              "slug": "子查询展开与相关子查询改写"
+            },
+            {
+              "title": "视图合并与不可合并视图（View Merging）",
+              "slug": "视图合并与不可合并视图"
+            },
+            {
+              "title": "WITH 子句的内联与物化行为（CTE Inlining & Materialization）",
+              "slug": "WITH子句的内联与物化行为"
+            },
+            {
+              "title": "物化视图、查询重写与刷新（Materialized Views & Query Rewrite）",
+              "slug": "物化视图、查询重写与刷新"
+            },
+            {
+              "title": "结果缓存 Result Cache 的适用条件（Result Cache）",
+              "slug": "结果缓存ResultCache的适用条件"
+            }
+          ]
+        },
+        {
+          "title": "SQL 调优方法论与案例（SQL Tuning Methodology & Case Studies）",
+          "slug": "SQL调优方法论与案例",
+          "subsections": [
+            {
+              "title": "建立基线：执行时间、Buffers、Reads 与行数（Establishing a Baseline）",
+              "slug": "建立基线：执行时间、Buffers、Reads与行数"
+            },
+            {
+              "title": "定位瓶颈：CPU、I/O、锁等待与网络往返（Finding the Bottleneck）",
+              "slug": "定位瓶颈：CPU、I/O、锁等待与网络往返"
+            },
+            {
+              "title": "一次只改变一个变量的实验方法（Controlled Tuning Experiments）",
+              "slug": "一次只改变一个变量的实验方法"
+            },
+            {
+              "title": "统计信息错误与基数估算偏差案例（Cardinality Misestimation Case Study）",
+              "slug": "统计信息错误与基数估算偏差案例"
+            },
+            {
+              "title": "多表 JOIN 与时间窗口聚合优化案例（Multi-Table Join & Window Aggregation Case Study）",
+              "slug": "多表JOIN与时间窗口聚合优化案例"
+            },
+            {
+              "title": "绑定变量与数据倾斜导致的计划变化（Bind Peeking & Data Skew Case Study）",
+              "slug": "绑定变量与数据倾斜导致的计划变化"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第 9 部分：PL/SQL 程序设计（Part 9: PL/SQL Programming）",
+      "slug": "第9部分_PL_SQL程序设计",
+      "subsections": [
+        {
+          "title": "PL/SQL 基础结构（PL/SQL Fundamentals）",
+          "slug": "PLSQL基础结构",
+          "subsections": [
+            {
+              "title": "匿名块、DECLARE、BEGIN 与 EXCEPTION（Anonymous Blocks）",
+              "slug": "匿名块、DECLARE、BEGIN与EXCEPTION"
+            },
+            {
+              "title": "变量、常量、作用域与数据类型（Variables, Constants & Scope）",
+              "slug": "变量、常量、作用域与数据类型"
+            },
+            {
+              "title": "%TYPE 与 %ROWTYPE（Anchored Declarations）",
+              "slug": "%TYPE与%ROWTYPE"
+            },
+            {
+              "title": "条件语句与循环语句（Conditionals & Loops）",
+              "slug": "条件语句与循环语句"
+            }
+          ]
+        },
+        {
+          "title": "游标与集合（Cursors & Collections）",
+          "slug": "游标与集合",
+          "subsections": [
+            {
+              "title": "隐式游标与显式游标（Implicit & Explicit Cursors）",
+              "slug": "隐式游标与显式游标"
+            },
+            {
+              "title": "游标属性：%FOUND、%NOTFOUND、%ROWCOUNT（Cursor Attributes）",
+              "slug": "游标属性：%FOUND、%NOTFOUND、%ROWCOUNT"
+            },
+            {
+              "title": "参数化游标与 REF CURSOR（Parameterized Cursors & REF CURSOR）",
+              "slug": "参数化游标与REFCURSOR"
+            },
+            {
+              "title": "Associative Array、Nested Table 与 VARRAY（PL/SQL Collections）",
+              "slug": "AssociativeArray、NestedTable与VARRAY"
+            },
+            {
+              "title": "BULK COLLECT 与 FORALL（Bulk Processing）",
+              "slug": "BULKCOLLECT与FORALL"
+            }
+          ]
+        },
+        {
+          "title": "过程、函数、包与触发器（Procedures, Functions, Packages & Triggers）",
+          "slug": "过程函数包与触发器",
+          "subsections": [
+            {
+              "title": "存储过程与函数（Stored Procedures & Functions）",
+              "slug": "存储过程与函数"
+            },
+            {
+              "title": "Package Specification 与 Package Body（Packages）",
+              "slug": "PackageSpecification与PackageBody"
+            },
+            {
+              "title": "数据库触发器与触发时机（Database Triggers）",
+              "slug": "数据库触发器与触发时机"
+            },
+            {
+              "title": "Compound Triggers 与变异表错误（Compound Triggers & Mutating Table）",
+              "slug": "CompoundTriggers与变异表错误"
+            },
+            {
+              "title": "自治事务 PRAGMA AUTONOMOUS_TRANSACTION（Autonomous Transactions）",
+              "slug": "自治事务PRAGMAAUTONOMOUS_TRANSACTION"
+            }
+          ]
+        },
+        {
+          "title": "异常处理与 PL/SQL 性能（Exception Handling & PL/SQL Performance）",
+          "slug": "异常处理与PLSQL性能",
+          "subsections": [
+            {
+              "title": "预定义异常、自定义异常与 RAISE_APPLICATION_ERROR（Exceptions）",
+              "slug": "预定义异常、自定义异常与RAISE_APPLICATION_ERROR"
+            },
+            {
+              "title": "动态 SQL：EXECUTE IMMEDIATE 与 DBMS_SQL（Dynamic SQL）",
+              "slug": "动态SQL：EXECUTEIMMEDIATE与DBMS_SQL"
+            },
+            {
+              "title": "PL/SQL 与 SQL 引擎切换成本（Context Switching）",
+              "slug": "PL/SQL与SQL引擎切换成本"
+            },
+            {
+              "title": "批量绑定、减少 SQL 调用与性能诊断（Bulk Binding & Tuning）",
+              "slug": "批量绑定、减少SQL调用与性能诊断"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第 10 部分：分区、并行与大规模数据处理（Part 10: Partitioning, Parallelism & Large-Scale Data Processing）",
+      "slug": "第10部分_分区并行与大规模数据处理",
+      "subsections": [
+        {
+          "title": "分区表原理（Partitioning Fundamentals）",
+          "slug": "分区表原理",
+          "subsections": [
+            {
+              "title": "Range、List、Hash 与组合分区（Partitioning Methods）",
+              "slug": "Range、List、Hash与组合分区"
+            },
+            {
+              "title": "Interval Partitioning 与自动分区扩展（Interval Partitioning）",
+              "slug": "IntervalPartitioning与自动分区扩展"
+            },
+            {
+              "title": "分区键选择与数据生命周期管理（Partition Key Design & Data Lifecycle）",
+              "slug": "分区键选择与数据生命周期管理"
+            },
+            {
+              "title": "分区裁剪 Partition Pruning（Partition Pruning）",
+              "slug": "分区裁剪PartitionPruning"
+            },
+            {
+              "title": "分区级索引与全局索引（Local vs. Global Indexes）",
+              "slug": "分区级索引与全局索引"
+            }
+          ]
+        },
+        {
+          "title": "分区维护与数据装载（Partition Maintenance & Data Loading）",
+          "slug": "分区维护与数据装载",
+          "subsections": [
+            {
+              "title": "ADD、DROP、TRUNCATE 与 SPLIT PARTITION（Partition Maintenance Operations）",
+              "slug": "ADD、DROP、TRUNCATE与SPLITPARTITION"
+            },
+            {
+              "title": "EXCHANGE PARTITION 与快速数据装载（Partition Exchange Loading）",
+              "slug": "EXCHANGEPARTITION与快速数据装载"
+            },
+            {
+              "title": "外部表与 SQL*Loader（External Tables & SQL*Loader）",
+              "slug": "外部表与SQL*Loader"
+            },
+            {
+              "title": "Direct-Path Insert 与 NOLOGGING 注意事项（Direct-Path Loading & NOLOGGING）",
+              "slug": "Direct-PathInsert与NOLOGGING注意事项"
+            }
+          ]
+        },
+        {
+          "title": "并行执行（Parallel Execution）",
+          "slug": "并行执行",
+          "subsections": [
+            {
+              "title": "Parallel Query Coordinator 与 Parallel Execution Servers（Parallel Architecture）",
+              "slug": "ParallelQueryCoordinator与ParallelExecutionServers"
+            },
+            {
+              "title": "并行度 DOP 与资源消耗（Degree of Parallelism）",
+              "slug": "并行度DOP与资源消耗"
+            },
+            {
+              "title": "并行扫描、并行 JOIN 与并行聚合（Parallel Operations）",
+              "slug": "并行扫描、并行JOIN与并行聚合"
+            },
+            {
+              "title": "PX SEND、PX RECEIVE 与数据分发方式（Parallel Data Distribution）",
+              "slug": "PXSEND、PXRECEIVE与数据分发方式"
+            },
+            {
+              "title": "并行执行的适用边界与 OLTP 风险（Parallelism Trade-Offs）",
+              "slug": "并行执行的适用边界与OLTP风险"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第 11 部分：性能监控、诊断与调优工具（Part 11: Performance Monitoring, Diagnostics & Tuning Tools）",
+      "slug": "第11部分_性能监控诊断与调优工具",
+      "subsections": [
+        {
+          "title": "等待事件与性能模型（Wait Events & Performance Model）",
+          "slug": "等待事件与性能模型",
+          "subsections": [
+            {
+              "title": "DB Time、DB CPU 与 Average Active Sessions（AAS）",
+              "slug": "DBTime、DBCPU与AverageActiveSessions"
+            },
+            {
+              "title": "前台等待事件与后台等待事件（Foreground & Background Waits）",
+              "slug": "前台等待事件与后台等待事件"
+            },
+            {
+              "title": "常见等待：db file sequential read 与 scattered read（I/O Waits）",
+              "slug": "常见等待：dbfilesequentialread与scatteredread"
+            },
+            {
+              "title": "Concurrency、Commit 与锁相关等待（Concurrency & Commit Waits）",
+              "slug": "Concurrency、Commit与锁相关等待"
+            },
+            {
+              "title": "等待事件分类：User I/O、System I/O、Concurrency 等（Wait Classifications）",
+              "slug": "等待事件分类：UserI/O、SystemI/O、Concurrency等"
+            }
+          ]
+        },
+        {
+          "title": "动态性能视图与监控（Dynamic Performance Views & Monitoring）",
+          "slug": "动态性能视图与监控",
+          "subsections": [
+            {
+              "title": "V$SESSION、V$PROCESS 与会话状态（Session Monitoring）",
+              "slug": "V$SESSION、V$PROCESS与会话状态"
+            },
+            {
+              "title": "V$SQL、V$SQLSTATS 与 SQL 统计（SQL Statistics）",
+              "slug": "V$SQL、V$SQLSTATS与SQL统计"
+            },
+            {
+              "title": "V$SYSTEM_EVENT、V$SESSION_WAIT 与等待分析（Wait Event Views）",
+              "slug": "V$SYSTEM_EVENT、V$SESSION_WAIT与等待分析"
+            },
+            {
+              "title": "V$SEGMENT_STATISTICS 与对象级统计（Segment Statistics）",
+              "slug": "V$SEGMENT_STATISTICS与对象级统计"
+            },
+            {
+              "title": "ASH、AWR 与 ADDM 概念及许可边界（ASH, AWR & ADDM）",
+              "slug": "ASH、AWR与ADDM概念及许可边界"
+            }
+          ]
+        },
+        {
+          "title": "SQL 调优工具（SQL Tuning Tools）",
+          "slug": "SQL调优工具",
+          "subsections": [
+            {
+              "title": "SQL Trace 与 TKPROF（SQL Trace & TKPROF）",
+              "slug": "SQLTrace与TKPROF"
+            },
+            {
+              "title": "DBMS_XPLAN 与实时执行计划（Execution Plan Diagnostics）",
+              "slug": "DBMS_XPLAN与实时执行计划"
+            },
+            {
+              "title": "SQL Monitor 与长时间运行 SQL 监控（SQL Monitoring）",
+              "slug": "SQLMonitor与长时间运行SQL监控"
+            },
+            {
+              "title": "SQL Tuning Advisor 与 SQL Access Advisor（Advisors）",
+              "slug": "SQLTuningAdvisor与SQLAccessAdvisor"
+            },
+            {
+              "title": "SQL Plan Management 与 SQL Plan Baselines（Plan Stability）",
+              "slug": "SQLPlanManagement与SQLPlanBaselines"
+            }
+          ]
+        },
+        {
+          "title": "性能问题诊断流程（Performance Troubleshooting Workflow）",
+          "slug": "性能问题诊断流程",
+          "subsections": [
+            {
+              "title": "从用户症状到数据库证据（Symptom-to-Evidence Workflow）",
+              "slug": "从用户症状到数据库证据"
+            },
+            {
+              "title": "区分 CPU、I/O、内存、锁与网络瓶颈（Bottleneck Classification）",
+              "slug": "区分CPU、I/O、内存、锁与网络瓶颈"
+            },
+            {
+              "title": "慢 SQL、慢事务与连接池问题（Slow SQL, Transactions & Connection Pools）",
+              "slug": "慢SQL、慢事务与连接池问题"
+            },
+            {
+              "title": "基线、回归测试与变更验证（Baseline & Regression Validation）",
+              "slug": "基线、回归测试与变更验证"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第 12 部分：备份、恢复与高可用（Part 12: Backup, Recovery & High Availability）",
+      "slug": "第12部分_备份恢复与高可用",
+      "subsections": [
+        {
+          "title": "实例恢复与介质恢复（Instance Recovery & Media Recovery）",
+          "slug": "实例恢复与介质恢复",
+          "subsections": [
+            {
+              "title": "检查点、检查点队列与实例崩溃恢复（Checkpoint & Crash Recovery）",
+              "slug": "检查点、检查点队列与实例崩溃恢复"
+            },
+            {
+              "title": "归档模式与非归档模式（ARCHIVELOG vs. NOARCHIVELOG）",
+              "slug": "归档模式与非归档模式"
+            },
+            {
+              "title": "完全恢复与不完全恢复（Complete & Incomplete Recovery）",
+              "slug": "完全恢复与不完全恢复"
+            },
+            {
+              "title": "SCN、时间点恢复与恢复窗口（SCN & Point-in-Time Recovery）",
+              "slug": "SCN、时间点恢复与恢复窗口"
+            }
+          ]
+        },
+        {
+          "title": "RMAN 备份与恢复（RMAN Backup & Recovery）",
+          "slug": "RMAN备份与恢复",
+          "subsections": [
+            {
+              "title": "RMAN 架构、通道与目标数据库连接（RMAN Architecture）",
+              "slug": "RMAN架构、通道与目标数据库连接"
+            },
+            {
+              "title": "全备份、增量备份与备份集（Full, Incremental & Backup Sets）",
+              "slug": "全备份、增量备份与备份集"
+            },
+            {
+              "title": "控制文件、SPFILE 与归档日志备份（Control File & Archived Log Backups）",
+              "slug": "控制文件、SPFILE与归档日志备份"
+            },
+            {
+              "title": "RESTORE、RECOVER 与验证（Restore, Recover & Validation）",
+              "slug": "RESTORE、RECOVER与验证"
+            },
+            {
+              "title": "Block Media Recovery 与损坏块处理（Block Media Recovery）",
+              "slug": "BlockMediaRecovery与损坏块处理"
+            }
+          ]
+        },
+        {
+          "title": "Data Guard 与灾难恢复（Data Guard & Disaster Recovery）",
+          "slug": "DataGuard与灾难恢复",
+          "subsections": [
+            {
+              "title": "Physical Standby 与 Redo Apply（Physical Standby）",
+              "slug": "PhysicalStandby与RedoApply"
+            },
+            {
+              "title": "Logical Standby 与 SQL Apply（Logical Standby）",
+              "slug": "LogicalStandby与SQLApply"
+            },
+            {
+              "title": "同步与异步传输模式（SYNC vs. ASYNC Transport）",
+              "slug": "同步与异步传输模式"
+            },
+            {
+              "title": "Switchover、Failover 与角色转换（Role Transitions）",
+              "slug": "Switchover、Failover与角色转换"
+            },
+            {
+              "title": "保护模式与数据丢失窗口（Protection Modes & Data Loss）",
+              "slug": "保护模式与数据丢失窗口"
+            }
+          ]
+        },
+        {
+          "title": "Oracle RAC 与集群高可用（Oracle RAC & Cluster High Availability）",
+          "slug": "OracleRAC与集群高可用",
+          "subsections": [
+            {
+              "title": "RAC 架构与多实例共享数据库（RAC Architecture）",
+              "slug": "RAC架构与多实例共享数据库"
+            },
+            {
+              "title": "Cache Fusion 与 Global Cache（Cache Fusion）",
+              "slug": "CacheFusion与GlobalCache"
+            },
+            {
+              "title": "服务、负载均衡与故障转移（Services, Load Balancing & Failover）",
+              "slug": "服务、负载均衡与故障转移"
+            },
+            {
+              "title": "RAC 与 Data Guard 的职责区别（RAC vs. Data Guard）",
+              "slug": "RAC与DataGuard的职责区别"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第 13 部分：安全、用户管理与数据库运维（Part 13: Security, User Management & Administration）",
+      "slug": "第13部分_安全用户管理与数据库运维",
+      "subsections": [
+        {
+          "title": "用户、角色与权限（Users, Roles & Privileges）",
+          "slug": "用户角色与权限",
+          "subsections": [
+            {
+              "title": "CREATE USER、ALTER USER 与 PROFILE（User Management）",
+              "slug": "CREATEUSER、ALTERUSER与PROFILE"
+            },
+            {
+              "title": "系统权限与对象权限（System vs. Object Privileges）",
+              "slug": "系统权限与对象权限"
+            },
+            {
+              "title": "角色、最小权限原则与权限传递（Roles & Least Privilege）",
+              "slug": "角色、最小权限原则与权限传递"
+            },
+            {
+              "title": "代理认证、外部认证与统一审计概览（Authentication & Auditing）",
+              "slug": "代理认证、外部认证与统一审计概览"
+            }
+          ]
+        },
+        {
+          "title": "数据库安全（Database Security）",
+          "slug": "数据库安全",
+          "subsections": [
+            {
+              "title": "密码策略、账户锁定与资源限制（Password Policies & Profiles）",
+              "slug": "密码策略、账户锁定与资源限制"
+            },
+            {
+              "title": "Unified Auditing 与审计策略（Unified Auditing）",
+              "slug": "UnifiedAuditing与审计策略"
+            },
+            {
+              "title": "透明数据加密 TDE（Transparent Data Encryption）",
+              "slug": "透明数据加密TDE"
+            },
+            {
+              "title": "网络加密、TLS 与 Oracle Net 安全（Network Encryption & TLS）",
+              "slug": "网络加密、TLS与OracleNet安全"
+            },
+            {
+              "title": "SQL Injection 与绑定变量防护（SQL Injection Prevention）",
+              "slug": "SQLInjection与绑定变量防护"
+            }
+          ]
+        },
+        {
+          "title": "日常 DBA 运维（Day-to-Day DBA Operations）",
+          "slug": "日常DBA运维",
+          "subsections": [
+            {
+              "title": "监听器与 Oracle Net 配置（Listener & Oracle Net）",
+              "slug": "监听器与OracleNet配置"
+            },
+            {
+              "title": "告警日志、跟踪文件与 ADR（Alert Log, Trace Files & ADR）",
+              "slug": "告警日志、跟踪文件与ADR"
+            },
+            {
+              "title": "空间、表空间、归档日志与容量管理（Capacity Management）",
+              "slug": "空间、表空间、归档日志与容量管理"
+            },
+            {
+              "title": "补丁、升级与版本兼容性（Patching & Upgrades）",
+              "slug": "补丁、升级与版本兼容性"
+            },
+            {
+              "title": "数据泵 expdp/impdp 与逻辑迁移（Data Pump）",
+              "slug": "数据泵expdp/impdp与逻辑迁移"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第 14 部分：综合项目、生产案例与面试（Part 14: Capstone Projects, Production Cases & Interviews）",
+      "slug": "第14部分_综合项目生产案例与面试",
+      "subsections": [
+        {
+          "title": "综合实验环境与项目（Hands-On Labs & Capstone Projects）",
+          "slug": "综合实验环境与项目",
+          "subsections": [
+            {
+              "title": "搭建本地 Oracle 学习环境与多用户实验库（Build a Local Oracle Lab）",
+              "slug": "搭建本地Oracle学习环境与多用户实验库"
+            },
+            {
+              "title": "设计订单、客户、权限与审计业务数据模型（Design a Business Schema）",
+              "slug": "设计订单、客户、权限与审计业务数据模型"
+            },
+            {
+              "title": "构造大数据量测试数据与统计信息（Generate Test Data & Statistics）",
+              "slug": "构造大数据量测试数据与统计信息"
+            },
+            {
+              "title": "从 SQL 编写到执行计划分析的完整实验（End-to-End SQL Lab）",
+              "slug": "从SQL编写到执行计划分析的完整实验"
+            }
+          ]
+        },
+        {
+          "title": "生产问题案例分析（Production Troubleshooting Case Studies）",
+          "slug": "生产问题案例分析",
+          "subsections": [
+            {
+              "title": "慢 SQL：错误基数估算与 JOIN 顺序不合理（Cardinality & Join Order Case）",
+              "slug": "慢SQL：错误基数估算与JOIN顺序不合理"
+            },
+            {
+              "title": "索引问题：回表过多与聚簇因子恶化（Excessive Table Lookups Case）",
+              "slug": "索引问题：回表过多与聚簇因子恶化"
+            },
+            {
+              "title": "并发问题：锁等待、死锁与事务过长（Locking & Long Transaction Case）",
+              "slug": "并发问题：锁等待、死锁与事务过长"
+            },
+            {
+              "title": "空间问题：UNDO、TEMP 与表空间耗尽（Undo, Temp & Tablespace Exhaustion）",
+              "slug": "空间问题：UNDO、TEMP与表空间耗尽"
+            },
+            {
+              "title": "恢复问题：误删数据与时间点恢复（Accidental Data Deletion & PITR）",
+              "slug": "恢复问题：误删数据与时间点恢复"
+            }
+          ]
+        },
+        {
+          "title": "Oracle 面试知识体系（Oracle Interview Preparation）",
+          "slug": "Oracle面试知识体系",
+          "subsections": [
+            {
+              "title": "Oracle 架构：SGA、PGA、后台进程与文件（Architecture Interview Topics）",
+              "slug": "Oracle架构：SGA、PGA、后台进程与文件"
+            },
+            {
+              "title": "索引与执行计划：访问路径、JOIN 与成本（Index & Execution Plan Questions）",
+              "slug": "索引与执行计划：访问路径、JOIN与成本"
+            },
+            {
+              "title": "事务与并发：UNDO、REDO、MVCC 与锁（Transaction & Concurrency Questions）",
+              "slug": "事务与并发：UNDO、REDO、MVCC与锁"
+            },
+            {
+              "title": "SQL 优化案例：指标、诊断、改写与验证（SQL Tuning Interview Case）",
+              "slug": "SQL优化案例：指标、诊断、改写与验证"
+            },
+            {
+              "title": "DBA 与高可用：RMAN、Data Guard 与 RAC（Administration & HA Questions）",
+              "slug": "DBA与高可用：RMAN、DataGuard与RAC"
+            },
+            {
+              "title": "英文技术表达与 STAR 案例组织（English Technical Storytelling & STAR）",
+              "slug": "英文技术表达与STAR案例组织"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

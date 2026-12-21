@@ -1,0 +1,437 @@
+{
+  "title": "C++ Thread Pool Learning",
+  "title_zh": "C++ 线程池系统学习",
+  "language": "zh-CN",
+  "category": "Computer Science / C++ / Concurrency",
+  "description": "从 C++ 并发基础、线程池设计原理、模板与完美转发，到完整线程池实现和生产级优化的系统性教材。",
+  "standards": [
+    "C++11",
+    "C++14",
+    "C++17",
+    "C++20",
+    "C++23"
+  ],
+  "learning_objectives": [
+    "理解线程池的设计动机和基本架构",
+    "掌握线程、互斥锁、条件变量和任务队列",
+    "理解 Variadic Templates、Forwarding Reference 和 Perfect Forwarding",
+    "掌握 std::invoke_result_t、std::packaged_task 和 std::future",
+    "独立实现支持任意 Callable 和参数的线程池",
+    "理解线程池的生命周期、异常处理和 Shutdown Protocol",
+    "掌握线程池的性能优化和生产级设计"
+  ],
+  "chapters": [
+    {
+      "id": "01",
+      "title": "线程池概述",
+      "title_en": "Introduction to Thread Pool",
+      "topics": [
+        "什么是线程池",
+        "为什么需要线程池",
+        "Thread Creation 与 Thread Reuse",
+        "线程池的基本组成",
+        "Worker Thread",
+        "Task Queue",
+        "任务提交与任务执行",
+        "线程池的典型应用场景",
+        "线程池与 std::async 的区别"
+      ]
+    },
+    {
+      "id": "02",
+      "title": "C++ 并发编程基础",
+      "title_en": "C++ Concurrency Fundamentals",
+      "topics": [
+        "进程与线程",
+        "std::thread",
+        "线程创建与启动",
+        "join() 与 detach()",
+        "线程函数与参数传递",
+        "std::this_thread",
+        "线程生命周期",
+        "数据竞争 Data Race",
+        "临界区 Critical Section",
+        "线程安全 Thread Safety",
+        "共享数据与同步"
+      ]
+    },
+    {
+      "id": "03",
+      "title": "互斥锁与条件变量",
+      "title_en": "Mutex and Condition Variable",
+      "topics": [
+        "std::mutex",
+        "std::lock_guard",
+        "std::unique_lock",
+        "RAII 与锁管理",
+        "std::condition_variable",
+        "wait()",
+        "notify_one()",
+        "notify_all()",
+        "Predicate Wait",
+        "Spurious Wakeup",
+        "Lost Wakeup",
+        "锁的作用域",
+        "为什么不能持锁执行任务"
+      ]
+    },
+    {
+      "id": "04",
+      "title": "任务队列设计",
+      "title_en": "Task Queue Design",
+      "topics": [
+        "什么是 Task Queue",
+        "std::queue",
+        "FIFO",
+        "任务入队与出队",
+        "任务队列的线程安全",
+        "共享队列与互斥锁",
+        "std::function<void()>",
+        "为什么需要统一任务类型",
+        "任务对象的移动语义",
+        "队列为空时 Worker 如何等待"
+      ]
+    },
+    {
+      "id": "05",
+      "title": "C++ 模板基础",
+      "title_en": "C++ Templates Fundamentals",
+      "topics": [
+        "Function Templates",
+        "Class Templates",
+        "Template Parameters",
+        "Template Argument Deduction",
+        "类型推导规则",
+        "auto 与 decltype",
+        "decltype(auto)",
+        "Type Alias",
+        "using 与 typedef",
+        "Template Instantiation",
+        "模板参数与函数参数的区别"
+      ]
+    },
+    {
+      "id": "06",
+      "title": "可变参数模板",
+      "title_en": "Variadic Templates",
+      "topics": [
+        "Parameter Pack",
+        "Template Parameter Pack",
+        "Function Parameter Pack",
+        "Args...",
+        "参数包展开",
+        "Pack Expansion",
+        "递归展开",
+        "Fold Expressions",
+        "std::forward<Args>(args)...",
+        "可变参数模板在 submit() 中的应用"
+      ],
+      "standard": "C++11",
+      "advanced_standard": "C++17"
+    },
+    {
+      "id": "07",
+      "title": "引用折叠与转发引用",
+      "title_en": "Reference Collapsing and Forwarding Reference",
+      "topics": [
+        "Lvalue Reference",
+        "Rvalue Reference",
+        "Value Category",
+        "Lvalue、Xvalue 与 Prvalue",
+        "变量表达式为什么是左值",
+        "Reference Collapsing",
+        "T& &",
+        "T& &&",
+        "T&& &",
+        "T&& &&",
+        "Forwarding Reference",
+        "F&& 的类型推导",
+        "左值传入模板",
+        "右值传入模板"
+      ],
+      "standard": "C++11"
+    },
+    {
+      "id": "08",
+      "title": "移动语义与完美转发",
+      "title_en": "Move Semantics and Perfect Forwarding",
+      "topics": [
+        "Copy Semantics",
+        "Move Semantics",
+        "std::move",
+        "std::forward",
+        "std::remove_reference",
+        "std::remove_cvref",
+        "std::decay",
+        "std::forward 的实现原理",
+        "std::move 与 std::forward 的区别",
+        "完美转发的适用场景",
+        "多参数完美转发",
+        "转发引用与普通右值引用的区别"
+      ],
+      "standard": "C++11",
+      "advanced_standard": "C++20"
+    },
+    {
+      "id": "09",
+      "title": "Callable 与统一调用机制",
+      "title_en": "Callable and std::invoke",
+      "topics": [
+        "Callable",
+        "Function Pointer",
+        "Function Object",
+        "Lambda Expression",
+        "std::function",
+        "std::bind",
+        "std::invoke",
+        "成员函数指针",
+        "成员对象指针",
+        "Callable 与参数类型",
+        "std::invoke 的调用规则"
+      ],
+      "standard": "C++11",
+      "advanced_standard": "C++17"
+    },
+    {
+      "id": "10",
+      "title": "返回类型推导",
+      "title_en": "Return Type Deduction",
+      "topics": [
+        "decltype",
+        "decltype(auto)",
+        "std::result_of",
+        "std::result_of_t",
+        "std::invoke_result",
+        "std::invoke_result_t",
+        "std::is_same_v",
+        "std::is_invocable",
+        "std::is_invocable_r",
+        "std::invoke_result_t<F, Args...>",
+        "编译期类型推导",
+        "如何推导 Callable 的返回类型"
+      ],
+      "standard": "C++17"
+    },
+    {
+      "id": "11",
+      "title": "异步任务与结果获取",
+      "title_en": "Asynchronous Tasks and Results",
+      "topics": [
+        "std::promise",
+        "std::future",
+        "std::shared_future",
+        "std::packaged_task",
+        "get_future()",
+        "future::get()",
+        "future::wait()",
+        "future::wait_for()",
+        "异步结果传递",
+        "任务返回值",
+        "任务异常传播",
+        "std::future<void>",
+        "packaged_task 与 std::function 的配合"
+      ],
+      "standard": "C++11"
+    },
+    {
+      "id": "12",
+      "title": "线程池基础实现",
+      "title_en": "Basic Thread Pool Implementation",
+      "topics": [
+        "ThreadPool 类设计",
+        "Worker Thread Container",
+        "Task Queue",
+        "Mutex",
+        "Condition Variable",
+        "Worker Loop",
+        "Task Submission",
+        "任务获取与执行",
+        "锁外执行任务",
+        "构造函数创建工作线程",
+        "析构函数与线程回收",
+        "最小可运行线程池"
+      ]
+    },
+    {
+      "id": "13",
+      "title": "通用 Submit 接口实现",
+      "title_en": "Generic Task Submission",
+      "topics": [
+        "submit() 的设计",
+        "template<typename F, typename... Args>",
+        "F&& 与 Args&&...",
+        "std::forward",
+        "std::invoke_result_t",
+        "std::packaged_task",
+        "std::future",
+        "std::make_shared",
+        "std::bind",
+        "Lambda 封装",
+        "任务类型擦除",
+        "支持任意参数和返回值",
+        "支持左值与右值参数"
+      ],
+      "standard": "C++17"
+    },
+    {
+      "id": "14",
+      "title": "线程池生命周期管理",
+      "title_en": "Thread Pool Lifecycle Management",
+      "topics": [
+        "Thread Pool Construction",
+        "Thread Pool Destruction",
+        "Stopping Flag",
+        "Shutdown Protocol",
+        "Graceful Shutdown",
+        "Worker Wakeup",
+        "任务队列剩余任务处理",
+        "join()",
+        "线程退出条件",
+        "Shutdown 与 Submit 的竞争",
+        "析构过程中的并发安全",
+        "线程池不可复制与不可移动的设计"
+      ]
+    },
+    {
+      "id": "15",
+      "title": "异常处理与边界条件",
+      "title_en": "Exception Safety and Edge Cases",
+      "topics": [
+        "任务执行异常",
+        "std::packaged_task 的异常传播",
+        "Worker 异常保护",
+        "线程创建失败",
+        "任务入队失败",
+        "内存分配异常",
+        "线程池重复 Shutdown",
+        "空任务处理",
+        "提交任务与关闭并发",
+        "Exception Safety Guarantees"
+      ]
+    },
+    {
+      "id": "16",
+      "title": "线程池进阶设计",
+      "title_en": "Advanced Thread Pool Design",
+      "topics": [
+        "Fixed-size Thread Pool",
+        "Dynamic Thread Pool",
+        "Bounded Task Queue",
+        "Backpressure",
+        "Task Priority",
+        "Task Cancellation",
+        "Timed Submission",
+        "Work Stealing",
+        "Per-thread Queue",
+        "Thread Affinity",
+        "Thread-local Storage",
+        "Deadlock 与 Thread Starvation"
+      ]
+    },
+    {
+      "id": "17",
+      "title": "C++20 线程池现代化",
+      "title_en": "Modern Thread Pool with C++20",
+      "topics": [
+        "std::jthread",
+        "std::stop_token",
+        "std::stop_source",
+        "std::stop_callback",
+        "std::condition_variable_any",
+        "stop-aware waiting",
+        "std::counting_semaphore",
+        "std::latch",
+        "std::barrier",
+        "std::atomic_wait",
+        "std::atomic_notify_one",
+        "std::atomic_notify_all",
+        "C++17 与 C++20 线程池对比"
+      ],
+      "standard": "C++20"
+    },
+    {
+      "id": "18",
+      "title": "性能优化与生产级设计",
+      "title_en": "Performance Optimization and Production Design",
+      "topics": [
+        "Thread Pool Sizing",
+        "CPU-bound 与 I/O-bound Tasks",
+        "Context Switching",
+        "Lock Contention",
+        "False Sharing",
+        "Cache Line",
+        "Memory Allocation",
+        "Task Batching",
+        "Work Stealing",
+        "NUMA Awareness",
+        "Latency Measurement",
+        "Throughput Measurement",
+        "P50、P95、P99、P99.9",
+        "Benchmarking"
+      ]
+    },
+    {
+      "id": "19",
+      "title": "线程池测试与调试",
+      "title_en": "Testing and Debugging",
+      "topics": [
+        "GoogleTest",
+        "单元测试",
+        "并发压力测试",
+        "Race Condition Testing",
+        "Thread Sanitizer",
+        "Address Sanitizer",
+        "Deadlock Detection",
+        "任务执行顺序验证",
+        "异常传播测试",
+        "Shutdown 压力测试",
+        "性能回归测试"
+      ]
+    },
+    {
+      "id": "20",
+      "title": "完整项目与架构总结",
+      "title_en": "Complete Project and Architecture Review",
+      "topics": [
+        "从零实现 C++17 Thread Pool",
+        "实现通用 submit()",
+        "支持任意 Callable",
+        "支持任意参数",
+        "支持任意返回类型",
+        "支持异常传播",
+        "实现 Graceful Shutdown",
+        "完整单元测试",
+        "CMake 项目组织",
+        "API 设计与文档",
+        "C++11、C++17、C++20 实现比较",
+        "生产环境设计审查"
+      ]
+    }
+  ],
+  "capstone_projects": [
+    {
+      "id": "P01",
+      "name": "Minimal Thread Pool",
+      "standard": "C++11",
+      "goal": "实现固定数量 Worker 和简单任务队列"
+    },
+    {
+      "id": "P02",
+      "name": "Generic Thread Pool",
+      "standard": "C++17",
+      "goal": "支持模板、完美转发、任意返回类型和 Future"
+    },
+    {
+      "id": "P03",
+      "name": "Modern Thread Pool",
+      "standard": "C++20",
+      "goal": "使用 jthread 和 stop_token 管理线程生命周期"
+    },
+    {
+      "id": "P04",
+      "name": "Production Thread Pool",
+      "standard": "C++20",
+      "goal": "实现有界队列、背压、任务优先级、监控和性能测试"
+    }
+  ]
+}

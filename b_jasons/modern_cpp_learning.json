@@ -1,0 +1,1164 @@
+{
+  "title": "Modern C++ Learning",
+  "language": "zh-CN",
+  "description": "一套从语言基础到并发、性能和工程实践的现代 C++ 系统教材[cite: 4]。系统梳理 C++11、C++17、C++20、C++23 与 C++26 重要特性与演进脉络，并完整纳入 C++11 与 C++17 语言及标准库全量核心特性和工程细节[cite: 4, 5, 6, 11, 12, 13, 14]。",
+  "navigation": {
+    "mode": "depth_first_all_index_pages",
+    "description": "前一页/后一页按教材目录深度优先顺序排列，包含部分、二级节和三级节的 index.md[cite: 4]。"
+  },
+  "parts": [
+    {
+      "title": "C++ 语言基础与演进脉络",
+      "slug": "01_cpp_fundamentals",
+      "intro": "建立现代 C++ 的整体认知：理解语言标准的演进、编译模型、程序结构、类型系统与基本语法，为后续深入学习打下共同基础[cite: 4]。",
+      "sections": [
+        {
+          "title": "C++ 的历史、标准与设计哲学",
+          "slug": "01_c__的历史_标准与设计哲学",
+          "intro": "梳理 C++ 从早期版本到现代标准的演进，理解兼容性、零开销抽象与多范式设计[cite: 4]。",
+          "subsections": [
+            {
+              "title": "C++ 的起源与发展：从 C with Classes 到现代 C++",
+              "slug": "01_c__的起源与发展_从_c_with_classes_到现代_c",
+              "intro": "了解 C++ 的设计背景、主要里程碑及其与 C 的关系[cite: 4]。"
+            },
+            {
+              "title": "C++ 标准版本：C++98 到 C++26 演进总览",
+              "slug": "02_c__标准版本_c_98_到_c_26_演进总览",
+              "intro": "掌握各标准的重要特性、发布时间脉络及版本之间的差异[cite: 4]。",
+              "subsections": [
+                {
+                  "title": "C++11 现代起点与工程范式跃迁综述",
+                  "slug": "01_c_11_现代起点与工程范式跃迁综述",
+                  "intro": "全面综述 C++11 语言特性（auto/decltype、右值引用与移动语义、lambda、constexpr、统一初始化与 std::initializer_list、nullptr、范围 for、委托/继承构造、=default/=delete、enum class、变参模板、override/final、static_assert、long long int、用户自定义字面量、尾置返回类型、noexcept、alignof/alignas、thread_local、扩展 friend 声明、广义 POD 类型、Unicode 字符串字面量）与标准库特性（智能指针、array/forward_list/unordered 系列容器、tuple、function、chrono、regex、并发支持库、迭代器与算法增强、ratio、system_error、exception_ptr）[cite: 4, 5, 6, 11, 12]。"
+                },
+                {
+                  "title": "C++17 表达能力、值语义与编译期增强综述",
+                  "slug": "02_c_17_表达能力_值语义与编译期增强综述",
+                  "intro": "全面综述 C++17 语言特性（结构化绑定、if/switch 初始化语句、if constexpr、折叠表达式、类模板实参推导 CTAD、inline 变量、constexpr 扩展支持循环/分支/lambda、[[nodiscard]]/[[maybe_unused]]/[[fallthrough]] 标准属性、UTF-8 字符字面量 u8'a'、过对齐动态内存分配 operator new/delete 改进与 new T[n]{} 值初始化、强制复制消除）与标准库特性（std::optional/variant/any、std::string_view、并行 STL std::execution 与 reduce/transform_reduce、std::filesystem、容器 try_emplace/insert_or_assign 与 std::scoped_lock）[cite: 4, 6, 13, 14]。"
+                },
+                {
+                  "title": "C++20 契约、范围、协程与模块综述",
+                  "slug": "03_c_20_契约_范围_协程与模块综述",
+                  "intro": "综述 Concepts/requires、Ranges/views、协程、三路比较运算符 <=>、右值限定成员函数、Modules、span、format、jthread/stop_token、latch/barrier 与原子智能指针等特性[cite: 4, 10]。"
+                },
+                {
+                  "title": "C++23 与 C++26 持续演进与提案跟踪综述",
+                  "slug": "04_c_23_与_c_26_持续演进与提案跟踪综述",
+                  "intro": "综述 C++23 的 deducing this、if consteval、std::expected、mdspan、flat_map/flat_set、print 与 ranges 扩展，以及 C++26 的重点 WG21 提案方向[cite: 4]。"
+                }
+              ]
+            },
+            {
+              "title": "现代 C++ 的核心设计原则",
+              "slug": "03_现代_c__的核心设计原则",
+              "intro": "理解 zero-overhead abstraction、RAII、类型安全和泛型编程等理念[cite: 4]。",
+              "subsections": [
+                {
+                  "title": "零开销抽象原则",
+                  "slug": "01_零开销抽象原则",
+                  "intro": "不用的不付费，用的不亚于手工汇编。剖析现代 C++ 抽象机制的底层机器码与单态化原理[cite: 4]。"
+                },
+                {
+                  "title": "RAII 与确定性生命周期",
+                  "slug": "02_raii_与确定性生命周期",
+                  "intro": "将系统资源生命周期与对象作用域严格绑定，利用栈展开实现毫秒不差的确定性资源回收与强异常安全[cite: 4]。"
+                },
+                {
+                  "title": "静态类型强约束与类型安全",
+                  "slug": "03_静态类型强约束与类型安全",
+                  "intro": "把运行期隐患尽可能扼杀在编译期。掌握强类型枚举、强类型物理单位与 C++20 Concepts 显式契约[cite: 4]。"
+                },
+                {
+                  "title": "计算前置与编译期求值",
+                  "slug": "04_计算前置与编译期求值",
+                  "intro": "凡能在编译期求出结果的数据或逻辑，绝不拖到运行期消耗时钟周期[cite: 4]。"
+                },
+                {
+                  "title": "值语义优先与移动语义流转",
+                  "slug": "05_值语义优先与移动语义流转",
+                  "intro": "拥抱默认独立深拷贝与无别名安全，通过右值引用与移动语义消除拷贝代价[cite: 4]。"
+                },
+                {
+                  "title": "泛型与正交性设计",
+                  "slug": "06_泛型与正交性设计",
+                  "intro": "算法与数据结构正交解耦，以严格复杂度为接口契约，静态多态优先于动态多态[cite: 4]。"
+                }
+              ]
+            },
+            {
+              "title": "如何阅读标准、提案与编译器文档",
+              "slug": "04_如何阅读标准_提案与编译器文档",
+              "intro": "认识 ISO C++ 标准、WG21 papers、cppreference 与编译器文档的用途[cite: 4]。"
+            }
+          ]
+        },
+        {
+          "title": "编译、链接与程序构建模型",
+          "slug": "02_编译_链接与程序构建模型",
+          "intro": "从源代码到可执行文件，理解预处理、编译、汇编、链接及构建系统[cite: 4]。",
+          "subsections": [
+            {
+              "title": "预处理、编译、汇编与链接",
+              "slug": "01_预处理_编译_汇编与链接",
+              "intro": "理解 translation phases 以及各阶段的输入、输出和职责[cite: 4]。"
+            },
+            {
+              "title": "声明、定义与 One Definition Rule",
+              "slug": "02_声明_定义与_one_definition_rule",
+              "intro": "区分 declaration、definition、ODR-use 与违反 ODR 的后果[cite: 4]。"
+            },
+            {
+              "title": "头文件、源文件与模块化组织",
+              "slug": "03_头文件_源文件与模块化组织",
+              "intro": "掌握头文件组织、包含保护、前置声明和编译单元[cite: 4]。"
+            },
+            {
+              "title": "静态库、动态库与 ABI",
+              "slug": "04_静态库_动态库与_abi",
+              "intro": "理解 library、symbol、ABI compatibility、name mangling 与链接方式[cite: 4]。"
+            },
+            {
+              "title": "CMake 与现代 C++ 项目结构",
+              "slug": "05_cmake_与现代_c__项目结构",
+              "intro": "学习 target-based CMake、依赖管理、配置与构建目录组织[cite: 4]。"
+            }
+          ]
+        },
+        {
+          "title": "基本语法、对象与类型",
+          "slug": "03_基本语法_对象与类型",
+          "intro": "掌握表达式、语句、对象生命周期和 C++ 类型系统的基本概念[cite: 4]。",
+          "subsections": [
+            {
+              "title": "变量、对象、初始化与作用域",
+              "slug": "01_变量_对象_初始化与作用域",
+              "intro": "区分变量和对象，掌握初始化形式（含 new T[n]{} 值初始化）、存储期与作用域[cite: 4, 14]。"
+            },
+            {
+              "title": "基本类型、字面量与类型转换",
+              "slug": "02_基本类型_字面量与类型转换",
+              "intro": "学习整数（含 long long int）、浮点、字符（含 u8'a' UTF-8 字符字面量）、布尔类型及隐式/显式转换[cite: 4, 12, 14]。"
+            },
+            {
+              "title": "const、constexpr 与 consteval",
+              "slug": "03_const_constexpr_与_consteval",
+              "intro": "理解只读语义、常量表达式（含 C++17 constexpr 支持循环/if/lambda）和编译期求值[cite: 4, 13, 14]。"
+            },
+            {
+              "title": "auto、decltype 与类型推导",
+              "slug": "04_auto_decltype_与类型推导",
+              "intro": "掌握类型推导规则及其在模板和泛型代码中的作用[cite: 4]。"
+            },
+            {
+              "title": "枚举、别名、广义 POD 与标准属性",
+              "slug": "05_枚举_别名_广义_pod_与标准属性",
+              "intro": "学习 enum class、using、struct、class、广义 POD（Trivial / Standard-layout）以及 [[nodiscard]]、[[maybe_unused]]、[[fallthrough]] 等标准属性[cite: 4, 12, 13, 14]。"
+            }
+          ]
+        },
+        {
+          "title": "表达式、运算符与求值规则",
+          "slug": "04_表达式_运算符与求值规则",
+          "intro": "理解表达式如何产生值、类型和副作用，以及求值顺序规则[cite: 4]。",
+          "subsections": [
+            {
+              "title": "值类别：lvalue、xvalue 与 prvalue",
+              "slug": "01_值类别_lvalue_xvalue_与_prvalue",
+              "intro": "建立 glvalue、rvalue 等值类别的完整关系图[cite: 4]。"
+            },
+            {
+              "title": "运算符、优先级与结合性",
+              "slug": "02_运算符_优先级与结合性",
+              "intro": "掌握常见运算符语义，避免将优先级误当作求值顺序[cite: 4]。"
+            },
+            {
+              "title": "求值顺序、sequenced-before 与副作用",
+              "slug": "03_求值顺序_sequenced_before_与副作用",
+              "intro": "理解 sequencing 规则（含 C++17 强化的求值顺序保证）及其对未定义行为的影响[cite: 4]。"
+            },
+            {
+              "title": "隐式转换、用户定义转换与 explicit",
+              "slug": "04_隐式转换_用户定义转换与_explicit",
+              "intro": "掌握转换序列、构造函数转换和 explicit 的设计意义[cite: 4]。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "类、对象与资源管理",
+      "slug": "02_objects_and_resource_management",
+      "intro": "深入 C++ 的对象模型和资源管理机制，掌握类设计、构造析构、拷贝移动语义以及 RAII，这是理解现代 C++ 的核心[cite: 4]。",
+      "sections": [
+        {
+          "title": "类与封装",
+          "slug": "01_类与封装",
+          "intro": "理解类如何表达不变量、控制访问并形成稳定接口[cite: 4]。",
+          "subsections": [
+            {
+              "title": "class、struct、访问控制与扩展 friend 声明",
+              "slug": "01_class_struct_访问控制与扩展_friend_声明",
+              "intro": "掌握成员访问权限、默认访问级别、C++11 扩展 friend 声明（friend T / 模板友元）与封装边界[cite: 4, 12]。"
+            },
+            {
+              "title": "构造函数、析构函数、委托构造与继承构造",
+              "slug": "02_构造函数_析构函数_委托构造与继承构造",
+              "intro": "理解对象建立和销毁过程、成员初始化顺序、委托构造函数（Delegating Constructors）与 using Base::Base 继承构造函数[cite: 4, 5, 12]。"
+            },
+            {
+              "title": "this 指针、成员函数与 const/引用限定成员函数",
+              "slug": "03_this_指针_成员函数与限定符",
+              "intro": "掌握隐式对象参数、const-correctness 及左值/右值限定成员函数（& / &&）[cite: 4, 10]。"
+            },
+            {
+              "title": "静态成员与类级别状态",
+              "slug": "04_静态成员与类级别状态",
+              "intro": "理解 static data member、static member function 及其适用边界[cite: 4]。"
+            },
+            {
+              "title": "运算符重载、用户定义字面量与对齐 new/delete",
+              "slug": "05_运算符重载_用户定义字面量与对齐_new_delete",
+              "intro": "学习运算符重载规则、User-Defined Literals 及 C++17 过对齐动态内存分配 operator new/delete（std::align_val_t）[cite: 4, 12, 14]。"
+            }
+          ]
+        },
+        {
+          "title": "对象生命周期与特殊成员函数",
+          "slug": "02_对象生命周期与特殊成员函数",
+          "intro": "系统掌握对象从创建到销毁的生命周期，以及编译器生成的特殊成员函数[cite: 4]。",
+          "subsections": [
+            {
+              "title": "对象生命周期、存储期与 thread_local",
+              "slug": "01_对象生命周期_存储期与_thread_local",
+              "intro": "区分 automatic、static、std::thread_local 与 dynamic storage duration[cite: 4, 6, 12]。"
+            },
+            {
+              "title": "拷贝构造、拷贝赋值与析构",
+              "slug": "02_拷贝构造_拷贝赋值与析构",
+              "intro": "理解 copy constructor、copy assignment 和析构函数的职责[cite: 4]。"
+            },
+            {
+              "title": "移动构造与移动赋值",
+              "slug": "03_移动构造与移动赋值",
+              "intro": "理解 move semantics、资源转移、noexcept 移动与 moved-from state[cite: 4, 5, 12]。"
+            },
+            {
+              "title": "Rule of Three、Five 与 Zero",
+              "slug": "04_rule_of_three_five_与_zero",
+              "intro": "掌握特殊成员函数管理策略及 Rule of Zero 的优先级[cite: 4]。"
+            },
+            {
+              "title": "=default、=delete 与特殊成员函数生成规则",
+              "slug": "05_default_delete_与特殊成员函数生成规则",
+              "intro": "理解显式默认/删除及隐式声明、定义和删除条件[cite: 4, 5, 12]。"
+            }
+          ]
+        },
+        {
+          "title": "RAII 与异常安全资源管理",
+          "slug": "03_raii_与异常安全资源管理",
+          "intro": "将资源生命周期绑定到对象生命周期，构建异常安全的资源管理代码[cite: 4]。",
+          "subsections": [
+            {
+              "title": "RAII 的思想与适用范围",
+              "slug": "01_raii_的思想与适用范围",
+              "intro": "理解 Resource Acquisition Is Initialization 及其对异常安全的价值[cite: 4]。"
+            },
+            {
+              "title": "智能指针：unique_ptr、shared_ptr、weak_ptr",
+              "slug": "02_智能指针_unique_ptr_shared_ptr_weak_ptr",
+              "intro": "掌握所有权模型、控制块、循环引用和自定义 deleter[cite: 4, 11]。"
+            },
+            {
+              "title": "资源句柄与自定义 RAII 类型",
+              "slug": "03_资源句柄与自定义_raii_类型",
+              "intro": "为文件、锁、socket、数据库句柄等资源设计管理类型[cite: 4]。"
+            },
+            {
+              "title": "异常安全保证、noexcept 与 std::exception_ptr",
+              "slug": "04_异常安全保证_noexcept_与_exception_ptr",
+              "intro": "理解基本/强/不抛出保证、noexcept 说明符与运算符，以及跨线程/延迟重抛异常的 std::exception_ptr[cite: 4, 11, 12]。"
+            },
+            {
+              "title": "所有权、借用与生命周期设计",
+              "slug": "05_所有权_借用与生命周期设计",
+              "intro": "区分 owning/non-owning、observer 与 lifetime contract[cite: 4]。"
+            }
+          ]
+        },
+        {
+          "title": "继承、多态与对象模型",
+          "slug": "04_继承_多态与对象模型",
+          "intro": "理解面向对象机制、虚函数分派、继承关系及其成本[cite: 4]。",
+          "subsections": [
+            {
+              "title": "继承、基类与派生类",
+              "slug": "01_继承_基类与派生类",
+              "intro": "掌握 public/protected/private inheritance 与可替换性[cite: 4]。"
+            },
+            {
+              "title": "虚函数、override 与 final",
+              "slug": "02_虚函数_override_与_final",
+              "intro": "理解动态绑定、虚函数表的常见实现及 override/final 接口约束[cite: 4, 5, 12]。"
+            },
+            {
+              "title": "虚析构函数与多态删除",
+              "slug": "03_虚析构函数与多态删除",
+              "intro": "理解通过基类指针删除派生对象时的要求[cite: 4]。"
+            },
+            {
+              "title": "多重继承、虚继承与菱形问题",
+              "slug": "04_多重继承_虚继承与菱形问题",
+              "intro": "理解子对象布局、二义性和虚基类[cite: 4]。"
+            },
+            {
+              "title": "对象切片与组合优于继承",
+              "slug": "05_对象切片与组合优于继承",
+              "intro": "识别 slicing，并比较 inheritance 与 composition[cite: 4]。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "现代 C++ 核心语言特性（分标准演进：C++11 / C++17 / C++20 / C++23 / C++26）",
+      "slug": "03_modern_language_features",
+      "intro": "按 C++11、C++17、C++20、C++23 与 C++26 分版本系统讲述现代 C++ 核心语言与配套标准库特性，完整覆盖所有关键知识点与工程细节[cite: 4, 5, 6, 11, 12, 13, 14]。",
+      "sections": [
+        {
+          "title": "C++11（及 C++14 衔接）：现代 C++ 的起点",
+          "slug": "01_c_11_现代_c__的起点",
+          "intro": "系统掌握 C++11 确立的现代 C++ 核心语言机制、对象布局控制与配套标准库设施[cite: 4, 5, 6, 11, 12]。",
+          "subsections": [
+            {
+              "title": "auto、decltype、尾置返回类型与类型推导规则",
+              "slug": "01_auto_decltype_尾置返回类型与推导规则",
+              "intro": "掌握 auto 自动类型推导、decltype 表达式类型查询、Trailing Return Type（箭头语法）及与引用/const 组合时的推导细节[cite: 4, 5, 12]。"
+            },
+            {
+              "title": "统一初始化、std::initializer_list、nullptr、强类型枚举与范围 for",
+              "slug": "02_统一初始化_initializer_list_nullptr_enum_class与范围_for",
+              "intro": "掌握花括号初始化与 narrowing 限制、std::initializer_list 列表初始化、nullptr/nullptr_t、指定底层类型的 enum class、long long int、Unicode 字面量（u8/u/U/L）与范围 for 循环[cite: 4, 5, 6, 11, 12]。"
+            },
+            {
+              "title": "右值引用、移动语义、noexcept 与完美转发",
+              "slug": "03_右值引用_移动语义_noexcept_与完美转发",
+              "intro": "理解 T&&、引用折叠、std::move/std::forward、移动构造/移动赋值、noexcept 说明符对容器重分配的优化及已移后状态[cite: 4, 5, 11, 12]。"
+            },
+            {
+              "title": "Lambda 表达式、闭包对象与 std::function / std::bind",
+              "slug": "04_lambda_表达式_闭包对象与_function_bind",
+              "intro": "掌握捕获列表、mutable lambda、闭包类型、泛型 lambda（C++14）以及 std::function、std::bind 与 std::placeholders 可调用包装机制[cite: 4, 5, 6, 7, 8, 9, 11, 12]。"
+            },
+            {
+              "title": "constexpr、变参模板、类控制与内存对齐（alignof/alignas/thread_local/POD）",
+              "slug": "05_constexpr_变参模板_类控制与对齐_线程局部存储",
+              "intro": "掌握 constexpr、变参模板与 using 别名模板、委托/继承构造、override/final、=default/=delete、static_assert、用户自定义字面量、扩展 friend 声明、inline namespace、广义 POD、alignof/alignas 与 thread_local[cite: 4, 5, 6, 12]。"
+            }
+          ]
+        },
+        {
+          "title": "C++17：表达能力、值语义与编译期增强",
+          "slug": "02_c_17_表达能力_值语义与编译期增强",
+          "intro": "系统掌握 C++17 带来的结构化绑定、编译期分支、折叠表达式、内联变量、标准属性、内存分配改进与标准库新组件[cite: 4, 6, 13, 14]。",
+          "subsections": [
+            {
+              "title": "结构化绑定与 if / switch 初始化语句",
+              "slug": "01_结构化绑定与_if_switch_初始化语句",
+              "intro": "掌握 pair、tuple、数组及自定义 struct/tuple-like 类型的结构化绑定（auto [x, y] = ...），以及 if/switch 条件中的作用域变量初始化语句[cite: 4, 6, 13, 14]。"
+            },
+            {
+              "title": "if constexpr 与 constexpr 扩展（循环、分支与 lambda）",
+              "slug": "02_if_constexpr_与_constexpr_扩展",
+              "intro": "掌握模板实例化阶段丢弃未选中分支的 if constexpr，以及 C++17 constexpr 函数对局部变量、循环（for/while）、if 分支和 constexpr lambda 的支持[cite: 4, 6, 13, 14]。"
+            },
+            {
+              "title": "折叠表达式与类模板实参推导（CTAD）",
+              "slug": "03_折叠表达式与类模板实参推导_ctad",
+              "intro": "掌握一元/二元左右折叠表达式（(args + ...) / (... + args)）简化参数包运算，以及 CTAD 与推导指引（deduction guides）[cite: 4, 6, 13, 14]。"
+            },
+            {
+              "title": "inline 变量、标准属性（[[nodiscard]]/[[maybe_unused]]）、UTF-8 字符与 new/delete 改进",
+              "slug": "04_inline变量_标准属性_utf8字符与new_delete改进",
+              "intro": "理解头文件 inline 变量消除多重定义冲突、[[nodiscard]] 与 [[maybe_unused]] 属性、UTF-8 字符字面量（u8'a'）、强制复制消除，以及 new T[n]{} 默认值初始化和对齐感知 operator new/delete[cite: 4, 6, 13, 14]。"
+            },
+            {
+              "title": "C++17 标准库增强：optional/variant/any、string_view、并行 STL、filesystem 与容器增强",
+              "slug": "05_c_17_标准库增强与并行_stl",
+              "intro": "掌握 std::optional、std::variant、std::any、非拷贝视图 std::string_view、并行 STL（std::execution::par 与 reduce/transform_reduce）、std::filesystem 以及容器 try_emplace/insert_or_assign 与 std::scoped_lock[cite: 4, 6, 13, 14]。"
+            }
+          ]
+        },
+        {
+          "title": "C++20：契约、范围、协程与模块",
+          "slug": "03_c_20_契约_范围_协程与模块",
+          "intro": "系统掌握 C++20 五大支柱特性及配套标准库增强，包含右值限定成员函数等重要细节[cite: 4, 10]。",
+          "subsections": [
+            {
+              "title": "Concepts 与 requires 表达式",
+              "slug": "01_concepts_与_requires_表达式",
+              "intro": "掌握概念定义、requires 子句与 requires 表达式、约束 subsumption 规则与诊断改善[cite: 4]。"
+            },
+            {
+              "title": "Ranges 与 range-based pipelines",
+              "slug": "02_ranges_与_range_based_pipelines",
+              "intro": "理解 range、view 适配器、惰性求值、投影（projections）与管道组合[cite: 4]。"
+            },
+            {
+              "title": "协程：co_await、co_yield 与 co_return",
+              "slug": "03_协程_co_await_co_yield_与_co_return",
+              "intro": "理解无栈协程状态机、promise_type、awaitable 协议及挂起/恢复与帧分配开销[cite: 4]。"
+            },
+            {
+              "title": "三路比较运算符 <=> 与右值限定成员函数",
+              "slug": "04_三路比较运算符_与右值限定成员函数",
+              "intro": "理解 strong/weak/partial_ordering 与 defaulted <=> 比较生成，并掌握成员函数引用限定（& / const & / &&）与右值限定成员函数设计[cite: 4, 10]。"
+            },
+            {
+              "title": "模块 Modules、std::span 与 std::format",
+              "slug": "05_模块_modules_std_span_与_std_format",
+              "intro": "掌握模块接口单元、实现分区与构建系统集成，同时了解 span 与 format 的工程价值[cite: 4]。"
+            }
+          ]
+        },
+        {
+          "title": "C++23：现代工程实用性大幅增强",
+          "slug": "04_c_23_现代工程实用性大幅增强",
+          "intro": "系统掌握 C++23 核心语言与库特性，在保持低开销的同时提升表达力与安全性[cite: 4]。",
+          "subsections": [
+            {
+              "title": "deducing this（显式对象参数）与递归 lambda 简化",
+              "slug": "01_deducing_this_与递归_lambda_简化",
+              "intro": "掌握显式对象参数统一 cv/ref 限定重载、CRTP 简化与自递归 lambda 写法[cite: 4]。"
+            },
+            {
+              "title": "if consteval、constexpr 扩展与多维下标运算符",
+              "slug": "02_if_consteval_constexpr_扩展与多维下标",
+              "intro": "区分编译期/运行期上下文、constexpr 增强能力以及 operator[] 支持多参数与默认实参[cite: 4]。"
+            },
+            {
+              "title": "std::expected、std::mdspan 与 std::print",
+              "slug": "03_std_expected_std_mdspan_与_std_print",
+              "intro": "掌握预期值/错误值 monadic 操作、多维非拥有视图 mdspan 与标准格式化输出 print/println[cite: 4]。"
+            },
+            {
+              "title": "C++23 Ranges 适配器、views 扩展与 flat_map / flat_set",
+              "slug": "04_c_23_ranges_扩展与_flat_map_flat_set",
+              "intro": "掌握 zip、chunk、slide、enumerate 等 views 以及连续内存扁平关联容器的缓存局部性优势[cite: 4]。"
+            }
+          ]
+        },
+        {
+          "title": "C++26：前沿演进与提案跟踪",
+          "slug": "05_c_26_前沿演进与提案跟踪",
+          "intro": "跟踪 C++26 重点语言与库提案、契约/反射/并发/安全方向及 WG21 提案研读方法[cite: 4]。",
+          "subsections": [
+            {
+              "title": "C++26 核心语言与库提案方向",
+              "slug": "01_c_26_核心语言与库提案方向",
+              "intro": "梳理 C++26 中编译期增强、契约编程（Contracts）、安全/未定义行为治理与库扩展的重点提案[cite: 4]。"
+            },
+            {
+              "title": "如何跟踪 WG21 提案、TS 与编译器实现进度",
+              "slug": "02_如何跟踪_wg21_提案_ts_与编译器实现进度",
+              "intro": "掌握从纸面提案到 Working Draft 合并、特征测试宏（Feature-Test Macros）检查与多编译器兼容写法[cite: 4]。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "模板与泛型编程",
+      "slug": "04_templates_and_generic_programming",
+      "intro": "从模板语法深入到泛型编程、编译期计算和模板元编程，理解 C++ 强大抽象能力背后的实例化与约束机制[cite: 4]。",
+      "sections": [
+        {
+          "title": "函数模板与类模板",
+          "slug": "01_函数模板与类模板",
+          "intro": "掌握模板声明、实例化、推导和特化[cite: 4]。",
+          "subsections": [
+            {
+              "title": "函数模板声明与实例化",
+              "slug": "01_函数模板声明与实例化",
+              "intro": "理解 template、模板实参和实例化时机[cite: 4]。"
+            },
+            {
+              "title": "类模板、成员模板与别名模板",
+              "slug": "02_类模板_成员模板与别名模板",
+              "intro": "掌握类模板及其成员的定义和使用[cite: 4]。"
+            },
+            {
+              "title": "模板参数：类型、非类型与模板模板参数",
+              "slug": "03_模板参数_类型_非类型与模板模板参数",
+              "intro": "理解不同模板参数类别及其约束[cite: 4]。"
+            },
+            {
+              "title": "模板实参推导、显式指定与 CTAD",
+              "slug": "04_模板实参推导_显式指定与_ctad",
+              "intro": "掌握函数/类模板实参推导（CTAD）、推导指引、默认模板参数和显式模板实参[cite: 4, 6]。"
+            },
+            {
+              "title": "全特化与偏特化",
+              "slug": "05_全特化与偏特化",
+              "intro": "理解 specialization 的匹配规则和使用场景[cite: 4]。"
+            }
+          ]
+        },
+        {
+          "title": "模板进阶机制",
+          "slug": "02_模板进阶机制",
+          "intro": "理解模板重载、依赖名称和实例化规则[cite: 4]。",
+          "subsections": [
+            {
+              "title": "重载决议与 SFINAE",
+              "slug": "01_重载决议与_sfinae",
+              "intro": "理解 Substitution Failure Is Not An Error 及其传统应用[cite: 4]。"
+            },
+            {
+              "title": "enable_if、void_t 与 detection idiom",
+              "slug": "02_enable_if_void_t_与_detection_idiom",
+              "intro": "认识 C++20 Concepts 之前常见的约束技术[cite: 4]。"
+            },
+            {
+              "title": "依赖名称、typename 与 template 关键字",
+              "slug": "03_依赖名称_typename_与_template_关键字",
+              "intro": "理解 dependent name 的解析规则[cite: 4]。"
+            },
+            {
+              "title": "ADL 与两阶段名称查找",
+              "slug": "04_adl_与两阶段名称查找",
+              "intro": "掌握 argument-dependent lookup 和 dependent lookup[cite: 4]。"
+            },
+            {
+              "title": "完美转发与 std::forward",
+              "slug": "05_完美转发与_std_forward",
+              "intro": "理解 forwarding reference、引用折叠和转发语义[cite: 4]。"
+            }
+          ]
+        },
+        {
+          "title": "编译期计算与模板元编程",
+          "slug": "03_编译期计算与模板元编程",
+          "intro": "学习如何在编译期表达算法、类型计算和约束[cite: 4]。",
+          "subsections": [
+            {
+              "title": "模板元编程的基本模型",
+              "slug": "01_模板元编程的基本模型",
+              "intro": "理解 template instantiation 如何承担编译期计算[cite: 4]。"
+            },
+            {
+              "title": "type_traits 与类型变换",
+              "slug": "02_type_traits_与类型变换",
+              "intro": "掌握 is_same、is_base_of、remove_reference 等工具[cite: 4]。"
+            },
+            {
+              "title": "constexpr 与 consteval 计算",
+              "slug": "03_constexpr_与_consteval_计算",
+              "intro": "比较常量表达式、立即函数和模板元编程[cite: 4]。"
+            },
+            {
+              "title": "Concepts 与约束组合",
+              "slug": "04_concepts_与约束组合",
+              "intro": "使用 requires、concept definition 和 subsumption[cite: 4]。"
+            },
+            {
+              "title": "静态多态：CRTP 与 policy-based design",
+              "slug": "05_静态多态_crtp_与_policy_based_design",
+              "intro": "理解静态分派、零运行时开销抽象及其复杂性[cite: 4]。"
+            }
+          ]
+        },
+        {
+          "title": "泛型库设计与实践",
+          "slug": "04_泛型库设计与实践",
+          "intro": "将泛型技术用于可复用、可组合且诊断友好的库设计[cite: 4]。",
+          "subsections": [
+            {
+              "title": "泛型接口与类型要求",
+              "slug": "01_泛型接口与类型要求",
+              "intro": "从调用者视角设计清晰的 template contract[cite: 4]。"
+            },
+            {
+              "title": "迭代器、范围与自定义 range",
+              "slug": "02_迭代器_范围与自定义_range",
+              "intro": "理解 iterator category/concept 和 range 接口[cite: 4]。"
+            },
+            {
+              "title": "定制点：ADL、tag_invoke 与 customization point",
+              "slug": "03_定制点_adl_tag_invoke_与_customization_point",
+              "intro": "认识泛型库中的定制机制及其权衡[cite: 4]。"
+            },
+            {
+              "title": "模板错误诊断与编译时间控制",
+              "slug": "04_模板错误诊断与编译时间控制",
+              "intro": "降低模板错误复杂度、实例化开销和头文件依赖[cite: 4]。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "标准库与现代编程惯用法",
+      "slug": "05_standard_library_and_idioms",
+      "intro": "系统学习标准库容器、算法、字符串、时间、文件系统、格式化和并发工具，并掌握现代 C++ 的常见表达方式[cite: 4]。",
+      "sections": [
+        {
+          "title": "容器与数据结构",
+          "slug": "01_容器与数据结构",
+          "intro": "理解标准容器的语义、复杂度和失效规则[cite: 4]。",
+          "subsections": [
+            {
+              "title": "序列容器：array、vector、deque、list 与 forward_list",
+              "slug": "01_序列容器_array_vector_deque_list_与_forward_list",
+              "intro": "比较连续存储、单向/双向链表、迭代器稳定性和复杂度[cite: 4, 11]。"
+            },
+            {
+              "title": "关联容器：map/set、unordered 系列、flat 容器与 try_emplace 增强",
+              "slug": "02_关联容器_map_set_unordered系列_flat容器与try_emplace",
+              "intro": "理解有序树结构、哈希结构（unordered_map/set/multimap/multiset）、C++17 try_emplace / insert_or_assign / 节点句柄提取与键等价规则[cite: 4, 11, 13]。"
+            },
+            {
+              "title": "容器适配器：stack、queue、priority_queue",
+              "slug": "03_容器适配器_stack_queue_priority_queue",
+              "intro": "掌握受限接口和底层容器关系[cite: 4]。"
+            },
+            {
+              "title": "容器选择、复杂度与失效规则",
+              "slug": "04_容器选择_复杂度与失效规则",
+              "intro": "根据访问模式、插入删除和内存局部性选择容器[cite: 4]。"
+            }
+          ]
+        },
+        {
+          "title": "迭代器、算法与 ranges",
+          "slug": "02_迭代器_算法与_ranges",
+          "intro": "掌握算法与数据结构解耦的标准库设计[cite: 4]。",
+          "subsections": [
+            {
+              "title": "迭代器类别、迭代器概念与 C++11 迭代器增强",
+              "slug": "01_迭代器类别_迭代器概念与_c_11_迭代器增强",
+              "intro": "理解 input/forward/bidirectional/random access/contiguous，以及 std::begin/end、std::next/prev 与 move_iterator[cite: 4, 11]。"
+            },
+            {
+              "title": "常用非修改与修改序列算法（含 C++11 新算法与 C++17 并行 STL）",
+              "slug": "02_常用序列算法_c_11新算法与并行_stl",
+              "intro": "掌握 find、transform、remove、partition、sort、all_of/any_of/none_of、copy_if、iota，以及 C++17 并行策略（std::execution::seq/par/par_unseq）与 reduce / transform_reduce / inclusive_scan[cite: 4, 11, 13]。"
+            },
+            {
+              "title": "算法组合与 ranges pipeline",
+              "slug": "03_算法组合与_ranges_pipeline",
+              "intro": "使用 views、adaptors 和算法表达数据处理流程[cite: 4]。"
+            },
+            {
+              "title": "算法复杂度与正确性前提",
+              "slug": "04_算法复杂度与正确性前提",
+              "intro": "理解算法的前置条件、排序要求和迭代器失效[cite: 4]。"
+            }
+          ]
+        },
+        {
+          "title": "字符串、格式化与文本处理",
+          "slug": "03_字符串_格式化与文本处理",
+          "intro": "掌握现代 C++ 文本处理工具[cite: 4]。",
+          "subsections": [
+            {
+              "title": "std::string、string_view 与数值字符串转换",
+              "slug": "01_std_string_string_view_与数值字符串转换",
+              "intro": "理解所有权、生命周期、悬空 view 风险，以及 std::to_string / std::stoi / std::from_chars[cite: 4, 5, 13]。"
+            },
+            {
+              "title": "字符编码与 Unicode 基础",
+              "slug": "02_字符编码与_unicode_基础",
+              "intro": "区分字节、码点、编码单元及 UTF-8/16/32（u8/u/U/L 字面量与 u8'a' 字符字面量）[cite: 4, 5, 12, 14]。"
+            },
+            {
+              "title": "std::format 与格式化输出",
+              "slug": "03_std_format_与格式化输出",
+              "intro": "掌握类型安全格式化及自定义 formatter[cite: 4]。"
+            },
+            {
+              "title": "正则表达式与文本解析",
+              "slug": "04_正则表达式与文本解析",
+              "intro": "了解 std::regex 的能力、性能特征和替代方案[cite: 4, 5, 11]。"
+            }
+          ]
+        },
+        {
+          "title": "工具库与实用设施",
+          "slug": "04_工具库与实用设施",
+          "intro": "掌握标准库中常用的通用工具[cite: 4]。",
+          "subsections": [
+            {
+              "title": "tuple、pair、std::tie 与结构化数据",
+              "slug": "01_tuple_pair_tie_与结构化数据",
+              "intro": "理解异构值组合、std::tie/std::ignore 解包及 tuple-like 接口[cite: 4, 5, 11]。"
+            },
+            {
+              "title": "optional、variant、any 与 expected",
+              "slug": "02_optional_variant_any_与_expected",
+              "intro": "比较可选值、和类型、动态类型与错误结果[cite: 4, 13]。"
+            },
+            {
+              "title": "chrono 与 std::ratio：编译期有理数、时间点与时长",
+              "slug": "03_chrono_与_ratio_编译期有理数_时间点与时长",
+              "intro": "掌握 std::ratio 编译期有理数分数算术及其支撑的 duration、time_point、clock 和日历设施[cite: 4, 5, 11]。"
+            },
+            {
+              "title": "filesystem 与 std::system_error：路径、文件与系统错误码",
+              "slug": "04_filesystem_与_system_error_路径_文件与错误码",
+              "intro": "使用 std::filesystem（path、directory_iterator 与文件状态接口）以及 std::error_code / std::error_condition / std::system_error[cite: 4, 11, 13]。"
+            },
+            {
+              "title": "span、bit、utility、std::function / std::bind 与 source_location",
+              "slug": "05_span_bit_utility_function_bind与source_location",
+              "intro": "掌握非拥有视图、位操作、可调用对象包装与源码位置辅助工具[cite: 4, 5, 7, 8, 9, 11]。"
+            }
+          ]
+        },
+        {
+          "title": "输入输出与格式化",
+          "slug": "05_输入输出与格式化",
+          "intro": "掌握流式 I/O、文件 I/O 和现代格式化接口[cite: 4]。",
+          "subsections": [
+            {
+              "title": "iostream 与流状态",
+              "slug": "01_iostream_与流状态",
+              "intro": "理解 stream state、缓冲和格式标志[cite: 4]。"
+            },
+            {
+              "title": "文件流与二进制 I/O",
+              "slug": "02_文件流与二进制_i_o",
+              "intro": "掌握 ifstream、ofstream、fstream 及二进制读写[cite: 4]。"
+            },
+            {
+              "title": "流缓冲、同步与性能",
+              "slug": "03_流缓冲_同步与性能",
+              "intro": "理解缓冲区、flush、sync_with_stdio 和性能权衡[cite: 4]。"
+            },
+            {
+              "title": "日志接口与输出设计",
+              "slug": "04_日志接口与输出设计",
+              "intro": "区分格式化、日志级别、结构化日志和输出后端[cite: 4]。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "并发、内存模型与性能",
+      "slug": "06_concurrency_memory_performance",
+      "intro": "从 C++ 内存模型出发，系统学习线程、同步、原子操作、无锁编程和性能分析，建立正确且高效的并发程序设计能力[cite: 4]。",
+      "sections": [
+        {
+          "title": "线程与同步原语",
+          "slug": "01_线程与同步原语",
+          "intro": "掌握 C++ 标准线程库及基本同步手段[cite: 4]。",
+          "subsections": [
+            {
+              "title": "std::thread、std::jthread 与线程生命周期",
+              "slug": "01_std_thread_std_jthread_与线程生命周期",
+              "intro": "理解线程创建、join、detach、stop_token 协作取消与异常处理[cite: 4, 11]。"
+            },
+            {
+              "title": "mutex、lock_guard、scoped_lock 与 unique_lock",
+              "slug": "02_mutex_lock_guard_scoped_lock_与_unique_lock",
+              "intro": "掌握互斥锁、C++17 多锁死锁规避（std::scoped_lock）、RAII 锁管理和锁所有权[cite: 4, 11, 13]。"
+            },
+            {
+              "title": "condition_variable 与等待谓词",
+              "slug": "03_condition_variable_与等待谓词",
+              "intro": "理解 wait、notify、虚假唤醒和 lost wakeup[cite: 4, 11]。"
+            },
+            {
+              "title": "shared_mutex、latch、barrier 与读写锁",
+              "slug": "04_shared_mutex_latch_barrier_与读写锁",
+              "intro": "理解共享/独占锁语义、一次性/循环同步屏障、适用场景和公平性问题[cite: 4]。"
+            },
+            {
+              "title": "future、promise、async 与 packaged_task",
+              "slug": "05_future_promise_async_与_packaged_task",
+              "intro": "掌握任务结果传递和异步执行模型[cite: 4, 11]。"
+            }
+          ]
+        },
+        {
+          "title": "C++ 内存模型",
+          "slug": "02_c__内存模型",
+          "intro": "理解并发访问规则、数据竞争和 happens-before 关系[cite: 4]。",
+          "subsections": [
+            {
+              "title": "数据竞争 Data Race 与未定义行为",
+              "slug": "01_数据竞争_data_race_与未定义行为",
+              "intro": "掌握冲突访问、同步关系和 data race 的标准定义[cite: 4]。"
+            },
+            {
+              "title": "原子操作与 std::atomic",
+              "slug": "02_原子操作与_std_atomic",
+              "intro": "理解原子对象、原子操作、is_lock_free/is_always_lock_free 与不可分割性[cite: 4, 11]。"
+            },
+            {
+              "title": "memory_order：relaxed 到 seq_cst",
+              "slug": "03_memory_order_relaxed_到_seq_cst",
+              "intro": "掌握 memory ordering 的语义及适用场景[cite: 4]。"
+            },
+            {
+              "title": "happens-before 与 synchronizes-with",
+              "slug": "04_happens_before_与_synchronizes_with",
+              "intro": "建立线程间可见性和顺序关系的推理模型[cite: 4]。"
+            },
+            {
+              "title": "编译器重排、CPU 重排与 as-if rule",
+              "slug": "05_编译器重排_cpu_重排与_as_if_rule",
+              "intro": "区分抽象机规则、编译器优化和硬件执行顺序[cite: 4]。"
+            }
+          ]
+        },
+        {
+          "title": "原子与无锁编程",
+          "slug": "03_原子与无锁编程",
+          "intro": "理解原子读改写、CAS、锁自由属性及其工程风险[cite: 4]。",
+          "subsections": [
+            {
+              "title": "load、store、exchange 与 fetch 操作",
+              "slug": "01_load_store_exchange_与_fetch_操作",
+              "intro": "掌握常见 atomic member functions[cite: 4]。"
+            },
+            {
+              "title": "compare_exchange 与 CAS 循环",
+              "slug": "02_compare_exchange_与_cas_循环",
+              "intro": "理解 expected 参数、弱/强 CAS 和重试循环[cite: 4]。"
+            },
+            {
+              "title": "lock-free、wait-free 与 obstruction-free",
+              "slug": "03_lock_free_wait_free_与_obstruction_free",
+              "intro": "区分进度保证，不把 lock-free 等同于更快[cite: 4]。"
+            },
+            {
+              "title": "ABA 问题与内存回收",
+              "slug": "04_aba_问题与内存回收",
+              "intro": "理解 ABA、hazard pointer、epoch-based reclamation[cite: 4]。"
+            },
+            {
+              "title": "原子智能指针与无锁数据结构",
+              "slug": "05_原子智能指针与无锁数据结构",
+              "intro": "了解 atomic shared_ptr 和并发结构的生命周期设计[cite: 4]。"
+            }
+          ]
+        },
+        {
+          "title": "性能工程与硬件基础",
+          "slug": "04_性能工程与硬件基础",
+          "intro": "建立从测量到优化的性能工程方法[cite: 4]。",
+          "subsections": [
+            {
+              "title": "缓存层次、cache line 与局部性",
+              "slug": "01_缓存层次_cache_line_与局部性",
+              "intro": "理解 cache hierarchy、spatial/temporal locality[cite: 4]。"
+            },
+            {
+              "title": "false sharing 与数据布局",
+              "slug": "02_false_sharing_与数据布局",
+              "intro": "识别伪共享并理解 padding 和对齐策略[cite: 4]。"
+            },
+            {
+              "title": "分配器、内存池与对象布局",
+              "slug": "03_分配器_内存池与对象布局",
+              "intro": "理解 allocator、pool、fragmentation 和 allocation cost[cite: 4]。"
+            },
+            {
+              "title": "基准测试、profiling 与 flame graph",
+              "slug": "04_基准测试_profiling_与_flame_graph",
+              "intro": "掌握可重复测量、统计波动和热点分析[cite: 4]。"
+            },
+            {
+              "title": "延迟、吞吐量与 tail latency",
+              "slug": "05_延迟_吞吐量与_tail_latency",
+              "intro": "区分 latency/throughput，理解 p95/p99 和排队效应[cite: 4]。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "工程实践、质量与工具链",
+      "slug": "07_engineering_testing_tooling",
+      "intro": "把语言知识转化为可维护的软件工程能力，涵盖设计原则、测试、调试、静态分析、构建、依赖管理和持续集成[cite: 4]。",
+      "sections": [
+        {
+          "title": "软件设计与架构",
+          "slug": "01_软件设计与架构",
+          "intro": "使用现代 C++ 构建低耦合、可测试、可演进的系统[cite: 4]。",
+          "subsections": [
+            {
+              "title": "抽象、封装与接口设计",
+              "slug": "01_抽象_封装与接口设计",
+              "intro": "理解抽象边界、信息隐藏和稳定接口[cite: 4]。"
+            },
+            {
+              "title": "SOLID 与依赖倒置原则",
+              "slug": "02_solid_与依赖倒置原则",
+              "intro": "掌握 SRP、OCP、LSP、ISP、DIP 及其适用边界[cite: 4]。"
+            },
+            {
+              "title": "RAII、值语义与组合式设计",
+              "slug": "03_raii_值语义与组合式设计",
+              "intro": "以资源管理和组合替代脆弱的继承层次[cite: 4]。"
+            },
+            {
+              "title": "错误处理：异常、错误码与 expected",
+              "slug": "04_错误处理_异常_错误码与_expected",
+              "intro": "根据系统边界、性能和语义选择错误模型[cite: 4]。"
+            },
+            {
+              "title": "API 设计、ABI 稳定性与版本策略",
+              "slug": "05_api_设计_abi_稳定性与版本策略",
+              "intro": "理解 source compatibility、binary compatibility 和演进策略[cite: 4]。"
+            }
+          ]
+        },
+        {
+          "title": "测试与质量保障",
+          "slug": "02_测试与质量保障",
+          "intro": "建立从单元测试到持续回归的质量体系[cite: 4]。",
+          "subsections": [
+            {
+              "title": "单元测试、集成测试与端到端测试",
+              "slug": "01_单元测试_集成测试与端到端测试",
+              "intro": "理解测试层次、边界和反馈速度[cite: 4]。"
+            },
+            {
+              "title": "GoogleTest、Catch2 与测试组织",
+              "slug": "02_googletest_catch2_与测试组织",
+              "intro": "掌握测试框架、fixture、参数化测试和断言[cite: 4]。"
+            },
+            {
+              "title": "Mock、Stub、Fake 与 Test Double",
+              "slug": "03_mock_stub_fake_与_test_double",
+              "intro": "区分测试替身及其使用场景[cite: 4]。"
+            },
+            {
+              "title": "测试覆盖率与测试质量",
+              "slug": "04_测试覆盖率与测试质量",
+              "intro": "理解 statement/branch coverage 的局限和断言质量[cite: 4]。"
+            },
+            {
+              "title": "回归测试、属性测试与变异测试",
+              "slug": "05_回归测试_属性测试与变异测试",
+              "intro": "建立回归防护，并用 property/mutation testing 检验测试能力[cite: 4]。"
+            },
+            {
+              "title": "并发测试与 flaky tests",
+              "slug": "06_并发测试与_flaky_tests",
+              "intro": "理解非确定性、竞态检测和稳定复现策略[cite: 4]。"
+            }
+          ]
+        },
+        {
+          "title": "调试、诊断与静态分析",
+          "slug": "03_调试_诊断与静态分析",
+          "intro": "掌握定位运行时错误和预防缺陷的工具[cite: 4]。",
+          "subsections": [
+            {
+              "title": "GDB、LLDB 与断点调试",
+              "slug": "01_gdb_lldb_与断点调试",
+              "intro": "掌握断点、调用栈、变量检查和条件断点[cite: 4]。"
+            },
+            {
+              "title": "AddressSanitizer、UBSan 与 TSan",
+              "slug": "02_addresssanitizer_ubsan_与_tsan",
+              "intro": "理解内存错误、未定义行为和数据竞争检测[cite: 4]。"
+            },
+            {
+              "title": "Valgrind 与内存诊断",
+              "slug": "03_valgrind_与内存诊断",
+              "intro": "了解动态分析工具的适用范围和限制[cite: 4]。"
+            },
+            {
+              "title": "clang-tidy、静态分析与代码规范",
+              "slug": "04_clang_tidy_静态分析与代码规范",
+              "intro": "建立自动化代码检查和规则治理[cite: 4]。"
+            },
+            {
+              "title": "Core dump、崩溃分析与符号信息",
+              "slug": "05_core_dump_崩溃分析与符号信息",
+              "intro": "理解崩溃转储、debug symbols 和 backtrace[cite: 4]。"
+            }
+          ]
+        },
+        {
+          "title": "构建、依赖与持续集成",
+          "slug": "04_构建_依赖与持续集成",
+          "intro": "掌握可重复构建、依赖管理和自动化交付[cite: 4]。",
+          "subsections": [
+            {
+              "title": "CMake：target、生成器与现代用法",
+              "slug": "01_cmake_target_生成器与现代用法",
+              "intro": "掌握 target_sources、target_link_libraries 和 usage requirements[cite: 4]。"
+            },
+            {
+              "title": "编译器选项、警告与构建配置",
+              "slug": "02_编译器选项_警告与构建配置",
+              "intro": "理解 Debug/Release、优化级别、LTO 和警告策略[cite: 4]。"
+            },
+            {
+              "title": "包管理：Conan、vcpkg 与系统包",
+              "slug": "03_包管理_conan_vcpkg_与系统包",
+              "intro": "比较依赖获取、版本锁定和可复现构建[cite: 4]。"
+            },
+            {
+              "title": "CI/CD：GitHub Actions 与流水线",
+              "slug": "04_ci_cd_github_actions_与流水线",
+              "intro": "构建自动测试、构建矩阵、制品和发布流程[cite: 4]。"
+            },
+            {
+              "title": "代码审查、Git 工作流与版本发布",
+              "slug": "05_代码审查_git_工作流与版本发布",
+              "intro": "掌握 review、branch strategy、semantic versioning[cite: 4]。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "高级主题与实战项目",
+      "slug": "08_advanced_topics_projects",
+      "intro": "将前面各部分融会贯通，进一步探索底层系统、网络、跨平台、性能敏感开发，并通过完整项目形成工程闭环[cite: 4]。",
+      "sections": [
+        {
+          "title": "底层系统与平台接口",
+          "slug": "01_底层系统与平台接口",
+          "intro": "理解 C++ 与操作系统、硬件及 C ABI 的交界面[cite: 4]。",
+          "subsections": [
+            {
+              "title": "进程、线程、虚拟内存与系统调用",
+              "slug": "01_进程_线程_虚拟内存与系统调用",
+              "intro": "理解用户态/内核态、地址空间和系统资源[cite: 4]。"
+            },
+            {
+              "title": "动态链接、符号可见性与插件架构",
+              "slug": "02_动态链接_符号可见性与插件架构",
+              "intro": "掌握 shared library、visibility 和 plugin loading[cite: 4]。"
+            },
+            {
+              "title": "C ABI、extern C 与跨语言接口",
+              "slug": "03_c_abi_extern_c_与跨语言接口",
+              "intro": "理解名称修饰、调用约定和 C/C++ 边界[cite: 4]。"
+            },
+            {
+              "title": "对齐（alignof/alignas）、对象表示与字节序",
+              "slug": "04_对齐_对象表示与字节序",
+              "intro": "掌握 alignment、object representation、endianness[cite: 4, 12]。"
+            },
+            {
+              "title": "平台抽象：POSIX、Windows 与 macOS",
+              "slug": "05_平台抽象_posix_windows_与_macos",
+              "intro": "比较平台 API 并设计可移植边界[cite: 4]。"
+            }
+          ]
+        },
+        {
+          "title": "网络与分布式系统基础",
+          "slug": "02_网络与分布式系统基础",
+          "intro": "用现代 C++ 构建网络服务和分布式组件[cite: 4]。",
+          "subsections": [
+            {
+              "title": "Socket、TCP 与 UDP",
+              "slug": "01_socket_tcp_与_udp",
+              "intro": "理解连接、字节流、数据报和网络错误处理[cite: 4]。"
+            },
+            {
+              "title": "同步 I/O 与异步 I/O",
+              "slug": "02_同步_i_o_与异步_i_o",
+              "intro": "比较 blocking、non-blocking、事件驱动和异步模型[cite: 4]。"
+            },
+            {
+              "title": "TLS、证书与安全通信",
+              "slug": "03_tls_证书与安全通信",
+              "intro": "理解加密传输、证书验证和密钥管理边界[cite: 4]。"
+            },
+            {
+              "title": "HTTP、WebSocket 与 RPC",
+              "slug": "04_http_websocket_与_rpc",
+              "intro": "掌握常见应用层协议及接口设计[cite: 4]。"
+            },
+            {
+              "title": "序列化、协议演进与兼容性",
+              "slug": "05_序列化_协议演进与兼容性",
+              "intro": "理解 schema、wire format 和向前/向后兼容[cite: 4]。"
+            }
+          ]
+        },
+        {
+          "title": "高级语言与库设计主题",
+          "slug": "03_高级语言与库设计主题",
+          "intro": "探索大型 C++ 库和复杂系统常见的高级技术[cite: 4]。",
+          "subsections": [
+            {
+              "title": "自定义 allocator 与内存资源 PMR",
+              "slug": "01_自定义_allocator_与内存资源_pmr",
+              "intro": "掌握 polymorphic_allocator 和 memory_resource[cite: 4]。"
+            },
+            {
+              "title": "类型擦除与 std::function",
+              "slug": "02_类型擦除与_std_function",
+              "intro": "理解 type erasure、small buffer optimization 的常见实现思路[cite: 4, 7, 11]。"
+            },
+            {
+              "title": "PImpl、ABI 防火墙与编译隔离",
+              "slug": "03_pimpl_abi_防火墙与编译隔离",
+              "intro": "理解实现隐藏、编译依赖和 ABI 稳定性[cite: 4]。"
+            },
+            {
+              "title": "插件、回调与事件驱动设计",
+              "slug": "04_插件_回调与事件驱动设计",
+              "intro": "掌握回调生命周期、事件分发和取消语义[cite: 4]。"
+            },
+            {
+              "title": "协程异步框架与执行器模型",
+              "slug": "05_协程异步框架与执行器模型",
+              "intro": "理解 coroutine 与 scheduler/executor 的组合方式[cite: 4]。"
+            }
+          ]
+        },
+        {
+          "title": "实战项目与综合训练",
+          "slug": "04_实战项目与综合训练",
+          "intro": "通过逐步增加复杂度的项目，把语言、库、并发和工程实践结合起来[cite: 4]。",
+          "subsections": [
+            {
+              "title": "项目一：现代 C++ 命令行工具",
+              "slug": "01_项目一_现代_c__命令行工具",
+              "intro": "练习参数解析、文件系统、错误处理、测试和 CMake[cite: 4]。"
+            },
+            {
+              "title": "项目二：线程安全任务队列",
+              "slug": "02_项目二_线程安全任务队列",
+              "intro": "练习 mutex、condition_variable、关闭语义和压力测试[cite: 4]。"
+            },
+            {
+              "title": "项目三：日志库或配置库",
+              "slug": "03_项目三_日志库或配置库",
+              "intro": "练习 API 设计、RAII、格式化、线程安全和性能测量[cite: 4]。"
+            },
+            {
+              "title": "项目四：异步网络服务",
+              "slug": "04_项目四_异步网络服务",
+              "intro": "练习 socket、协议解析、并发模型和资源生命周期[cite: 4]。"
+            },
+            {
+              "title": "项目五：性能敏感组件",
+              "slug": "05_项目五_性能敏感组件",
+              "intro": "练习基准测试、缓存局部性、分配器和延迟分析[cite: 4]。"
+            },
+            {
+              "title": "代码审查、文档与发布",
+              "slug": "06_代码审查_文档与发布",
+              "intro": "完成 README、设计文档、CI、版本发布和维护计划[cite: 4]。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

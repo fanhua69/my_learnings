@@ -1,0 +1,1919 @@
+
+{
+  "id": "cpp20_language_introduction",
+  "title": "C++20 语言介绍（Introduction to C++20）",
+  "language": "zh-CN",
+  "description": "系统学习 C++20 编程语言及其标准库。以 C++20 为基准，介绍语言基础、类型系统、面向对象、泛型编程、模板、现代 C++ 特性、内存管理、标准库、并发与多线程、协程、模块以及软件工程实践。同时适当比较 C++11、C++14、C++17、C++20 和后续标准，理解现代 C++ 的演进。",
+  "navigation": {
+    "mode": "depth_first_all_index_pages",
+    "description": "按照 JSON 中 Parts、Sections 和 Topics 的定义顺序进行深度优先导航。每个 Part、Section 和 Topic 均生成 index.md，并参与上一页和下一页导航。"
+  },
+  "parts": [
+    {
+      "id": "01_cpp_overview",
+      "title": "C++ 概述（C++ Overview）",
+      "slug": "01_cpp_overview",
+      "intro": "介绍 C++ 的历史、设计目标、语言定位、标准化过程以及 C++20 的主要变化，建立对现代 C++ 语言生态的整体认识。",
+      "sections": [
+        {
+          "id": "01_cpp_history",
+          "title": "C++ 的历史与发展（History and Evolution of C++）",
+          "slug": "01_cpp_history",
+          "intro": "了解 C++ 从 C with Classes 到现代 C++ 的发展过程。",
+          "topics": [
+            {
+              "id": "01_origin_of_cpp",
+              "title": "C++ 的起源（Origin of C++）",
+              "slug": "01_origin_of_cpp",
+              "intro": "介绍 C++ 的诞生背景、设计者 Bjarne Stroustrup，以及 C++ 的早期设计目标。"
+            },
+            {
+              "id": "02_cpp_standardization",
+              "title": "C++ 标准化（C++ Standardization）",
+              "slug": "02_cpp_standardization",
+              "intro": "介绍 ISO C++ 标准化组织、WG21、C++ 标准提案和标准发布流程。"
+            },
+            {
+              "id": "03_cpp_standard_evolution",
+              "title": "C++ 标准演进（C++ Standard Evolution）",
+              "slug": "03_cpp_standard_evolution",
+              "intro": "比较 C++98、C++03、C++11、C++14、C++17、C++20、C++23 和 C++26 的主要变化。"
+            },
+            {
+              "id": "04_modern_cpp",
+              "title": "现代 C++（Modern C++）",
+              "slug": "04_modern_cpp",
+              "intro": "理解现代 C++ 的设计理念，包括 RAII、类型安全、泛型编程、移动语义和零开销抽象。"
+            }
+          ]
+        },
+        {
+          "id": "02_cpp20_features",
+          "title": "C++20 新特性概览（C++20 Feature Overview）",
+          "slug": "02_cpp20_features",
+          "intro": "从整体上了解 C++20 引入的重要语言特性和标准库特性。",
+          "topics": [
+            {
+              "id": "01_cpp20_language_features",
+              "title": "语言特性（Language Features）",
+              "slug": "01_cpp20_language_features",
+              "intro": "介绍 Concepts、Ranges、Coroutines、Modules、三路比较运算符和常量求值增强等语言特性。"
+            },
+            {
+              "id": "02_cpp20_standard_library",
+              "title": "标准库新特性（Standard Library Features）",
+              "slug": "02_cpp20_standard_library",
+              "intro": "介绍 C++20 标准库新增的并发设施、格式化、日历、范围和工具类。"
+            },
+            {
+              "id": "03_cpp20_compiler_support",
+              "title": "编译器支持（Compiler Support）",
+              "slug": "03_cpp20_compiler_support",
+              "intro": "介绍 GCC、Clang 和 MSVC 对 C++20 的支持情况，以及标准版本和实际实现支持之间的区别。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02_cpp_environment_and_compilation",
+      "title": "开发环境与编译模型（Development Environment and Compilation Model）",
+      "slug": "02_cpp_environment_and_compilation",
+      "intro": "介绍 C++ 开发工具链、源代码组织、预处理、编译、汇编、链接和程序构建过程。",
+      "sections": [
+        {
+          "id": "01_development_toolchain",
+          "title": "开发工具链（Development Toolchain）",
+          "slug": "01_development_toolchain",
+          "intro": "了解 C++ 编译器、构建系统、调试器和开发环境。",
+          "topics": [
+            {
+              "id": "01_compilers",
+              "title": "C++ 编译器（C++ Compilers）",
+              "slug": "01_compilers",
+              "intro": "介绍 GCC、Clang、MSVC 和编译器的基本职责。"
+            },
+            {
+              "id": "02_build_systems",
+              "title": "构建系统（Build Systems）",
+              "slug": "02_build_systems",
+              "intro": "介绍 CMake、Ninja、Make 和现代 C++ 项目的构建流程。"
+            },
+            {
+              "id": "03_debuggers",
+              "title": "调试工具（Debugging Tools）",
+              "slug": "03_debuggers",
+              "intro": "介绍 GDB、LLDB、Visual Studio Debugger 和基本调试技术。"
+            },
+            {
+              "id": "04_package_management",
+              "title": "包管理与依赖管理（Package and Dependency Management）",
+              "slug": "04_package_management",
+              "intro": "介绍 Conan、vcpkg、CMake FetchContent 和依赖管理。"
+            }
+          ]
+        },
+        {
+          "id": "02_compilation_pipeline",
+          "title": "C++ 编译过程（C++ Compilation Pipeline）",
+          "slug": "02_compilation_pipeline",
+          "intro": "深入理解 C++ 源代码如何转换为可执行程序。",
+          "topics": [
+            {
+              "id": "01_preprocessing",
+              "title": "预处理（Preprocessing）",
+              "slug": "01_preprocessing",
+              "intro": "介绍宏展开、头文件包含、条件编译和预处理器指令。"
+            },
+            {
+              "id": "02_compilation",
+              "title": "编译（Compilation）",
+              "slug": "02_compilation",
+              "intro": "介绍词法分析、语法分析、语义分析、中间表示和目标代码生成。"
+            },
+            {
+              "id": "03_assembly",
+              "title": "汇编（Assembly）",
+              "slug": "03_assembly",
+              "intro": "介绍汇编代码、机器指令和目标文件。"
+            },
+            {
+              "id": "04_linking",
+              "title": "链接（Linking）",
+              "slug": "04_linking",
+              "intro": "介绍符号解析、重定位、静态链接、动态链接和链接错误。"
+            },
+            {
+              "id": "05_translation_units",
+              "title": "翻译单元（Translation Units）",
+              "slug": "05_translation_units",
+              "intro": "介绍翻译单元、声明与定义、ODR 和程序的组织方式。"
+            },
+            {
+              "id": "06_modules",
+              "title": "模块（Modules）",
+              "slug": "06_modules",
+              "intro": "介绍 C++20 Modules、Module Interface Unit、Module Implementation Unit、import 和模块与头文件的区别。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03_cpp_fundamentals",
+      "title": "C++ 基础语法（C++ Fundamentals）",
+      "slug": "03_cpp_fundamentals",
+      "intro": "学习 C++ 程序的基本组成、语法结构、表达式、控制流和函数。",
+      "sections": [
+        {
+          "id": "01_basic_syntax",
+          "title": "基本语法（Basic Syntax）",
+          "slug": "01_basic_syntax",
+          "intro": "掌握 C++ 程序的基本结构和语法规则。",
+          "topics": [
+            {
+              "id": "01_program_structure",
+              "title": "程序结构（Program Structure）",
+              "slug": "01_program_structure",
+              "intro": "介绍 main 函数、语句、代码块、注释和基本程序结构。"
+            },
+            {
+              "id": "02_identifiers_and_keywords",
+              "title": "标识符与关键字（Identifiers and Keywords）",
+              "slug": "02_identifiers_and_keywords",
+              "intro": "介绍标识符命名规则、保留字和 C++ 关键字。"
+            },
+            {
+              "id": "03_variables_and_constants",
+              "title": "变量与常量（Variables and Constants）",
+              "slug": "03_variables_and_constants",
+              "intro": "介绍变量声明、定义、初始化、const 和 constexpr。"
+            },
+            {
+              "id": "04_operators_and_expressions",
+              "title": "运算符与表达式（Operators and Expressions）",
+              "slug": "04_operators_and_expressions",
+              "intro": "介绍算术、逻辑、位运算、赋值、比较和条件运算符。"
+            },
+            {
+              "id": "05_control_flow",
+              "title": "控制流（Control Flow）",
+              "slug": "05_control_flow",
+              "intro": "介绍 if、switch、for、while、do-while、break 和 continue。"
+            }
+          ]
+        },
+        {
+          "id": "02_functions",
+          "title": "函数（Functions）",
+          "slug": "02_functions",
+          "intro": "学习函数声明、定义、调用、参数传递和函数重载。",
+          "topics": [
+            {
+              "id": "01_function_declaration",
+              "title": "函数声明与定义（Function Declaration and Definition）",
+              "slug": "01_function_declaration",
+              "intro": "介绍函数原型、函数定义、返回类型和函数调用。"
+            },
+            {
+              "id": "02_parameter_passing",
+              "title": "参数传递（Parameter Passing）",
+              "slug": "02_parameter_passing",
+              "intro": "介绍值传递、引用传递、指针传递和 const 参数。"
+            },
+            {
+              "id": "03_function_overloading",
+              "title": "函数重载（Function Overloading）",
+              "slug": "03_function_overloading",
+              "intro": "介绍重载规则、重载决议和歧义问题。"
+            },
+            {
+              "id": "04_default_arguments",
+              "title": "默认参数（Default Arguments）",
+              "slug": "04_default_arguments",
+              "intro": "介绍默认实参、默认参数的声明规则及其使用限制。"
+            },
+            {
+              "id": "05_inline_functions",
+              "title": "内联函数（Inline Functions）",
+              "slug": "05_inline_functions",
+              "intro": "介绍 inline 的语言含义、ODR 和编译器内联优化之间的区别。"
+            },
+            {
+              "id": "06_lambda_expressions",
+              "title": "Lambda 表达式（Lambda Expressions）",
+              "slug": "06_lambda_expressions",
+              "intro": "介绍捕获列表、闭包类型、泛型 Lambda、模板参数列表和 Lambda 的演进。"
+            }
+          ]
+        },
+        {
+          "id": "03_namespaces_and_scope",
+          "title": "命名空间与作用域（Namespaces and Scope）",
+          "slug": "03_namespaces_and_scope",
+          "intro": "理解名称查找、作用域、链接属性和命名空间组织。",
+          "topics": [
+            {
+              "id": "01_scope_and_lifetime",
+              "title": "作用域与生命周期（Scope and Lifetime）",
+              "slug": "01_scope_and_lifetime",
+              "intro": "介绍块作用域、类作用域、命名空间作用域和变量生命周期。"
+            },
+            {
+              "id": "02_namespaces",
+              "title": "命名空间（Namespaces）",
+              "slug": "02_namespaces",
+              "intro": "介绍命名空间、嵌套命名空间、匿名命名空间和命名空间别名。"
+            },
+            {
+              "id": "03_name_lookup",
+              "title": "名称查找（Name Lookup）",
+              "slug": "03_name_lookup",
+              "intro": "介绍普通名称查找、限定名称查找和参数依赖查找 ADL。"
+            },
+            {
+              "id": "04_linkage",
+              "title": "链接属性（Linkage）",
+              "slug": "04_linkage",
+              "intro": "介绍 external linkage、internal linkage 和 no linkage。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04_cpp_type_system",
+      "title": "C++ 类型系统（C++ Type System）",
+      "slug": "04_cpp_type_system",
+      "intro": "深入理解 C++ 类型系统、类型转换、类型推导、值类别和类型安全。",
+      "sections": [
+        {
+          "id": "01_fundamental_types",
+          "title": "基本类型（Fundamental Types）",
+          "slug": "01_fundamental_types",
+          "intro": "介绍 C++ 内置类型及其表示方式。",
+          "topics": [
+            {
+              "id": "01_integral_types",
+              "title": "整数类型（Integral Types）",
+              "slug": "01_integral_types",
+              "intro": "介绍 bool、char、short、int、long、long long 及其无符号类型。"
+            },
+            {
+              "id": "02_floating_point_types",
+              "title": "浮点类型（Floating-Point Types）",
+              "slug": "02_floating_point_types",
+              "intro": "介绍 float、double、long double、浮点精度和 IEEE 754。"
+            },
+            {
+              "id": "03_character_types",
+              "title": "字符类型（Character Types）",
+              "slug": "03_character_types",
+              "intro": "介绍 char、wchar_t、char8_t、char16_t 和 char32_t。"
+            },
+            {
+              "id": "04_void_and_nullptr",
+              "title": "void 与 nullptr（Void and Null Pointer）",
+              "slug": "04_void_and_nullptr",
+              "intro": "介绍 void、nullptr 和 std::nullptr_t。"
+            }
+          ]
+        },
+        {
+          "id": "02_type_qualifiers",
+          "title": "类型限定符（Type Qualifiers）",
+          "slug": "02_type_qualifiers",
+          "intro": "介绍影响类型语义和对象访问方式的限定符。",
+          "topics": [
+            {
+              "id": "01_const",
+              "title": "const 限定符（Const Qualifier）",
+              "slug": "01_const",
+              "intro": "介绍常量对象、const 指针、指向常量的指针和 const 正确性。"
+            },
+            {
+              "id": "02_volatile",
+              "title": "volatile 限定符（Volatile Qualifier）",
+              "slug": "02_volatile",
+              "intro": "介绍 volatile 的语言语义、适用场景以及它与线程同步的区别。"
+            },
+            {
+              "id": "03_mutable",
+              "title": "mutable 限定符（Mutable Specifier）",
+              "slug": "03_mutable",
+              "intro": "介绍 mutable 成员以及 const 成员函数中的可修改状态。"
+            }
+          ]
+        },
+        {
+          "id": "03_type_inference",
+          "title": "类型推导（Type Deduction）",
+          "slug": "03_type_inference",
+          "intro": "掌握现代 C++ 的自动类型推导机制。",
+          "topics": [
+            {
+              "id": "01_auto",
+              "title": "auto 类型推导（Auto Type Deduction）",
+              "slug": "01_auto",
+              "intro": "介绍 auto 的推导规则、引用折叠和 const 处理。"
+            },
+            {
+              "id": "02_decltype",
+              "title": "decltype 类型说明符（Decltype Specifier）",
+              "slug": "02_decltype",
+              "intro": "介绍 decltype、表达式类型推导和 decltype(auto)。"
+            },
+            {
+              "id": "03_class_template_argument_deduction",
+              "title": "类模板实参推导（Class Template Argument Deduction）",
+              "slug": "03_class_template_argument_deduction",
+              "intro": "介绍 C++17 CTAD 以及推导指引。"
+            },
+            {
+              "id": "04_type_traits",
+              "title": "类型特征（Type Traits）",
+              "slug": "04_type_traits",
+              "intro": "介绍 std::is_same、std::is_integral、std::remove_reference 等类型工具。"
+            }
+          ]
+        },
+        {
+          "id": "04_value_categories",
+          "title": "值类别（Value Categories）",
+          "slug": "04_value_categories",
+          "intro": "理解左值、右值、纯右值、将亡值和泛左值。",
+          "topics": [
+            {
+              "id": "01_lvalues_and_rvalues",
+              "title": "左值与右值（Lvalues and Rvalues）",
+              "slug": "01_lvalues_and_rvalues",
+              "intro": "介绍表达式的值类别及其基本判定方法。"
+            },
+            {
+              "id": "02_prvalues_and_xvalues",
+              "title": "纯右值与将亡值（Prvalues and Xvalues）",
+              "slug": "02_prvalues_and_xvalues",
+              "intro": "介绍 prvalue、xvalue、glvalue 和表达式分类体系。"
+            },
+            {
+              "id": "03_reference_types",
+              "title": "引用类型（Reference Types）",
+              "slug": "03_reference_types",
+              "intro": "介绍左值引用、右值引用和引用生命周期。"
+            },
+            {
+              "id": "04_reference_collapsing",
+              "title": "引用折叠（Reference Collapsing）",
+              "slug": "04_reference_collapsing",
+              "intro": "介绍引用折叠规则及其在模板推导中的作用。"
+            }
+          ]
+        },
+        {
+          "id": "05_type_conversions",
+          "title": "类型转换（Type Conversions）",
+          "slug": "05_type_conversions",
+          "intro": "理解隐式转换、显式转换和 C++ 类型转换运算符。",
+          "topics": [
+            {
+              "id": "01_implicit_conversions",
+              "title": "隐式转换（Implicit Conversions）",
+              "slug": "01_implicit_conversions",
+              "intro": "介绍标准转换、用户定义转换和转换序列。"
+            },
+            {
+              "id": "02_explicit_conversions",
+              "title": "显式转换（Explicit Conversions）",
+              "slug": "02_explicit_conversions",
+              "intro": "介绍 static_cast、dynamic_cast、const_cast 和 reinterpret_cast。"
+            },
+            {
+              "id": "03_user_defined_conversions",
+              "title": "用户定义转换（User-Defined Conversions）",
+              "slug": "03_user_defined_conversions",
+              "intro": "介绍转换构造函数、转换函数和 explicit。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05_object_oriented_programming",
+      "title": "面向对象编程（Object-Oriented Programming）",
+      "slug": "05_object_oriented_programming",
+      "intro": "学习 C++ 类、对象、封装、继承、多态、虚函数和对象模型。",
+      "sections": [
+        {
+          "id": "01_classes_and_objects",
+          "title": "类与对象（Classes and Objects）",
+          "slug": "01_classes_and_objects",
+          "intro": "介绍类的定义、对象创建、成员访问和封装。",
+          "topics": [
+            {
+              "id": "01_class_definition",
+              "title": "类的定义（Class Definition）",
+              "slug": "01_class_definition",
+              "intro": "介绍 class、struct、成员变量、成员函数和访问控制。"
+            },
+            {
+              "id": "02_constructors",
+              "title": "构造函数（Constructors）",
+              "slug": "02_constructors",
+              "intro": "介绍默认构造、参数化构造、委托构造和成员初始化列表。"
+            },
+            {
+              "id": "03_destructors",
+              "title": "析构函数（Destructors）",
+              "slug": "03_destructors",
+              "intro": "介绍析构函数、对象销毁和资源释放。"
+            },
+            {
+              "id": "04_special_member_functions",
+              "title": "特殊成员函数（Special Member Functions）",
+              "slug": "04_special_member_functions",
+              "intro": "介绍默认构造、析构、复制构造、复制赋值、移动构造和移动赋值。"
+            },
+            {
+              "id": "05_copy_and_move_semantics",
+              "title": "复制与移动语义（Copy and Move Semantics）",
+              "slug": "05_copy_and_move_semantics",
+              "intro": "介绍深复制、浅复制、移动语义、std::move 和 std::forward。"
+            },
+            {
+              "id": "06_rule_of_three_five_zero",
+              "title": "三五零法则（Rule of Three, Five and Zero）",
+              "slug": "06_rule_of_three_five_zero",
+              "intro": "介绍资源管理类的特殊成员函数设计原则。"
+            }
+          ]
+        },
+        {
+          "id": "02_inheritance",
+          "title": "继承（Inheritance）",
+          "slug": "02_inheritance",
+          "intro": "介绍类之间的继承关系和继承机制。",
+          "topics": [
+            {
+              "id": "01_basic_inheritance",
+              "title": "基本继承（Basic Inheritance）",
+              "slug": "01_basic_inheritance",
+              "intro": "介绍基类、派生类和继承访问控制。"
+            },
+            {
+              "id": "02_multiple_inheritance",
+              "title": "多重继承（Multiple Inheritance）",
+              "slug": "02_multiple_inheritance",
+              "intro": "介绍多重继承、菱形继承和虚继承。"
+            },
+            {
+              "id": "03_virtual_functions",
+              "title": "虚函数（Virtual Functions）",
+              "slug": "03_virtual_functions",
+              "intro": "介绍虚函数、override、final 和动态绑定。"
+            },
+            {
+              "id": "04_polymorphism",
+              "title": "多态（Polymorphism）",
+              "slug": "04_polymorphism",
+              "intro": "介绍静态多态、动态多态和运行时类型识别。"
+            },
+            {
+              "id": "05_rtti",
+              "title": "运行时类型识别（RTTI）",
+              "slug": "05_rtti",
+              "intro": "介绍 typeid、dynamic_cast 和运行时类型信息。"
+            }
+          ]
+        },
+        {
+          "id": "03_operator_overloading",
+          "title": "运算符重载（Operator Overloading）",
+          "slug": "03_operator_overloading",
+          "intro": "介绍用户定义类型如何提供运算符语义。",
+          "topics": [
+            {
+              "id": "01_operator_overload_basics",
+              "title": "运算符重载基础（Operator Overloading Basics）",
+              "slug": "01_operator_overload_basics",
+              "intro": "介绍成员运算符和非成员运算符重载。"
+            },
+            {
+              "id": "02_spaceship_operator",
+              "title": "三路比较运算符（Three-Way Comparison Operator）",
+              "slug": "02_spaceship_operator",
+              "intro": "介绍 C++20 的 <=> 运算符、比较类别和自动生成比较运算符。"
+            },
+            {
+              "id": "03_conversion_operators",
+              "title": "类型转换运算符（Conversion Operators）",
+              "slug": "03_conversion_operators",
+              "intro": "介绍用户定义类型的转换运算符和 explicit operator bool。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06_memory_management_and_lifetime",
+      "title": "内存管理与对象生命周期（Memory Management and Object Lifetime）",
+      "slug": "06_memory_management_and_lifetime",
+      "intro": "深入理解 C++ 对象生命周期、存储期、动态内存、资源管理和内存安全。",
+      "sections": [
+        {
+          "id": "01_storage_duration",
+          "title": "存储期与对象生命周期（Storage Duration and Object Lifetime）",
+          "slug": "01_storage_duration",
+          "intro": "理解对象在程序中的存储方式和生命周期。",
+          "topics": [
+            {
+              "id": "01_automatic_storage_duration",
+              "title": "自动存储期（Automatic Storage Duration）",
+              "slug": "01_automatic_storage_duration",
+              "intro": "介绍自动对象、局部变量和栈上对象的生命周期。"
+            },
+            {
+              "id": "02_static_storage_duration",
+              "title": "静态存储期（Static Storage Duration）",
+              "slug": "02_static_storage_duration",
+              "intro": "介绍全局对象、静态局部对象和静态初始化。"
+            },
+            {
+              "id": "03_thread_storage_duration",
+              "title": "线程存储期（Thread Storage Duration）",
+              "slug": "03_thread_storage_duration",
+              "intro": "介绍 thread_local 和线程局部对象的生命周期。"
+            },
+            {
+              "id": "04_dynamic_storage_duration",
+              "title": "动态存储期（Dynamic Storage Duration）",
+              "slug": "04_dynamic_storage_duration",
+              "intro": "介绍动态对象的创建、销毁和存储管理。"
+            },
+            {
+              "id": "05_object_lifetime",
+              "title": "对象生命周期（Object Lifetime）",
+              "slug": "05_object_lifetime",
+              "intro": "介绍对象生命周期的开始、结束、存储重用和生命周期规则。"
+            }
+          ]
+        },
+        {
+          "id": "02_dynamic_memory",
+          "title": "动态内存管理（Dynamic Memory Management）",
+          "slug": "02_dynamic_memory",
+          "intro": "学习 C++ 动态内存分配和释放机制。",
+          "topics": [
+            {
+              "id": "01_new_and_delete",
+              "title": "new 与 delete（New and Delete）",
+              "slug": "01_new_and_delete",
+              "intro": "介绍动态对象分配、数组分配、构造和析构。"
+            },
+            {
+              "id": "02_operator_new",
+              "title": "内存分配函数（Allocation Functions）",
+              "slug": "02_operator_new",
+              "intro": "介绍 operator new、operator delete 和内存分配函数重载。"
+            },
+            {
+              "id": "03_placement_new",
+              "title": "Placement New（定位构造）",
+              "slug": "03_placement_new",
+              "intro": "介绍在已有存储空间中构造对象以及相关生命周期规则。"
+            },
+            {
+              "id": "04_alignment",
+              "title": "内存对齐（Memory Alignment）",
+              "slug": "04_alignment",
+              "intro": "介绍 alignof、alignas、对齐要求和过度对齐类型。"
+            },
+            {
+              "id": "05_memory_resource",
+              "title": "多态内存资源（Polymorphic Memory Resources）",
+              "slug": "05_memory_resource",
+              "intro": "介绍 C++17 PMR、memory_resource 和内存分配策略。"
+            }
+          ]
+        },
+        {
+          "id": "03_resource_management",
+          "title": "资源管理（Resource Management）",
+          "slug": "03_resource_management",
+          "intro": "介绍现代 C++ 的资源管理思想。",
+          "topics": [
+            {
+              "id": "01_raii",
+              "title": "RAII（Resource Acquisition Is Initialization）",
+              "slug": "01_raii",
+              "intro": "介绍资源获取即初始化，以及 RAII 在异常安全和资源管理中的作用。"
+            },
+            {
+              "id": "02_unique_ptr",
+              "title": "std::unique_ptr（独占智能指针）",
+              "slug": "02_unique_ptr",
+              "intro": "介绍独占所有权、移动语义和自定义删除器。"
+            },
+            {
+              "id": "03_shared_ptr",
+              "title": "std::shared_ptr（共享智能指针）",
+              "slug": "03_shared_ptr",
+              "intro": "介绍共享所有权、引用计数、控制块和线程安全边界。"
+            },
+            {
+              "id": "04_weak_ptr",
+              "title": "std::weak_ptr（弱引用智能指针）",
+              "slug": "04_weak_ptr",
+              "intro": "介绍弱引用、循环引用和 weak_ptr::lock。"
+            },
+            {
+              "id": "05_resource_handle",
+              "title": "资源句柄与自定义 RAII（Resource Handles and Custom RAII）",
+              "slug": "05_resource_handle",
+              "intro": "介绍文件句柄、Socket、锁和其他非内存资源的封装。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "07_templates_and_generic_programming",
+      "title": "模板与泛型编程（Templates and Generic Programming）",
+      "slug": "07_templates_and_generic_programming",
+      "intro": "系统学习 C++ 模板机制、模板实例化、模板元编程和 C++20 Concepts。",
+      "sections": [
+        {
+          "id": "01_function_templates",
+          "title": "函数模板（Function Templates）",
+          "slug": "01_function_templates",
+          "intro": "介绍函数模板、模板参数推导和模板特化。",
+          "topics": [
+            {
+              "id": "01_function_template_basics",
+              "title": "函数模板基础（Function Template Basics）",
+              "slug": "01_function_template_basics",
+              "intro": "介绍模板声明、定义、实例化和参数推导。"
+            },
+            {
+              "id": "02_template_argument_deduction",
+              "title": "模板实参推导（Template Argument Deduction）",
+              "slug": "02_template_argument_deduction",
+              "intro": "介绍模板参数推导规则、引用推导和数组退化。"
+            },
+            {
+              "id": "03_overload_resolution",
+              "title": "重载决议（Overload Resolution）",
+              "slug": "03_overload_resolution",
+              "intro": "介绍普通函数、函数模板、重载优先级和 SFINAE。"
+            },
+            {
+              "id": "04_variadic_templates",
+              "title": "可变参数模板（Variadic Templates）",
+              "slug": "04_variadic_templates",
+              "intro": "介绍参数包、展开模式和递归模板调用。"
+            }
+          ]
+        },
+        {
+          "id": "02_class_templates",
+          "title": "类模板（Class Templates）",
+          "slug": "02_class_templates",
+          "intro": "介绍类模板的定义、实例化和特化。",
+          "topics": [
+            {
+              "id": "01_class_template_basics",
+              "title": "类模板基础（Class Template Basics）",
+              "slug": "01_class_template_basics",
+              "intro": "介绍类模板声明、成员定义和模板实例化。"
+            },
+            {
+              "id": "02_template_specialization",
+              "title": "模板特化（Template Specialization）",
+              "slug": "02_template_specialization",
+              "intro": "介绍全特化、偏特化及其应用。"
+            },
+            {
+              "id": "03_template_non_type_parameters",
+              "title": "非类型模板参数（Non-Type Template Parameters）",
+              "slug": "03_template_non_type_parameters",
+              "intro": "介绍整数、指针、引用和 C++20 扩展的非类型模板参数。"
+            }
+          ]
+        },
+        {
+          "id": "03_template_metaprogramming",
+          "title": "模板元编程（Template Metaprogramming）",
+          "slug": "03_template_metaprogramming",
+          "intro": "介绍利用模板在编译期执行计算和类型操作。",
+          "topics": [
+            {
+              "id": "01_compile_time_computation",
+              "title": "编译期计算（Compile-Time Computation）",
+              "slug": "01_compile_time_computation",
+              "intro": "介绍模板递归、类型计算和编译期求值。"
+            },
+            {
+              "id": "02_sfinae",
+              "title": "SFINAE（Substitution Failure Is Not An Error）",
+              "slug": "02_sfinae",
+              "intro": "介绍模板替换失败不构成错误的规则及其应用。"
+            },
+            {
+              "id": "03_enable_if",
+              "title": "std::enable_if（条件模板启用）",
+              "slug": "03_enable_if",
+              "intro": "介绍基于条件的模板重载控制。"
+            },
+            {
+              "id": "04_if_constexpr",
+              "title": "if constexpr（编译期条件分支）",
+              "slug": "04_if_constexpr",
+              "intro": "介绍 C++17 if constexpr 及其与普通 if 的区别。"
+            }
+          ]
+        },
+        {
+          "id": "04_concepts",
+          "title": "Concepts（概念约束）",
+          "slug": "04_concepts",
+          "intro": "介绍 C++20 Concepts 如何表达模板参数的语义和约束。",
+          "topics": [
+            {
+              "id": "01_concept_basics",
+              "title": "Concepts 基础（Concept Basics）",
+              "slug": "01_concept_basics",
+              "intro": "介绍概念定义、requires 关键字和模板约束。"
+            },
+            {
+              "id": "02_requires_expressions",
+              "title": "requires 表达式（Requires Expressions）",
+              "slug": "02_requires_expressions",
+              "intro": "介绍简单要求、类型要求、复合要求和嵌套要求。"
+            },
+            {
+              "id": "03_constraint_normalization",
+              "title": "约束规范化（Constraint Normalization）",
+              "slug": "03_constraint_normalization",
+              "intro": "介绍约束合取、析取、原子约束和约束排序。"
+            },
+            {
+              "id": "04_standard_concepts",
+              "title": "标准库 Concepts（Standard Library Concepts）",
+              "slug": "04_standard_concepts",
+              "intro": "介绍 std::same_as、std::derived_from、std::integral、std::invocable 等标准概念。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "08_cpp_standard_library",
+      "title": "C++ 标准库（C++ Standard Library）",
+      "slug": "08_cpp_standard_library",
+      "intro": "系统学习 C++ 标准库的容器、迭代器、算法、字符串、函数对象、工具类和现代标准库设施。",
+      "sections": [
+        {
+          "id": "01_containers",
+          "title": "容器（Containers）",
+          "slug": "01_containers",
+          "intro": "介绍标准库容器的内部组织、复杂度和使用场景。",
+          "topics": [
+            {
+              "id": "01_sequence_containers",
+              "title": "序列容器（Sequence Containers）",
+              "slug": "01_sequence_containers",
+              "intro": "介绍 vector、array、deque、list 和 forward_list。"
+            },
+            {
+              "id": "02_associative_containers",
+              "title": "关联容器（Associative Containers）",
+              "slug": "02_associative_containers",
+              "intro": "介绍 set、multiset、map 和 multimap。"
+            },
+            {
+              "id": "03_unordered_containers",
+              "title": "无序关联容器（Unordered Associative Containers）",
+              "slug": "03_unordered_containers",
+              "intro": "介绍 unordered_set、unordered_map 和哈希表。"
+            },
+            {
+              "id": "04_container_adapters",
+              "title": "容器适配器（Container Adapters）",
+              "slug": "04_container_adapters",
+              "intro": "介绍 stack、queue 和 priority_queue。"
+            }
+          ]
+        },
+        {
+          "id": "02_iterators_and_algorithms",
+          "title": "迭代器与算法（Iterators and Algorithms）",
+          "slug": "02_iterators_and_algorithms",
+          "intro": "理解标准算法与容器之间的解耦设计。",
+          "topics": [
+            {
+              "id": "01_iterator_categories",
+              "title": "迭代器类别（Iterator Categories）",
+              "slug": "01_iterator_categories",
+              "intro": "介绍 Input、Output、Forward、Bidirectional 和 Random Access Iterators，以及 Contiguous Iterator。"
+            },
+            {
+              "id": "02_standard_algorithms",
+              "title": "标准算法（Standard Algorithms）",
+              "slug": "02_standard_algorithms",
+              "intro": "介绍排序、查找、遍历、变换和数值算法。"
+            },
+            {
+              "id": "03_callable_objects",
+              "title": "可调用对象（Callable Objects）",
+              "slug": "03_callable_objects",
+              "intro": "介绍函数对象、Lambda、函数指针和 std::function。"
+            },
+            {
+              "id": "04_ranges",
+              "title": "Ranges（范围库）",
+              "slug": "04_ranges",
+              "intro": "介绍 C++20 Ranges、views、ranges 算法、管道操作符和惰性求值。"
+            },
+            {
+              "id": "05_ranges_adaptors",
+              "title": "范围适配器（Range Adaptors）",
+              "slug": "05_ranges_adaptors",
+              "intro": "介绍 views::filter、views::transform、views::take、views::drop 和 views::join。"
+            }
+          ]
+        },
+        {
+          "id": "03_strings_and_formatting",
+          "title": "字符串与格式化（Strings and Formatting）",
+          "slug": "03_strings_and_formatting",
+          "intro": "介绍字符串类型、字符串操作和现代格式化机制。",
+          "topics": [
+            {
+              "id": "01_string",
+              "title": "std::string（字符串）",
+              "slug": "01_string",
+              "intro": "介绍字符串存储、操作、查找和修改。"
+            },
+            {
+              "id": "02_string_view",
+              "title": "std::string_view（字符串视图）",
+              "slug": "02_string_view",
+              "intro": "介绍非拥有型字符串视图、生命周期和悬空引用风险。"
+            },
+            {
+              "id": "03_format",
+              "title": "std::format（格式化库）",
+              "slug": "03_format",
+              "intro": "介绍 C++20 std::format、格式说明符和自定义格式化。"
+            }
+          ]
+        },
+        {
+          "id": "04_optional_variant_any",
+          "title": "现代工具类型（Modern Utility Types）",
+          "slug": "04_optional_variant_any",
+          "intro": "介绍 C++17 引入的重要类型工具。",
+          "topics": [
+            {
+              "id": "01_optional",
+              "title": "std::optional（可选值）",
+              "slug": "01_optional",
+              "intro": "介绍可能存在或不存在的值，以及 optional 的生命周期和接口。"
+            },
+            {
+              "id": "02_variant",
+              "title": "std::variant（类型安全联合体）",
+              "slug": "02_variant",
+              "intro": "介绍类型安全的多类型存储和 std::visit。"
+            },
+            {
+              "id": "03_any",
+              "title": "std::any（任意类型容器）",
+              "slug": "03_any",
+              "intro": "介绍类型擦除式存储和 std::any_cast。"
+            },
+            {
+              "id": "04_span",
+              "title": "std::span（连续内存视图）",
+              "slug": "04_span",
+              "intro": "介绍 C++20 std::span、连续存储访问和非拥有型视图。"
+            },
+            {
+              "id": "05_source_location",
+              "title": "std::source_location（源代码位置信息）",
+              "slug": "05_source_location",
+              "intro": "介绍 C++20 std::source_location 及其在日志和调试中的用途。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "09_error_handling_and_exceptions",
+      "title": "错误处理与异常安全（Error Handling and Exception Safety）",
+      "slug": "09_error_handling_and_exceptions",
+      "intro": "学习 C++ 错误处理机制、异常传播、资源安全和异常安全保证。",
+      "sections": [
+        {
+          "id": "01_exception_handling",
+          "title": "异常处理（Exception Handling）",
+          "slug": "01_exception_handling",
+          "intro": "介绍 C++ 异常处理的基本机制。",
+          "topics": [
+            {
+              "id": "01_throw_try_catch",
+              "title": "throw、try 与 catch",
+              "slug": "01_throw_try_catch",
+              "intro": "介绍异常抛出、捕获和异常传播。"
+            },
+            {
+              "id": "02_exception_types",
+              "title": "异常类型（Exception Types）",
+              "slug": "02_exception_types",
+              "intro": "介绍 std::exception、标准异常类型和自定义异常。"
+            },
+            {
+              "id": "03_exception_propagation",
+              "title": "异常传播（Exception Propagation）",
+              "slug": "03_exception_propagation",
+              "intro": "介绍栈展开、异常传播和异常处理边界。"
+            },
+            {
+              "id": "04_nested_exception",
+              "title": "嵌套异常（Nested Exceptions）",
+              "slug": "04_nested_exception",
+              "intro": "介绍 std::nested_exception、std::throw_with_nested 和 std::rethrow_if_nested。"
+            },
+            {
+              "id": "05_noexcept",
+              "title": "noexcept（不抛异常说明）",
+              "slug": "05_noexcept",
+              "intro": "介绍 noexcept 说明符、运算符和异常规范。"
+            }
+          ]
+        },
+        {
+          "id": "02_exception_safety",
+          "title": "异常安全（Exception Safety）",
+          "slug": "02_exception_safety",
+          "intro": "学习如何设计异常发生时仍然保持正确状态的程序。",
+          "topics": [
+            {
+              "id": "01_exception_safety_guarantees",
+              "title": "异常安全保证（Exception Safety Guarantees）",
+              "slug": "01_exception_safety_guarantees",
+              "intro": "介绍 No-Throw Guarantee、Strong Guarantee 和 Basic Guarantee。"
+            },
+            {
+              "id": "02_raii_and_exceptions",
+              "title": "RAII 与异常安全（RAII and Exception Safety）",
+              "slug": "02_raii_and_exceptions",
+              "intro": "介绍 RAII 如何保证异常路径中的资源释放。"
+            },
+            {
+              "id": "03_exception_safe_design",
+              "title": "异常安全设计（Exception-Safe Design）",
+              "slug": "03_exception_safe_design",
+              "intro": "介绍事务式提交、Copy-and-Swap 和异常安全接口设计。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10_cpp_concurrency_and_multithreading",
+      "title": "C++ 并发与多线程（C++ Concurrency and Multithreading）",
+      "slug": "10_cpp_concurrency_and_multithreading",
+      "intro": "系统学习 C++ 并发编程模型、线程管理、同步原语、原子操作、内存模型和无锁编程。以 C++20 为核心，重点介绍 std::jthread、std::stop_token、Atomic Wait、Semaphore、Latch、Barrier 等设施，并进一步研究并发程序的正确性、性能和设计模式。",
+      "sections": [
+        {
+          "id": "01_concurrency_fundamentals",
+          "title": "并发基础（Concurrency Fundamentals）",
+          "slug": "01_concurrency_fundamentals",
+          "intro": "建立并发、并行、进程、线程和任务的基本概念。",
+          "topics": [
+            {
+              "id": "01_concurrency_vs_parallelism",
+              "title": "并发与并行（Concurrency vs Parallelism）",
+              "slug": "01_concurrency_vs_parallelism",
+              "intro": "区分 Concurrency、Parallelism、Sequential Execution 和 Asynchronous Execution。"
+            },
+            {
+              "id": "02_processes_and_threads",
+              "title": "进程与线程（Processes and Threads）",
+              "slug": "02_processes_and_threads",
+              "intro": "介绍进程、线程、地址空间、线程栈和线程间共享内存。"
+            },
+            {
+              "id": "03_hardware_concurrency",
+              "title": "硬件并发（Hardware Concurrency）",
+              "slug": "03_hardware_concurrency",
+              "intro": "介绍 CPU Core、Logical Processor、SMT、Cache 和硬件并发能力。"
+            },
+            {
+              "id": "04_concurrency_models",
+              "title": "并发模型（Concurrency Models）",
+              "slug": "04_concurrency_models",
+              "intro": "比较 Shared-Memory、Message-Passing、Actor Model 和 CSP 等并发模型。"
+            }
+          ]
+        },
+        {
+          "id": "02_thread_management",
+          "title": "线程管理（Thread Management）",
+          "slug": "02_thread_management",
+          "intro": "介绍 C++ 线程的创建、执行、生命周期、等待和协作式取消。",
+          "topics": [
+            {
+              "id": "01_std_thread",
+              "title": "std::thread（线程）",
+              "slug": "01_std_thread",
+              "intro": "介绍线程创建、参数传递、join、detach、joinable 和线程生命周期。"
+            },
+            {
+              "id": "02_thread_local",
+              "title": "thread_local（线程局部存储）",
+              "slug": "02_thread_local",
+              "intro": "介绍线程局部变量及其存储期和初始化机制。"
+            },
+            {
+              "id": "03_std_jthread",
+              "title": "std::jthread（可自动合并的线程）",
+              "slug": "03_std_jthread",
+              "intro": "介绍 C++20 std::jthread、自动请求停止、自动 join 和线程生命周期管理。"
+            },
+            {
+              "id": "04_cooperative_cancellation",
+              "title": "协作式取消（Cooperative Cancellation）",
+              "slug": "04_cooperative_cancellation",
+              "intro": "介绍 C++20 的停止请求机制，以及如何设计可取消的任务。"
+            },
+            {
+              "id": "05_std_stop_source",
+              "title": "std::stop_source（停止请求源）",
+              "slug": "05_std_stop_source",
+              "intro": "介绍停止状态的创建、request_stop 和 get_token。"
+            },
+            {
+              "id": "06_std_stop_token",
+              "title": "std::stop_token（停止令牌）",
+              "slug": "06_std_stop_token",
+              "intro": "介绍停止请求状态查询、stop_requested、stop_possible 和令牌共享机制。"
+            },
+            {
+              "id": "07_std_stop_callback",
+              "title": "std::stop_callback（停止回调）",
+              "slug": "07_std_stop_callback",
+              "intro": "介绍停止回调的注册、执行时机、线程上下文和死锁风险。"
+            },
+            {
+              "id": "08_thread_lifecycle",
+              "title": "线程生命周期管理（Thread Lifecycle Management）",
+              "slug": "08_thread_lifecycle",
+              "intro": "介绍线程启动、运行、停止、清理和退出的完整生命周期。"
+            }
+          ]
+        },
+        {
+          "id": "03_synchronization_primitives",
+          "title": "同步原语（Synchronization Primitives）",
+          "slug": "03_synchronization_primitives",
+          "intro": "介绍多个线程之间协调执行和保护共享资源的基本工具。",
+          "topics": [
+            {
+              "id": "01_mutex",
+              "title": "互斥锁（Mutex）",
+              "slug": "01_mutex",
+              "intro": "介绍 std::mutex、std::timed_mutex 和互斥访问。"
+            },
+            {
+              "id": "02_lock_management",
+              "title": "锁管理（Lock Management）",
+              "slug": "02_lock_management",
+              "intro": "介绍 lock_guard、unique_lock、scoped_lock、defer_lock 和 adopt_lock。"
+            },
+            {
+              "id": "03_shared_mutex",
+              "title": "读写锁（Shared Mutex）",
+              "slug": "03_shared_mutex",
+              "intro": "介绍 std::shared_mutex、std::shared_timed_mutex 和读写访问模式。"
+            },
+            {
+              "id": "04_condition_variable",
+              "title": "条件变量（Condition Variable）",
+              "slug": "04_condition_variable",
+              "intro": "介绍 std::condition_variable、wait、notify_one、notify_all 和虚假唤醒。"
+            },
+            {
+              "id": "05_condition_variable_any",
+              "title": "std::condition_variable_any",
+              "slug": "05_condition_variable_any",
+              "intro": "介绍通用条件变量及其与 std::stop_token 配合的 C++20 等待接口。"
+            },
+            {
+              "id": "06_semaphore",
+              "title": "信号量（Semaphore）",
+              "slug": "06_semaphore",
+              "intro": "介绍 C++20 std::counting_semaphore 和 std::binary_semaphore。"
+            },
+            {
+              "id": "07_latch",
+              "title": "std::latch（一次性同步屏障）",
+              "slug": "07_latch",
+              "intro": "介绍 C++20 latch、count_down、wait 和 arrive_and_wait。"
+            },
+            {
+              "id": "08_barrier",
+              "title": "std::barrier（可重复同步屏障）",
+              "slug": "08_barrier",
+              "intro": "介绍 C++20 barrier、阶段同步和完成函数。"
+            },
+            {
+              "id": "09_atomic_wait_notify",
+              "title": "Atomic Wait and Notify（原子等待与通知）",
+              "slug": "09_atomic_wait_notify",
+              "intro": "介绍 C++20 atomic::wait、notify_one 和 notify_all。"
+            }
+          ]
+        },
+        {
+          "id": "04_atomic_operations",
+          "title": "原子操作（Atomic Operations）",
+          "slug": "04_atomic_operations",
+          "intro": "介绍原子类型、原子操作和无锁同步基础。",
+          "topics": [
+            {
+              "id": "01_atomic_basics",
+              "title": "原子操作基础（Atomic Operations Basics）",
+              "slug": "01_atomic_basics",
+              "intro": "介绍 std::atomic、原子性和原子操作的基本语义。"
+            },
+            {
+              "id": "02_atomic_types",
+              "title": "原子类型（Atomic Types）",
+              "slug": "02_atomic_types",
+              "intro": "介绍 std::atomic、std::atomic_flag 和适用的原子类型。"
+            },
+            {
+              "id": "03_atomic_operations",
+              "title": "原子操作接口（Atomic Operations API）",
+              "slug": "03_atomic_operations",
+              "intro": "介绍 load、store、exchange、compare_exchange 和 fetch_add。"
+            },
+            {
+              "id": "04_memory_order",
+              "title": "内存序（Memory Order）",
+              "slug": "04_memory_order",
+              "intro": "介绍 memory_order_relaxed、consume、acquire、release、acq_rel 和 seq_cst。"
+            },
+            {
+              "id": "05_compare_exchange",
+              "title": "比较并交换（Compare-and-Exchange）",
+              "slug": "05_compare_exchange",
+              "intro": "介绍 compare_exchange_weak、compare_exchange_strong 和 CAS 循环。"
+            },
+            {
+              "id": "06_atomic_wait",
+              "title": "原子等待机制（Atomic Waiting Mechanism）",
+              "slug": "06_atomic_wait",
+              "intro": "深入介绍 C++20 原子等待与通知机制及其实现思路。"
+            },
+            {
+              "id": "07_lock_free_and_wait_free",
+              "title": "Lock-Free 与 Wait-Free",
+              "slug": "07_lock_free_and_wait_free",
+              "intro": "介绍 Lock-Free、Wait-Free、Obstruction-Free 和无锁进展保证。"
+            }
+          ]
+        },
+        {
+          "id": "05_cpp_memory_model",
+          "title": "C++ 内存模型（C++ Memory Model）",
+          "slug": "05_cpp_memory_model",
+          "intro": "深入理解 C++ 多线程程序的内存可见性、执行顺序和同步关系。",
+          "topics": [
+            {
+              "id": "01_memory_model_overview",
+              "title": "内存模型概述（Memory Model Overview）",
+              "slug": "01_memory_model_overview",
+              "intro": "介绍 C++ 抽象机、内存访问和并发执行的基本规则。"
+            },
+            {
+              "id": "02_data_race",
+              "title": "数据竞争（Data Race）",
+              "slug": "02_data_race",
+              "intro": "介绍 Data Race 的定义、发生条件和未定义行为。"
+            },
+            {
+              "id": "03_happens_before",
+              "title": "先行发生关系（Happens-Before）",
+              "slug": "03_happens_before",
+              "intro": "介绍 Sequenced-Before、Synchronizes-With 和 Happens-Before。"
+            },
+            {
+              "id": "04_synchronizes_with",
+              "title": "同步关系（Synchronizes-With）",
+              "slug": "04_synchronizes_with",
+              "intro": "介绍同步操作如何建立线程之间的可见性关系。"
+            },
+            {
+              "id": "05_sequential_consistency",
+              "title": "顺序一致性（Sequential Consistency）",
+              "slug": "05_sequential_consistency",
+              "intro": "介绍 Sequential Consistency 和 memory_order_seq_cst。"
+            },
+            {
+              "id": "06_memory_visibility",
+              "title": "内存可见性（Memory Visibility）",
+              "slug": "06_memory_visibility",
+              "intro": "介绍线程间数据可见性、编译器重排和处理器内存重排。"
+            },
+            {
+              "id": "07_fences",
+              "title": "内存栅栏（Memory Fences）",
+              "slug": "07_fences",
+              "intro": "介绍 atomic_thread_fence、atomic_signal_fence 和栅栏的使用场景。"
+            }
+          ]
+        },
+        {
+          "id": "06_common_concurrency_problems",
+          "title": "多线程编程中的常见问题（Common Problems in Multithreaded Programming）",
+          "slug": "06_common_concurrency_problems",
+          "intro": "研究多线程程序中的正确性问题、资源竞争问题和性能瓶颈。",
+          "topics": [
+            {
+              "id": "01_race_condition",
+              "title": "竞态条件（Race Condition）",
+              "slug": "01_race_condition",
+              "intro": "介绍 Race Condition、Data Race 的区别以及竞态条件的产生原因。"
+            },
+            {
+              "id": "02_deadlock",
+              "title": "死锁（Deadlock）",
+              "slug": "02_deadlock",
+              "intro": "介绍死锁的必要条件、锁顺序和避免死锁的策略。"
+            },
+            {
+              "id": "03_livelock",
+              "title": "活锁（Livelock）",
+              "slug": "03_livelock",
+              "intro": "介绍线程不断响应彼此但无法取得有效进展的情况。"
+            },
+            {
+              "id": "04_starvation",
+              "title": "线程饥饿（Starvation）",
+              "slug": "04_starvation",
+              "intro": "介绍线程长期无法获得 CPU 或共享资源的情况。"
+            },
+            {
+              "id": "05_priority_inversion",
+              "title": "优先级反转（Priority Inversion）",
+              "slug": "05_priority_inversion",
+              "intro": "介绍不同优先级线程之间的资源竞争和优先级反转问题。"
+            },
+            {
+              "id": "06_aba_problem",
+              "title": "ABA 问题（ABA Problem）",
+              "slug": "06_aba_problem",
+              "intro": "介绍 CAS 场景下 ABA 问题的产生原因及解决方法。"
+            },
+            {
+              "id": "07_scalability_problems",
+              "title": "可扩展性问题（Scalability Problems）",
+              "slug": "07_scalability_problems",
+              "intro": "介绍串行部分、负载不均衡、内存带宽和调度开销等扩展性瓶颈。"
+            },
+            {
+              "id": "08_false_sharing",
+              "title": "伪共享（False Sharing）",
+              "slug": "08_false_sharing",
+              "intro": "介绍 Cache Line、缓存一致性协议和伪共享的性能影响。"
+            },
+            {
+              "id": "09_resource_contention",
+              "title": "资源竞争（Resource Contention）",
+              "slug": "09_resource_contention",
+              "intro": "介绍多个线程争夺锁、CPU、内存带宽、I/O 和其他共享资源的问题。"
+            },
+            {
+              "id": "10_thundering_herd",
+              "title": "惊群问题（Thundering Herd Problem）",
+              "slug": "10_thundering_herd",
+              "intro": "介绍多个线程同时被唤醒并竞争同一资源所产生的性能问题。"
+            }
+          ]
+        },
+        {
+          "id": "07_lock_free_programming",
+          "title": "无锁编程（Lock-Free Programming）",
+          "slug": "07_lock_free_programming",
+          "intro": "学习基于原子操作的无锁算法和数据结构。",
+          "topics": [
+            {
+              "id": "01_lock_free_concepts",
+              "title": "无锁编程基础（Lock-Free Programming Fundamentals）",
+              "slug": "01_lock_free_concepts",
+              "intro": "介绍无锁算法的基本原理、进展保证和适用场景。"
+            },
+            {
+              "id": "02_spinlock",
+              "title": "自旋锁（Spinlock）",
+              "slug": "02_spinlock",
+              "intro": "介绍基于原子变量实现的自旋锁及其性能特征。"
+            },
+            {
+              "id": "03_lock_free_stack",
+              "title": "无锁栈（Lock-Free Stack）",
+              "slug": "03_lock_free_stack",
+              "intro": "介绍基于 CAS 实现的无锁栈。"
+            },
+            {
+              "id": "04_lock_free_queue",
+              "title": "无锁队列（Lock-Free Queue）",
+              "slug": "04_lock_free_queue",
+              "intro": "介绍无锁队列、Michael-Scott Queue 和 CAS 操作。"
+            },
+            {
+              "id": "05_memory_reclamation",
+              "title": "内存回收（Memory Reclamation）",
+              "slug": "05_memory_reclamation",
+              "intro": "介绍 Hazard Pointers、Epoch-Based Reclamation 和 RCU 等技术。"
+            },
+            {
+              "id": "06_spsc_mpmc",
+              "title": "SPSC 与 MPMC 队列（SPSC and MPMC Queues）",
+              "slug": "06_spsc_mpmc",
+              "intro": "介绍单生产者单消费者、多生产者多消费者队列的设计和实现。"
+            }
+          ]
+        },
+        {
+          "id": "08_task_based_concurrency",
+          "title": "任务并发（Task-Based Concurrency）",
+          "slug": "08_task_based_concurrency",
+          "intro": "从线程管理转向任务管理，学习异步任务、线程池和任务调度。",
+          "topics": [
+            {
+              "id": "01_async",
+              "title": "std::async（异步任务）",
+              "slug": "01_async",
+              "intro": "介绍 std::async、launch policy 和异步执行。"
+            },
+            {
+              "id": "02_future_and_promise",
+              "title": "std::future 与 std::promise",
+              "slug": "02_future_and_promise",
+              "intro": "介绍 Future、Promise、共享状态和任务结果传递。"
+            },
+            {
+              "id": "03_shared_future",
+              "title": "std::shared_future（共享未来值）",
+              "slug": "03_shared_future",
+              "intro": "介绍共享 Future 状态和多消费者访问。"
+            },
+            {
+              "id": "04_packaged_task",
+              "title": "std::packaged_task（打包任务）",
+              "slug": "04_packaged_task",
+              "intro": "介绍任务封装、执行和 Future 结果关联。"
+            },
+            {
+              "id": "05_thread_pool",
+              "title": "线程池（Thread Pool）",
+              "slug": "05_thread_pool",
+              "intro": "介绍工作线程、任务队列、任务提交、任务调度和线程池关闭。"
+            },
+            {
+              "id": "06_task_scheduling",
+              "title": "任务调度（Task Scheduling）",
+              "slug": "06_task_scheduling",
+              "intro": "介绍任务队列、工作窃取、任务依赖和调度策略。"
+            }
+          ]
+        },
+        {
+          "id": "09_concurrency_design_patterns",
+          "title": "并发设计模式（Concurrency Design Patterns）",
+          "slug": "09_concurrency_design_patterns",
+          "intro": "学习常见并发架构和并发设计模式。",
+          "topics": [
+            {
+              "id": "01_producer_consumer",
+              "title": "生产者消费者模式（Producer-Consumer Pattern）",
+              "slug": "01_producer_consumer",
+              "intro": "介绍生产者、消费者、缓冲队列和同步机制。"
+            },
+            {
+              "id": "02_readers_writers",
+              "title": "读者写者模式（Readers-Writers Pattern）",
+              "slug": "02_readers_writers",
+              "intro": "介绍多读单写场景及其同步策略。"
+            },
+            {
+              "id": "03_actor_model",
+              "title": "Actor 模型（Actor Model）",
+              "slug": "03_actor_model",
+              "intro": "介绍 Actor、消息传递、状态隔离和 Actor Runtime。"
+            },
+            {
+              "id": "04_pipeline",
+              "title": "流水线模式（Pipeline Pattern）",
+              "slug": "04_pipeline",
+              "intro": "介绍多阶段任务处理、阶段间通信和流水线并行。"
+            },
+            {
+              "id": "05_fork_join",
+              "title": "Fork-Join 模式（Fork-Join Pattern）",
+              "slug": "05_fork_join",
+              "intro": "介绍任务分解、并行执行和结果合并。"
+            }
+          ]
+        },
+        {
+          "id": "10_concurrency_performance",
+          "title": "并发性能分析与优化（Concurrency Performance and Optimization）",
+          "slug": "10_concurrency_performance",
+          "intro": "介绍多线程程序的性能指标、分析工具和优化方法。",
+          "topics": [
+            {
+              "id": "01_speedup_and_efficiency",
+              "title": "加速比与并行效率（Speedup and Parallel Efficiency）",
+              "slug": "01_speedup_and_efficiency",
+              "intro": "介绍 Speedup、Efficiency、Amdahl's Law 和 Gustafson's Law。"
+            },
+            {
+              "id": "02_cpu_affinity",
+              "title": "CPU 亲和性（CPU Affinity）",
+              "slug": "02_cpu_affinity",
+              "intro": "介绍 CPU Affinity、线程绑定和处理器拓扑。"
+            },
+            {
+              "id": "03_numa",
+              "title": "NUMA 架构（Non-Uniform Memory Access）",
+              "slug": "03_numa",
+              "intro": "介绍 NUMA 节点、远程内存访问和内存局部性。"
+            },
+            {
+              "id": "04_cache_coherence",
+              "title": "缓存一致性（Cache Coherence）",
+              "slug": "04_cache_coherence",
+              "intro": "介绍 Cache Coherence、Cache Line 和 MESI 等一致性协议。"
+            },
+            {
+              "id": "05_performance_measurement",
+              "title": "性能测量（Performance Measurement）",
+              "slug": "05_performance_measurement",
+              "intro": "介绍吞吐量、延迟、P50、P99、P99.9 和基准测试。"
+            },
+            {
+              "id": "06_concurrency_profiling",
+              "title": "并发性能分析（Concurrency Profiling）",
+              "slug": "06_concurrency_profiling",
+              "intro": "介绍性能分析、线程分析、锁竞争分析和性能诊断工具。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "11_coroutines",
+      "title": "协程（Coroutines）",
+      "slug": "11_coroutines",
+      "intro": "系统学习 C++20 协程机制，理解协程函数、协程状态、挂起、恢复和协程句柄。",
+      "sections": [
+        {
+          "id": "01_coroutine_fundamentals",
+          "title": "协程基础（Coroutine Fundamentals）",
+          "slug": "01_coroutine_fundamentals",
+          "intro": "介绍协程的概念、执行模型和与普通函数的区别。",
+          "topics": [
+            {
+              "id": "01_functions_vs_coroutines",
+              "title": "函数与协程（Functions vs Coroutines）",
+              "slug": "01_functions_vs_coroutines",
+              "intro": "比较普通函数、线程和协程的执行模型。"
+            },
+            {
+              "id": "02_coroutine_keywords",
+              "title": "协程关键字（Coroutine Keywords）",
+              "slug": "02_coroutine_keywords",
+              "intro": "介绍 co_await、co_yield 和 co_return。"
+            },
+            {
+              "id": "03_coroutine_traits",
+              "title": "协程特征（Coroutine Traits）",
+              "slug": "03_coroutine_traits",
+              "intro": "介绍 std::coroutine_traits 和协程返回类型。"
+            }
+          ]
+        },
+        {
+          "id": "02_coroutine_mechanics",
+          "title": "协程运行机制（Coroutine Mechanics）",
+          "slug": "02_coroutine_mechanics",
+          "intro": "深入理解 C++20 协程的底层执行机制。",
+          "topics": [
+            {
+              "id": "01_coroutine_state",
+              "title": "协程状态（Coroutine State）",
+              "slug": "01_coroutine_state",
+              "intro": "介绍 Coroutine State、Coroutine Frame 和生命周期。"
+            },
+            {
+              "id": "02_coroutine_handle",
+              "title": "协程句柄（Coroutine Handle）",
+              "slug": "02_coroutine_handle",
+              "intro": "介绍 std::coroutine_handle、resume、destroy 和 done。"
+            },
+            {
+              "id": "03_promise_type",
+              "title": "Promise Type（协程承诺类型）",
+              "slug": "03_promise_type",
+              "intro": "介绍 promise_type、get_return_object、initial_suspend 和 final_suspend。"
+            },
+            {
+              "id": "04_awaitable",
+              "title": "Awaitable 与 Awaiter",
+              "slug": "04_awaitable",
+              "intro": "介绍 await_ready、await_suspend 和 await_resume。"
+            },
+            {
+              "id": "05_suspension_and_resumption",
+              "title": "挂起与恢复（Suspension and Resumption）",
+              "slug": "05_suspension_and_resumption",
+              "intro": "介绍协程挂起、恢复和执行权转移。"
+            }
+          ]
+        },
+        {
+          "id": "03_coroutine_applications",
+          "title": "协程应用（Coroutine Applications）",
+          "slug": "03_coroutine_applications",
+          "intro": "介绍协程在异步编程和任务调度中的应用。",
+          "topics": [
+            {
+              "id": "01_generators",
+              "title": "生成器（Generators）",
+              "slug": "01_generators",
+              "intro": "介绍基于 co_yield 实现生成器。"
+            },
+            {
+              "id": "02_async_coroutines",
+              "title": "异步协程（Asynchronous Coroutines）",
+              "slug": "02_async_coroutines",
+              "intro": "介绍基于 co_await 实现异步任务。"
+            },
+            {
+              "id": "03_coroutine_scheduler",
+              "title": "协程调度器（Coroutine Scheduler）",
+              "slug": "03_coroutine_scheduler",
+              "intro": "介绍协程调度、事件循环和执行器的基本设计。"
+            },
+            {
+              "id": "04_coroutine_lifetime",
+              "title": "协程生命周期管理（Coroutine Lifetime Management）",
+              "slug": "04_coroutine_lifetime",
+              "intro": "介绍协程资源管理、悬空句柄和生命周期安全。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "12_constexpr_and_compile_time_programming",
+      "title": "编译期编程（Compile-Time Programming）",
+      "slug": "12_constexpr_and_compile_time_programming",
+      "intro": "介绍 C++ 编译期求值机制，以及 C++20 对 constexpr 和编译期编程能力的增强。",
+      "sections": [
+        {
+          "id": "01_constexpr",
+          "title": "constexpr（常量表达式）",
+          "slug": "01_constexpr",
+          "intro": "学习 constexpr 对象、函数和编译期求值。",
+          "topics": [
+            {
+              "id": "01_constexpr_variables",
+              "title": "constexpr 变量（Constexpr Variables）",
+              "slug": "01_constexpr_variables",
+              "intro": "介绍常量表达式变量和编译期初始化。"
+            },
+            {
+              "id": "02_constexpr_functions",
+              "title": "constexpr 函数（Constexpr Functions）",
+              "slug": "02_constexpr_functions",
+              "intro": "介绍 constexpr 函数的定义、调用和编译期求值条件。"
+            },
+            {
+              "id": "03_constexpr_classes",
+              "title": "constexpr 类（Constexpr Classes）",
+              "slug": "03_constexpr_classes",
+              "intro": "介绍字面类型、constexpr 构造函数和 constexpr 成员函数。"
+            },
+            {
+              "id": "04_constexpr_cpp20",
+              "title": "C++20 constexpr 增强（C++20 Constexpr Enhancements）",
+              "slug": "04_constexpr_cpp20",
+              "intro": "介绍 C++20 对动态分配、虚函数、try-catch 和标准库 constexpr 支持的扩展。"
+            }
+          ]
+        },
+        {
+          "id": "02_consteval_and_constinit",
+          "title": "consteval 与 constinit",
+          "slug": "02_consteval_and_constinit",
+          "intro": "介绍 C++20 新增的两种编译期相关关键字。",
+          "topics": [
+            {
+              "id": "01_consteval",
+              "title": "consteval（立即函数）",
+              "slug": "01_consteval",
+              "intro": "介绍立即函数及其必须在编译期求值的语义。"
+            },
+            {
+              "id": "02_constinit",
+              "title": "constinit（静态初始化说明符）",
+              "slug": "02_constinit",
+              "intro": "介绍 constinit 与静态存储期变量初始化的关系。"
+            },
+            {
+              "id": "03_constexpr_consteval_constinit",
+              "title": "constexpr、consteval 与 constinit 的区别",
+              "slug": "03_constexpr_consteval_constinit",
+              "intro": "比较三种关键字的语义、使用场景和约束。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "13_modern_cpp_design",
+      "title": "现代 C++ 设计方法（Modern C++ Design）",
+      "slug": "13_modern_cpp_design",
+      "intro": "从语言机制转向软件设计，介绍现代 C++ 的设计原则、抽象技术和资源管理策略。",
+      "sections": [
+        {
+          "id": "01_cpp_design_principles",
+          "title": "C++ 设计原则（C++ Design Principles）",
+          "slug": "01_cpp_design_principles",
+          "intro": "介绍现代 C++ 软件设计的核心原则。",
+          "topics": [
+            {
+              "id": "01_zero_cost_abstraction",
+              "title": "零开销抽象（Zero-Cost Abstraction）",
+              "slug": "01_zero_cost_abstraction",
+              "intro": "介绍抽象能力与运行时性能之间的关系。"
+            },
+            {
+              "id": "02_value_semantics",
+              "title": "值语义（Value Semantics）",
+              "slug": "02_value_semantics",
+              "intro": "介绍值语义、对象所有权和复制成本。"
+            },
+            {
+              "id": "03_ownership_and_lifetime",
+              "title": "所有权与生命周期（Ownership and Lifetime）",
+              "slug": "03_ownership_and_lifetime",
+              "intro": "介绍资源所有权、借用关系和生命周期设计。"
+            },
+            {
+              "id": "04_type_safety",
+              "title": "类型安全（Type Safety）",
+              "slug": "04_type_safety",
+              "intro": "介绍强类型、封装、类型约束和避免未定义行为。"
+            }
+          ]
+        },
+        {
+          "id": "02_design_patterns",
+          "title": "设计模式（Design Patterns）",
+          "slug": "02_design_patterns",
+          "intro": "介绍适合现代 C++ 的常见软件设计模式。",
+          "topics": [
+            {
+              "id": "01_factory",
+              "title": "工厂模式（Factory Pattern）",
+              "slug": "01_factory",
+              "intro": "介绍对象创建与具体类型之间的解耦。"
+            },
+            {
+              "id": "02_strategy",
+              "title": "策略模式（Strategy Pattern）",
+              "slug": "02_strategy",
+              "intro": "介绍运行时策略和编译期策略。"
+            },
+            {
+              "id": "03_observer",
+              "title": "观察者模式（Observer Pattern）",
+              "slug": "03_observer",
+              "intro": "介绍事件通知、订阅和观察者生命周期管理。"
+            },
+            {
+              "id": "04_type_erasure",
+              "title": "类型擦除（Type Erasure）",
+              "slug": "04_type_erasure",
+              "intro": "介绍 std::function、std::any 和自定义类型擦除技术。"
+            },
+            {
+              "id": "05_pimpl",
+              "title": "Pimpl 惯用法（Pimpl Idiom）",
+              "slug": "05_pimpl",
+              "intro": "介绍 Pointer to Implementation 以及接口与实现解耦。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "14_testing_debugging_and_tooling",
+      "title": "测试、调试与开发工具（Testing, Debugging and Tooling）",
+      "slug": "14_testing_debugging_and_tooling",
+      "intro": "介绍现代 C++ 工程中的测试、调试、静态分析、动态分析和质量保证工具。",
+      "sections": [
+        {
+          "id": "01_unit_testing",
+          "title": "单元测试（Unit Testing）",
+          "slug": "01_unit_testing",
+          "intro": "介绍 C++ 单元测试的基本方法。",
+          "topics": [
+            {
+              "id": "01_google_test",
+              "title": "GoogleTest",
+              "slug": "01_google_test",
+              "intro": "介绍 GoogleTest、测试用例、测试夹具和断言。"
+            },
+            {
+              "id": "02_google_mock",
+              "title": "GoogleMock",
+              "slug": "02_google_mock",
+              "intro": "介绍 Mock Object、EXPECT_CALL 和依赖隔离。"
+            },
+            {
+              "id": "03_test_driven_development",
+              "title": "测试驱动开发（Test-Driven Development）",
+              "slug": "03_test_driven_development",
+              "intro": "介绍 Red-Green-Refactor 工作流程。"
+            }
+          ]
+        },
+        {
+          "id": "02_static_and_dynamic_analysis",
+          "title": "静态与动态分析（Static and Dynamic Analysis）",
+          "slug": "02_static_and_dynamic_analysis",
+          "intro": "介绍发现代码缺陷和运行时错误的分析工具。",
+          "topics": [
+            {
+              "id": "01_static_analysis",
+              "title": "静态分析（Static Analysis）",
+              "slug": "01_static_analysis",
+              "intro": "介绍 Clang-Tidy、Cppcheck 和编译器诊断。"
+            },
+            {
+              "id": "02_address_sanitizer",
+              "title": "AddressSanitizer（地址消毒器）",
+              "slug": "02_address_sanitizer",
+              "intro": "介绍内存越界、Use-After-Free 和内存错误检测。"
+            },
+            {
+              "id": "03_undefined_behavior_sanitizer",
+              "title": "UndefinedBehaviorSanitizer（未定义行为检测）",
+              "slug": "03_undefined_behavior_sanitizer",
+              "intro": "介绍 UBSan 及其对未定义行为的检测。"
+            },
+            {
+              "id": "04_thread_sanitizer",
+              "title": "ThreadSanitizer（线程消毒器）",
+              "slug": "04_thread_sanitizer",
+              "intro": "介绍 TSan 和 Data Race 检测。"
+            },
+            {
+              "id": "05_memory_sanitizer",
+              "title": "MemorySanitizer（未初始化内存检测）",
+              "slug": "05_memory_sanitizer",
+              "intro": "介绍 MSan 和未初始化内存读取检测。"
+            }
+          ]
+        },
+        {
+          "id": "03_profiling",
+          "title": "性能分析（Profiling）",
+          "slug": "03_profiling",
+          "intro": "介绍 C++ 程序的 CPU、内存和并发性能分析。",
+          "topics": [
+            {
+              "id": "01_cpu_profiling",
+              "title": "CPU 性能分析（CPU Profiling）",
+              "slug": "01_cpu_profiling",
+              "intro": "介绍 CPU Sampling、热点函数和调用栈分析。"
+            },
+            {
+              "id": "02_memory_profiling",
+              "title": "内存性能分析（Memory Profiling）",
+              "slug": "02_memory_profiling",
+              "intro": "介绍内存分配、内存泄漏和内存使用分析。"
+            },
+            {
+              "id": "03_benchmarking",
+              "title": "基准测试（Benchmarking）",
+              "slug": "03_benchmarking",
+              "intro": "介绍 Google Benchmark、基准测试设计和统计分析。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "15_cpp_standard_evolution",
+      "title": "C++ 标准演进与未来（C++ Standard Evolution and Future）",
+      "slug": "15_cpp_standard_evolution",
+      "intro": "将 C++20 放在整个现代 C++ 演进过程中理解，并了解 C++23 和 C++26 的发展方向。",
+      "sections": [
+        {
+          "id": "01_cpp17_to_cpp20",
+          "title": "从 C++17 到 C++20（From C++17 to C++20）",
+          "slug": "01_cpp17_to_cpp20",
+          "intro": "比较两个标准在语言和标准库方面的重要变化。",
+          "topics": [
+            {
+              "id": "01_cpp17_review",
+              "title": "C++17 核心特性回顾（C++17 Core Features Review）",
+              "slug": "01_cpp17_review",
+              "intro": "回顾 structured bindings、if constexpr、fold expressions、optional、variant 和 string_view。"
+            },
+            {
+              "id": "02_cpp20_breaking_changes",
+              "title": "C++20 兼容性变化（C++20 Compatibility Changes）",
+              "slug": "02_cpp20_breaking_changes",
+              "intro": "介绍 C++20 对已有语言规则、关键字和库接口的影响。"
+            }
+          ]
+        },
+        {
+          "id": "02_cpp23_and_cpp26",
+          "title": "C++23 与 C++26（C++23 and C++26）",
+          "slug": "02_cpp23_and_cpp26",
+          "intro": "了解 C++20 之后的重要标准演进。",
+          "topics": [
+            {
+              "id": "01_cpp23_overview",
+              "title": "C++23 新特性（C++23 Features）",
+              "slug": "01_cpp23_overview",
+              "intro": "介绍 C++23 的重要语言特性和标准库增强。"
+            },
+            {
+              "id": "02_cpp26_overview",
+              "title": "C++26 新特性（C++26 Features）",
+              "slug": "02_cpp26_overview",
+              "intro": "介绍 C++26 的标准进展及已确定和仍在演进的特性，区分标准状态与编译器实现状态。"
+            },
+            {
+              "id": "03_future_of_cpp",
+              "title": "C++ 的未来（Future of C++）",
+              "slug": "03_future_of_cpp",
+              "intro": "讨论 C++ 在系统编程、高性能计算、嵌入式、金融基础设施和大型软件系统中的发展方向。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

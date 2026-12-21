@@ -1,0 +1,125 @@
+{
+  "title": "Python 编程基础（教材大纲样例）",
+  "language": "zh-CN",
+  "description": "演示教材大纲的层级、编号、标题、范围说明（scope）和介绍（introduction）写法；sections 可递归嵌套，不限层数，本例展示到五级。scope 是给写作者看的范围说明（讲什么、不讲什么），生成时以 HTML 注释写入文件、渲染不可见；introduction 是给读者看的介绍，一句开场话，生成时写成文件里的 **介绍**: <文字>。",
+  "parts": [
+    {
+      "chapter_id": "1",
+      "title": "Python 入门",
+      "introduction": "本章带你认识 Python，并写出、运行第一个程序，为后面的语法学习打好基础。",
+      "scope": "介绍 Python 的运行方式与基础语法；不展开面向对象和标准库细节。",
+      "sections": [
+        {
+          "section_id": "1.1",
+          "title": "认识 Python",
+          "introduction": "先弄清 Python 是什么、程序是怎样被运行起来的，再动手写代码。",
+          "scope": "说明语言定位、解释器和程序运行过程；不讨论安装配置。",
+          "sections": [
+            {
+              "subsection_id": "1.1.1",
+              "title": "Python 与解释器",
+              "introduction": "Python 程序由解释器逐行执行，理解这一点是理解 Python 运行方式的起点。",
+              "scope": "介绍 Python 语言与解释器的关系；不比较各解释器实现差异。"
+            },
+            {
+              "subsection_id": "1.1.2",
+              "title": "运行第一个 Python 程序",
+              "introduction": "从新建一个 .py 文件开始，把第一段 Python 代码真正跑起来。",
+              "scope": "演示脚本的编写和运行；假设读者已完成 Python 环境安装。",
+              "sections": [
+                {
+                  "section_id": "1.1.2.1",
+                  "title": "编写 Python 脚本",
+                  "introduction": "Python 脚本就是一个文本文件，写好保存下来，解释器才能运行它。",
+                  "scope": "介绍创建和保存 .py 文件；不讨论编辑器配置。",
+                  "sections": [
+                    {
+                      "section_id": "1.1.2.1.1",
+                      "title": "脚本文件的编码与扩展名",
+                      "introduction": "源文件通常用 UTF-8 编码、扩展名是 .py，这是解释器识别脚本的约定。",
+                      "scope": "说明 Python 源文件的常见编码和 .py 扩展名；不展开编码原理。"
+                    }
+                  ]
+                },
+                {
+                  "section_id": "1.1.2.2",
+                  "title": "从终端运行脚本",
+                  "introduction": "在终端里用 python3 加文件名，就能运行你刚写好的脚本。",
+                  "scope": "演示在命令行启动 Python 脚本；不介绍虚拟环境管理。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "section_id": "1.2",
+          "title": "变量与基本类型",
+          "introduction": "变量是给数据起的名字，本节认识 Python 里最基本的几种数据类型。",
+          "scope": "讲解变量赋值和常见内置类型；不深入对象模型。",
+          "sections": [
+            {
+              "subsection_id": "1.2.1",
+              "title": "变量与赋值",
+              "introduction": "赋值是把名字绑定到对象上，而不是把对象复制一份。",
+              "scope": "讲解名称绑定、赋值语句和变量命名；不讲作用域规则。"
+            },
+            {
+              "subsection_id": "1.2.2",
+              "title": "数值、字符串与布尔值",
+              "introduction": "整数、浮点数、字符串和布尔值，是写程序时最先遇到的四种数据。",
+              "scope": "介绍 int、float、str、bool 的基础用法；不覆盖 bytes 和容器类型。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "2",
+      "title": "程序控制流程",
+      "introduction": "程序不总是从上往下直行，本章学习让它根据条件分支、重复执行。",
+      "scope": "介绍条件判断、循环和流程控制；不重复讲解表达式与运算符。",
+      "sections": [
+        {
+          "section_id": "2.1",
+          "title": "条件判断",
+          "introduction": "条件判断让程序根据情况选择不同的执行路径。",
+          "scope": "讲解 if、elif、else 的控制结构及常见使用场景。",
+          "sections": [
+            {
+              "subsection_id": "2.1.1",
+              "title": "if 与 else",
+              "introduction": "if 与 else 是最基本的分支：条件成立走一条路，否则走另一条。",
+              "scope": "说明条件分支的基本语法和执行路径；不展开模式匹配。"
+            },
+            {
+              "subsection_id": "2.1.2",
+              "title": "多分支判断",
+              "introduction": "情况不止两种时，用 elif 把多个分支排成一条清晰的判断链。",
+              "scope": "讲解 elif 与嵌套条件的组织方式；不讲异常处理。"
+            }
+          ]
+        },
+        {
+          "section_id": "2.2",
+          "title": "循环",
+          "introduction": "循环让同一段代码重复执行，是处理批量数据的基本工具。",
+          "scope": "讲解 for、while 及循环控制语句；不介绍生成器。",
+          "sections": [
+            {
+              "subsection_id": "2.2.1",
+              "title": "for 循环",
+              "introduction": "for 循环逐个取出可迭代对象里的元素，依次处理。",
+              "scope": "介绍 for 循环遍历可迭代对象的基本写法；不深入迭代器协议。"
+            },
+            {
+              "subsection_id": "2.2.2",
+              "title": "while 与循环控制",
+              "introduction": "while 在条件成立时一直循环，break 和 continue 控制它的节奏。",
+              "scope": "讲解 while、break 和 continue；不展开异步循环。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

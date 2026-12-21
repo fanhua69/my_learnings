@@ -1,0 +1,16 @@
+id,name,email,age,city,salary,department,join_date,active,performance_score
+1,Alice Johnson,alice.j@example.com,28,Beijing,92000,Engineering,2021-03-15,True,4.8
+2,Bob Chen,bob.chen@example.com,35,Shanghai,118000,Marketing,2019-08-22,True,4.2
+3,Cathy Wang,,42,Guangzhou,75000,HR,2020-11-01,False,3.9
+4,David Li,david.li@example.com,31,Shenzhen,105000,Engineering,2022-01-10,True,5.0
+5,Eva Zhang,eva.zhang@example.com,29,Beijing,68000,Sales,2023-06-20,True,4.5
+6,Frank Zhao,frank.zhao@example.com,38,,98000,Engineering,2018-04-12,True,4.7
+7,Grace Liu,grace.liu@example.com,26,Shanghai,52000,Sales,2024-02-28,True,4.1
+8,Hank Wu,hank.wu@example.com,45,Beijing,135000,Management,2017-09-05,True,4.9
+9,Iris Xu,iris.xu@example.com,33,Chengdu,88000,Marketing,,False,3.7
+10,Jack Ma,jack.ma@example.com,30,Hangzhou,210000,Engineering,2020-12-01,True,5.0
+11,Karen He,karen.he@example.com,27,,61000,HR,2023-09-18,True,4.3
+12,Leo Sun,leo.sun@example.com,39,Shanghai,102000,Engineering,2019-05-30,True,4.6
+13,Mia Zhou,mia.zhou@example.com,31,Nanjing,78000,Sales,2021-07-14,False,3.8
+14,Nathan Guo,,29,Beijing,95000,Engineering,2022-10-03,True,4.9
+15,Olivia Pan,olivia.pan@example.com,34,Shenzhen,89000,Marketing,2020-02-27,True,4.4

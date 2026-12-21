@@ -1,0 +1,108 @@
+{
+  "title": "复杂 SQL 查询优化 5 天强化学习大纲（Complex SQL Query Optimization 5-Day Study Plan）",
+  "language": "zh-CN / en-US",
+  "parts": [
+    {
+      "title": "第 1 天：执行计划精读与查询延迟拆解（Day 1: Execution Plans & Latency Profiling）",
+      "slug": "第1天_执行计划精读与查询延迟拆解",
+      "sections": [
+        {
+          "title": "查询延迟拆解（Query Latency Breakdown）",
+          "slug": "查询延迟拆解",
+          "subsections": [
+            {
+              "title": "查询生命周期与耗时构成（Query Lifecycle and Latency Components）",
+              "slug": "查询生命周期与耗时构成"
+            },
+            {
+              "title": "平均延迟与 P95/P99 尾延迟根因定位（Average Latency vs. P95/P99 Tail Latency）",
+              "slug": "平均延迟与尾延迟根因定位"
+            }
+          ]
+        },
+        {
+          "title": "执行计划精读（Reading Execution Plans）",
+          "slug": "执行计划精读",
+          "subsections": [
+            {
+              "title": "PostgreSQL EXPLAIN (ANALYZE, BUFFERS) 逐行解析（PostgreSQL EXPLAIN ANALYZE & BUFFERS）",
+              "slug": "PostgreSQL执行计划与缓冲区逐行解析"
+            },
+            {
+              "title": "MySQL 8.0+ 树状执行计划与行数估算偏差（MySQL Execution Plans & Cardinality Estimation）",
+              "slug": "MySQL树状执行计划与行数估算偏差"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第 2 天：B+ 树索引机制、覆盖索引与 SARGability 避坑（Day 2: B+ Tree Indexing, Covering Indexes & SARGability）",
+      "slug": "第2天_B+树索引机制与覆盖索引避坑",
+      "sections": [
+        {
+          "title": "B+ 树存储结构与回表代价（B+ Tree Structure & Heap Lookup Cost）",
+          "slug": "B+树存储结构与回表代价",
+          "subsections": [
+            {
+              "title": "非叶子节点、叶子节点与回表随机 I/O（Internal/Leaf Nodes & Random Heap Fetches）",
+              "slug": "非叶子节点叶子节点与回表随机IO"
+            },
+            {
+              "title": "覆盖索引与 INCLUDE 载荷列原理（Covering Indexes & INCLUDE Payload Columns）",
+              "slug": "覆盖索引与INCLUDE载荷列原理"
+            }
+          ]
+        },
+        {
+          "title": "索引失效与 SARGable 改写（Non-SARGable Anti-Patterns & Rewriting）",
+          "slug": "索引失效与可搜索参数改写",
+          "subsections": [
+            {
+              "title": "函数包裹、隐式类型转换与前导通配符陷阱（Functions, Implicit Casts & Leading Wildcards）",
+              "slug": "函数包裹隐式类型转换与前导通配符陷阱"
+            },
+            {
+              "title": "复合索引列顺序黄金法则（Composite Index Column Ordering Rules）",
+              "slug": "复合索引列顺序黄金法则"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第 5 天：面试实战演练与案例打磨（Day 5: Interview Storytelling & Deep-Dive Q&A）",
+      "slug": "第5天_面试实战演练与案例打磨",
+      "sections": [
+        {
+          "title": "核心实战案例精讲（Production Case Studies）",
+          "slug": "核心实战案例精讲",
+          "subsections": [
+            {
+              "title": "主案例：千万级订单多表关联与时间窗口聚合（Primary Case: Multi-Table Join & Window Aggregation）",
+              "slug": "主案例千万级订单多表关联与时间窗口聚合"
+            },
+            {
+              "title": "备用案例：海量日志深分页尾延迟治理（Secondary Case: High-Volume Deep Pagination）",
+              "slug": "备用案例海量日志深分页尾延迟治理"
+            }
+          ]
+        },
+        {
+          "title": "STAR 表达与深度追问应对（STAR Delivery & Follow-Up Defense）",
+          "slug": "STAR表达与深度追问应对",
+          "subsections": [
+            {
+              "title": "90 秒英文 STAR 话术结构与量化指标提炼（90-Second English STAR Script & Metrics）",
+              "slug": "90秒英文STAR话术结构与量化指标提炼"
+            },
+            {
+              "title": "架构延伸追问：分区表、Parquet 冷热分离与物化视图（Partitioning, Parquet Archival & Materialized Views）",
+              "slug": "架构延伸追问分区表Parquet冷热分离与物化视图"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

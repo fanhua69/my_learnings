@@ -1,0 +1,6 @@
+temperature,unit
+26.1,C
+78.1  C
+23.1  C
+24.7  C
+76.3  C

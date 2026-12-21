@@ -1,0 +1,16 @@
+#!/bin/zsh
+# dashboardscan://scan?kind=textbook|cpp|exercises|python
+# Launched by the dashboard pages; runs the matching scan script
+# with python3. No VS Code involved.
+url="$1"
+kind="${url##*kind=}"
+kind="${kind%%&*}"
+case "$kind" in
+  textbook)  script="$HOME/Learning/my_textbooks/scripts/scan_textbooks.py" ;;
+  cpp)       script="$HOME/Learning/my_exercises/0_cpp/scripts/scan_cpp_dashboard.py" ;;
+  exercises) script="$HOME/Learning/my_exercises/scripts/scan_exercises_dashboard.py" ;;
+  python)    script="$HOME/Learning/my_exercises/3_python/scripts/scan_python_dashboard.py" ;;
+  *) exit 0 ;;
+esac
+/usr/bin/python3 "$script" --force >/dev/null 2>&1
+osascript -e 'display notification "仪表盘已重新扫描，刷新页面即可" with title "DashboardScan"' >/dev/null 2>&1

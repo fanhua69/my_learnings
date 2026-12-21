@@ -1,0 +1,7 @@
+
+Bash 5.2.37:
+brew install bash
+/opt/homebrew/opt/bash/bin/bash
+
+Bash 3.2.57
+/bin/bash

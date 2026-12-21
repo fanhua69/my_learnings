@@ -1,0 +1,3801 @@
+{
+  "title": "Modern C++11 学习教材",
+  "language": "zh-CN",
+  "description": "系统讲解 ISO C++11 标准的语言特性、类型系统、对象模型、泛型编程、标准库、资源管理、并发编程、内存模型及工程实践。以现代 C++ 编程思想为主线，覆盖从基础语法到高级系统编程的完整知识体系。",
+  "parts": [
+    {
+      "chapter_id": "1",
+      "title": "C++11 概述与语言演进",
+      "scope": "介绍 C++11 的设计背景、标准演进、语言定位、编译模型及核心设计理念；不展开 C++14 及之后标准的具体特性。",
+      "sections": [
+        {
+          "section_id": "1.1",
+          "title": "C++ 语言的发展历史",
+          "scope": "介绍 C++ 从早期版本到 C++11 的演进过程及主要设计方向。",
+          "sections": [
+            {
+              "subsection_id": "1.1.1",
+              "title": "C++ 语言的起源",
+              "scope": "介绍 C++ 的诞生背景、设计目标及与 C 语言的历史关系。"
+            },
+            {
+              "subsection_id": "1.1.2",
+              "title": "C++98 与 C++03",
+              "scope": "介绍 C++98 和 C++03 的主要语言特征及标准库基础。"
+            },
+            {
+              "subsection_id": "1.1.3",
+              "title": "C++11 的设计目标",
+              "scope": "介绍现代 C++ 的设计目标，包括类型安全、泛型编程、资源管理和并发支持。"
+            },
+            {
+              "subsection_id": "1.1.4",
+              "title": "C++11 的主要新增特性",
+              "scope": "概览 C++11 的重要语言和标准库特性；不在本节展开具体语法。"
+            }
+          ]
+        },
+        {
+          "section_id": "1.2",
+          "title": "C++ 标准与标准化组织",
+          "scope": "介绍 C++ 标准的制定过程、标准组织和标准文档。",
+          "sections": [
+            {
+              "subsection_id": "1.2.1",
+              "title": "ISO 与 WG21",
+              "scope": "介绍 ISO、WG21 及 C++ 标准化委员会的职责。"
+            },
+            {
+              "subsection_id": "1.2.2",
+              "title": "C++ 标准版本",
+              "scope": "介绍 C++98、C++03、C++11、C++14、C++17、C++20、C++23 的版本演进。"
+            },
+            {
+              "subsection_id": "1.2.3",
+              "title": "标准草案与正式标准",
+              "scope": "介绍 Working Draft、Final Draft International Standard 和正式标准之间的关系。"
+            },
+            {
+              "subsection_id": "1.2.4",
+              "title": "C++11 标准文档结构",
+              "scope": "介绍标准文档中的语言核心、标准库及规范性术语。"
+            }
+          ]
+        },
+        {
+          "section_id": "1.3",
+          "title": "C++11 编译环境",
+          "scope": "介绍支持 C++11 的编译器、标准库实现及编译选项。",
+          "sections": [
+            {
+              "subsection_id": "1.3.1",
+              "title": "编译器与工具链",
+              "scope": "介绍 GCC、Clang 和 MSVC 的 C++11 支持。"
+            },
+            {
+              "subsection_id": "1.3.2",
+              "title": "C++11 编译选项",
+              "scope": "介绍 -std=c++11、-std=gnu++11 等编译选项及其作用。"
+            },
+            {
+              "subsection_id": "1.3.3",
+              "title": "标准库与编译器的关系",
+              "scope": "说明编译器、C++ 标准库和运行时库之间的关系。"
+            },
+            {
+              "subsection_id": "1.3.4",
+              "title": "C++11 特性支持检测",
+              "scope": "介绍编译器版本、特性测试宏及编译期特性检测。"
+            }
+          ]
+        },
+        {
+          "section_id": "1.4",
+          "title": "C++ 程序的编译与执行模型",
+          "scope": "介绍 C++ 源程序从源代码到可执行程序的基本过程。",
+          "sections": [
+            {
+              "subsection_id": "1.4.1",
+              "title": "源文件与头文件",
+              "scope": "介绍 .cpp、.cc、.h、.hpp 文件的用途及组织方式。"
+            },
+            {
+              "subsection_id": "1.4.2",
+              "title": "预处理阶段",
+              "scope": "介绍宏展开、头文件包含和条件编译。"
+            },
+            {
+              "subsection_id": "1.4.3",
+              "title": "编译阶段",
+              "scope": "介绍词法分析、语法分析、语义分析及目标文件生成。"
+            },
+            {
+              "subsection_id": "1.4.4",
+              "title": "链接阶段",
+              "scope": "介绍符号解析、目标文件链接和可执行文件生成。"
+            },
+            {
+              "subsection_id": "1.4.5",
+              "title": "程序运行阶段",
+              "scope": "介绍程序装载、运行时初始化及 main 函数执行过程。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "2",
+      "title": "C++ 基础语法与类型系统",
+      "scope": "系统介绍 C++ 的基本语法、内置类型、变量、常量、类型推导和初始化机制；不深入模板元编程和复杂对象模型。",
+      "sections": [
+        {
+          "section_id": "2.1",
+          "title": "基本语法与程序结构",
+          "scope": "介绍 C++ 程序的基本组成元素及语法规则。",
+          "sections": [
+            {
+              "subsection_id": "2.1.1",
+              "title": "标识符与关键字",
+              "scope": "介绍标识符命名规则、保留字及 C++11 新增关键字。"
+            },
+            {
+              "subsection_id": "2.1.2",
+              "title": "字面量与常量表达式",
+              "scope": "介绍整数、浮点数、字符、字符串、布尔及 nullptr 等字面量。"
+            },
+            {
+              "subsection_id": "2.1.3",
+              "title": "语句与代码块",
+              "scope": "介绍表达式语句、复合语句、声明语句及作用域。"
+            },
+            {
+              "subsection_id": "2.1.4",
+              "title": "注释与代码格式",
+              "scope": "介绍单行注释、多行注释及基本代码组织规范。"
+            }
+          ]
+        },
+        {
+          "section_id": "2.2",
+          "title": "基本数据类型",
+          "scope": "介绍 C++ 内置类型的分类、表示范围及使用方法。",
+          "sections": [
+            {
+              "subsection_id": "2.2.1",
+              "title": "整数类型",
+              "scope": "介绍 bool、char、short、int、long、long long 及其有符号和无符号形式。"
+            },
+            {
+              "subsection_id": "2.2.2",
+              "title": "浮点类型",
+              "scope": "介绍 float、double、long double 及其精度和表示特点。"
+            },
+            {
+              "subsection_id": "2.2.3",
+              "title": "字符类型",
+              "scope": "介绍 char、wchar_t、char16_t、char32_t 的用途及字符表示。"
+            },
+            {
+              "subsection_id": "2.2.4",
+              "title": "布尔类型",
+              "scope": "介绍 bool、true、false 及布尔类型转换。"
+            },
+            {
+              "subsection_id": "2.2.5",
+              "title": "void 类型",
+              "scope": "介绍 void 在函数返回值和指针声明中的作用。"
+            },
+            {
+              "subsection_id": "2.2.6",
+              "title": "std::nullptr_t",
+              "scope": "介绍 nullptr 的类型及其与传统 NULL、0 的区别。"
+            }
+          ]
+        },
+        {
+          "section_id": "2.3",
+          "title": "类型修饰与类型组合",
+          "scope": "介绍类型限定符、复合类型和类型声明。",
+          "sections": [
+            {
+              "subsection_id": "2.3.1",
+              "title": "signed 与 unsigned",
+              "scope": "介绍整数类型的有符号和无符号属性。"
+            },
+            {
+              "subsection_id": "2.3.2",
+              "title": "const 类型限定符",
+              "scope": "介绍常量对象、常量指针及指向常量的指针。"
+            },
+            {
+              "subsection_id": "2.3.3",
+              "title": "volatile 类型限定符",
+              "scope": "介绍 volatile 的语义、适用场景和使用限制。"
+            },
+            {
+              "subsection_id": "2.3.4",
+              "title": "类型别名",
+              "scope": "介绍 typedef 和 C++11 using 类型别名声明。"
+            },
+            {
+              "subsection_id": "2.3.5",
+              "title": "复合类型",
+              "scope": "介绍数组、指针、引用、函数类型及成员指针等复合类型。"
+            }
+          ]
+        },
+        {
+          "section_id": "2.4",
+          "title": "变量与对象",
+          "scope": "介绍对象定义、变量声明、存储期和作用域。",
+          "sections": [
+            {
+              "subsection_id": "2.4.1",
+              "title": "变量声明与定义",
+              "scope": "区分声明、定义、初始化及对象创建。"
+            },
+            {
+              "subsection_id": "2.4.2",
+              "title": "自动存储期",
+              "scope": "介绍局部自动对象的创建和销毁。"
+            },
+            {
+              "subsection_id": "2.4.3",
+              "title": "静态存储期",
+              "scope": "介绍全局对象、静态局部对象和静态数据成员。"
+            },
+            {
+              "subsection_id": "2.4.4",
+              "title": "线程存储期",
+              "scope": "介绍 C++11 thread_local 对象及线程生命周期。"
+            },
+            {
+              "subsection_id": "2.4.5",
+              "title": "动态存储期",
+              "scope": "介绍动态分配对象及其生命周期；不深入智能指针。"
+            },
+            {
+              "subsection_id": "2.4.6",
+              "title": "作用域与名称可见性",
+              "scope": "介绍块作用域、命名空间作用域和类作用域。"
+            }
+          ]
+        },
+        {
+          "section_id": "2.5",
+          "title": "初始化机制",
+          "scope": "介绍 C++11 中各种初始化形式及其差异。",
+          "sections": [
+            {
+              "subsection_id": "2.5.1",
+              "title": "默认初始化",
+              "scope": "介绍默认初始化及不同类型对象的初始状态。"
+            },
+            {
+              "subsection_id": "2.5.2",
+              "title": "值初始化",
+              "scope": "介绍值初始化及其与默认初始化的区别。"
+            },
+            {
+              "subsection_id": "2.5.3",
+              "title": "直接初始化与复制初始化",
+              "scope": "介绍圆括号初始化、等号初始化及其语义差异。"
+            },
+            {
+              "subsection_id": "2.5.4",
+              "title": "列表初始化",
+              "scope": "介绍 C++11 花括号初始化及 std::initializer_list。"
+            },
+            {
+              "subsection_id": "2.5.5",
+              "title": "窄化转换",
+              "scope": "介绍列表初始化中的 narrowing conversion 检查。"
+            },
+            {
+              "subsection_id": "2.5.6",
+              "title": "统一初始化",
+              "scope": "总结 C++11 统一初始化语法及其适用范围。"
+            }
+          ]
+        },
+        {
+          "section_id": "2.6",
+          "title": "自动类型推导",
+          "scope": "介绍 C++11 的 auto 和 decltype 及其类型推导规则。",
+          "sections": [
+            {
+              "subsection_id": "2.6.1",
+              "title": "auto 基础",
+              "scope": "介绍 auto 变量声明和初始化表达式推导。"
+            },
+            {
+              "subsection_id": "2.6.2",
+              "title": "auto 与引用",
+              "scope": "介绍 auto 在引用、const 和指针场景中的推导行为。"
+            },
+            {
+              "subsection_id": "2.6.3",
+              "title": "decltype 基础",
+              "scope": "介绍 decltype 获取表达式类型的基本规则。"
+            },
+            {
+              "subsection_id": "2.6.4",
+              "title": "decltype 与值类别",
+              "scope": "介绍 decltype 对标识符表达式及其他表达式的特殊推导规则。"
+            },
+            {
+              "subsection_id": "2.6.5",
+              "title": "auto 与 decltype 的比较",
+              "scope": "比较两种类型推导机制的语义和使用场景。"
+            }
+          ]
+        },
+        {
+          "section_id": "2.7",
+          "title": "枚举类型",
+          "scope": "介绍传统枚举和 C++11 强类型枚举。",
+          "sections": [
+            {
+              "subsection_id": "2.7.1",
+              "title": "传统 enum",
+              "scope": "介绍无作用域枚举及其隐式转换特征。"
+            },
+            {
+              "subsection_id": "2.7.2",
+              "title": "enum class",
+              "scope": "介绍 C++11 强类型枚举及其作用域规则。"
+            },
+            {
+              "subsection_id": "2.7.3",
+              "title": "枚举底层类型",
+              "scope": "介绍枚举底层整数类型的指定和使用。"
+            }
+          ]
+        },
+        {
+          "section_id": "2.8",
+          "title": "常量表达式与编译期计算",
+          "scope": "介绍 C++11 constexpr 和编译期常量表达式。",
+          "sections": [
+            {
+              "subsection_id": "2.8.1",
+              "title": "常量表达式",
+              "scope": "介绍 constant expression 的定义及使用限制。"
+            },
+            {
+              "subsection_id": "2.8.2",
+              "title": "constexpr 变量",
+              "scope": "介绍编译期常量变量及其初始化要求。"
+            },
+            {
+              "subsection_id": "2.8.3",
+              "title": "constexpr 函数",
+              "scope": "介绍 C++11 constexpr 函数的语法及递归计算能力。"
+            },
+            {
+              "subsection_id": "2.8.4",
+              "title": "constexpr 与 const",
+              "scope": "比较两种限定方式的含义及适用场景。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "3",
+      "title": "表达式、运算符与类型转换",
+      "scope": "介绍表达式求值、运算符、值类别和类型转换机制；不深入模板类型推导。",
+      "sections": [
+        {
+          "section_id": "3.1",
+          "title": "表达式基础",
+          "scope": "介绍表达式组成、求值及表达式结果。",
+          "sections": [
+            {
+              "subsection_id": "3.1.1",
+              "title": "表达式与子表达式",
+              "scope": "介绍表达式、操作数和子表达式。"
+            },
+            {
+              "subsection_id": "3.1.2",
+              "title": "左值与右值",
+              "scope": "介绍 lvalue 和 rvalue 的基本含义。"
+            },
+            {
+              "subsection_id": "3.1.3",
+              "title": "纯右值与将亡值",
+              "scope": "介绍 prvalue、xvalue 和 C++11 引入的 glvalue 分类。"
+            },
+            {
+              "subsection_id": "3.1.4",
+              "title": "表达式值类别",
+              "scope": "系统介绍 lvalue、xvalue、prvalue、glvalue 和 rvalue 的关系。"
+            },
+            {
+              "subsection_id": "3.1.5",
+              "title": "表达式类型与值类别",
+              "scope": "区分表达式类型与表达式值类别。"
+            }
+          ]
+        },
+        {
+          "section_id": "3.2",
+          "title": "算术与位运算符",
+          "scope": "介绍数值计算和位级操作。",
+          "sections": [
+            {
+              "subsection_id": "3.2.1",
+              "title": "算术运算符",
+              "scope": "介绍加减乘除、取模及一元正负运算。"
+            },
+            {
+              "subsection_id": "3.2.2",
+              "title": "递增与递减运算符",
+              "scope": "介绍前置和后置递增递减的语义。"
+            },
+            {
+              "subsection_id": "3.2.3",
+              "title": "关系与相等运算符",
+              "scope": "介绍比较运算及其结果类型。"
+            },
+            {
+              "subsection_id": "3.2.4",
+              "title": "逻辑运算符",
+              "scope": "介绍逻辑与、逻辑或、逻辑非及短路求值。"
+            },
+            {
+              "subsection_id": "3.2.5",
+              "title": "位运算符",
+              "scope": "介绍按位与、或、异或、取反和移位操作。"
+            }
+          ]
+        },
+        {
+          "section_id": "3.3",
+          "title": "赋值与其他运算符",
+          "scope": "介绍赋值、条件、逗号、sizeof 和成员访问等运算符。",
+          "sections": [
+            {
+              "subsection_id": "3.3.1",
+              "title": "赋值运算符",
+              "scope": "介绍简单赋值及复合赋值运算符。"
+            },
+            {
+              "subsection_id": "3.3.2",
+              "title": "条件运算符",
+              "scope": "介绍 ?: 运算符及其类型和值类别规则。"
+            },
+            {
+              "subsection_id": "3.3.3",
+              "title": "逗号运算符",
+              "scope": "介绍逗号运算符的求值顺序和结果。"
+            },
+            {
+              "subsection_id": "3.3.4",
+              "title": "sizeof 与 alignof",
+              "scope": "介绍对象大小、类型大小和 C++11 alignof 对齐查询。"
+            },
+            {
+              "subsection_id": "3.3.5",
+              "title": "成员访问运算符",
+              "scope": "介绍点运算符和箭头运算符。"
+            },
+            {
+              "subsection_id": "3.3.6",
+              "title": "作用域解析运算符",
+              "scope": "介绍 :: 在命名空间、类成员和全局名称访问中的作用。"
+            }
+          ]
+        },
+        {
+          "section_id": "3.4",
+          "title": "运算符优先级与求值顺序",
+          "scope": "介绍运算符结合性、优先级及表达式求值顺序。",
+          "sections": [
+            {
+              "subsection_id": "3.4.1",
+              "title": "运算符优先级",
+              "scope": "介绍运算符优先级及括号对表达式的影响。"
+            },
+            {
+              "subsection_id": "3.4.2",
+              "title": "运算符结合性",
+              "scope": "介绍左结合和右结合。"
+            },
+            {
+              "subsection_id": "3.4.3",
+              "title": "求值顺序",
+              "scope": "介绍 C++11 的 sequence point、sequenced-before 等求值规则。"
+            },
+            {
+              "subsection_id": "3.4.4",
+              "title": "未定义行为与未指定行为",
+              "scope": "介绍 undefined behavior、unspecified behavior 和 implementation-defined behavior。"
+            }
+          ]
+        },
+        {
+          "section_id": "3.5",
+          "title": "隐式类型转换",
+          "scope": "介绍表达式求值过程中的自动类型转换。",
+          "sections": [
+            {
+              "subsection_id": "3.5.1",
+              "title": "整型提升",
+              "scope": "介绍 integral promotions 及其转换规则。"
+            },
+            {
+              "subsection_id": "3.5.2",
+              "title": "算术类型转换",
+              "scope": "介绍 usual arithmetic conversions。"
+            },
+            {
+              "subsection_id": "3.5.3",
+              "title": "数组与函数退化",
+              "scope": "介绍数组到指针和函数到函数指针的转换。"
+            },
+            {
+              "subsection_id": "3.5.4",
+              "title": "指针转换",
+              "scope": "介绍标准允许的指针隐式转换。"
+            },
+            {
+              "subsection_id": "3.5.5",
+              "title": "用户定义转换",
+              "scope": "介绍转换构造函数和转换函数参与的隐式转换。"
+            }
+          ]
+        },
+        {
+          "section_id": "3.6",
+          "title": "显式类型转换",
+          "scope": "介绍 C++ 风格显式转换及其适用场景。",
+          "sections": [
+            {
+              "subsection_id": "3.6.1",
+              "title": "static_cast",
+              "scope": "介绍 static_cast 的适用范围及编译期检查。"
+            },
+            {
+              "subsection_id": "3.6.2",
+              "title": "const_cast",
+              "scope": "介绍 const_cast 对 cv 限定符的调整及使用限制。"
+            },
+            {
+              "subsection_id": "3.6.3",
+              "title": "reinterpret_cast",
+              "scope": "介绍低层类型重新解释及其风险。"
+            },
+            {
+              "subsection_id": "3.6.4",
+              "title": "dynamic_cast",
+              "scope": "介绍运行时类型检查及多态类型转换。"
+            },
+            {
+              "subsection_id": "3.6.5",
+              "title": "C 风格转换",
+              "scope": "介绍 C 风格转换的语义及与 C++ 风格转换的区别。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "4",
+      "title": "程序控制结构",
+      "scope": "介绍条件分支、循环、跳转及程序执行流程；不重复讲解表达式语义。",
+      "sections": [
+        {
+          "section_id": "4.1",
+          "title": "条件判断",
+          "scope": "介绍 C++ 条件控制结构。",
+          "sections": [
+            {
+              "subsection_id": "4.1.1",
+              "title": "if 语句",
+              "scope": "介绍 if 的基本语法及执行过程。"
+            },
+            {
+              "subsection_id": "4.1.2",
+              "title": "if-else 语句",
+              "scope": "介绍双分支控制结构。"
+            },
+            {
+              "subsection_id": "4.1.3",
+              "title": "嵌套 if",
+              "scope": "介绍多层条件嵌套及代码组织。"
+            },
+            {
+              "subsection_id": "4.1.4",
+              "title": "switch 语句",
+              "scope": "介绍 switch、case、default 和 break。"
+            }
+          ]
+        },
+        {
+          "section_id": "4.2",
+          "title": "循环结构",
+          "scope": "介绍 C++ 的循环语句及其控制方式。",
+          "sections": [
+            {
+              "subsection_id": "4.2.1",
+              "title": "while 循环",
+              "scope": "介绍前置条件循环及其执行过程。"
+            },
+            {
+              "subsection_id": "4.2.2",
+              "title": "do-while 循环",
+              "scope": "介绍后置条件循环及其适用场景。"
+            },
+            {
+              "subsection_id": "4.2.3",
+              "title": "for 循环",
+              "scope": "介绍传统 for 循环的初始化、条件和迭代表达式。"
+            },
+            {
+              "subsection_id": "4.2.4",
+              "title": "范围 for 循环",
+              "scope": "介绍 C++11 range-based for 的语法、工作机制及适用对象。"
+            },
+            {
+              "subsection_id": "4.2.5",
+              "title": "循环嵌套",
+              "scope": "介绍多层循环及复杂遍历结构。"
+            }
+          ]
+        },
+        {
+          "section_id": "4.3",
+          "title": "跳转语句",
+          "scope": "介绍改变正常程序执行路径的语句。",
+          "sections": [
+            {
+              "subsection_id": "4.3.1",
+              "title": "break",
+              "scope": "介绍退出循环和 switch 语句。"
+            },
+            {
+              "subsection_id": "4.3.2",
+              "title": "continue",
+              "scope": "介绍跳过当前循环迭代的机制。"
+            },
+            {
+              "subsection_id": "4.3.3",
+              "title": "return",
+              "scope": "介绍函数返回及返回对象的处理。"
+            },
+            {
+              "subsection_id": "4.3.4",
+              "title": "goto",
+              "scope": "介绍 goto 的基本语义和使用限制。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "5",
+      "title": "函数与调用机制",
+      "scope": "介绍函数声明、定义、参数传递、重载、递归、Lambda 及函数调用机制；不深入模板函数。",
+      "sections": [
+        {
+          "section_id": "5.1",
+          "title": "函数基础",
+          "scope": "介绍函数的声明、定义、调用及返回机制。",
+          "sections": [
+            {
+              "subsection_id": "5.1.1",
+              "title": "函数声明与定义",
+              "scope": "介绍函数原型、函数实现及声明与定义的区别。"
+            },
+            {
+              "subsection_id": "5.1.2",
+              "title": "函数调用",
+              "scope": "介绍函数调用表达式及参数求值。"
+            },
+            {
+              "subsection_id": "5.1.3",
+              "title": "返回值",
+              "scope": "介绍函数返回类型、返回表达式和 void 返回。"
+            },
+            {
+              "subsection_id": "5.1.4",
+              "title": "递归函数",
+              "scope": "介绍递归调用、终止条件及调用栈。"
+            }
+          ]
+        },
+        {
+          "section_id": "5.2",
+          "title": "参数传递机制",
+          "scope": "介绍函数参数的不同传递方式及其性能和语义差异。",
+          "sections": [
+            {
+              "subsection_id": "5.2.1",
+              "title": "值传递",
+              "scope": "介绍按值传递及参数对象的创建。"
+            },
+            {
+              "subsection_id": "5.2.2",
+              "title": "指针传递",
+              "scope": "介绍通过指针传递对象及修改原对象的方式。"
+            },
+            {
+              "subsection_id": "5.2.3",
+              "title": "引用传递",
+              "scope": "介绍左值引用参数及其使用方式。"
+            },
+            {
+              "subsection_id": "5.2.4",
+              "title": "常量引用传递",
+              "scope": "介绍 const T& 参数及避免不必要复制的机制。"
+            },
+            {
+              "subsection_id": "5.2.5",
+              "title": "右值引用参数",
+              "scope": "介绍 T&& 参数及其在移动语义中的作用。"
+            }
+          ]
+        },
+        {
+          "section_id": "5.3",
+          "title": "函数高级特性",
+          "scope": "介绍默认参数、内联函数、重载及函数指针。",
+          "sections": [
+            {
+              "subsection_id": "5.3.1",
+              "title": "默认参数",
+              "scope": "介绍默认实参及其声明位置限制。"
+            },
+            {
+              "subsection_id": "5.3.2",
+              "title": "函数重载",
+              "scope": "介绍重载决议和重载函数匹配规则。"
+            },
+            {
+              "subsection_id": "5.3.3",
+              "title": "内联函数",
+              "scope": "介绍 inline 的语言语义及其与编译器优化的关系。"
+            },
+            {
+              "subsection_id": "5.3.4",
+              "title": "constexpr 函数",
+              "scope": "介绍 constexpr 函数的编译期求值条件。"
+            },
+            {
+              "subsection_id": "5.3.5",
+              "title": "函数指针",
+              "scope": "介绍函数指针的声明、赋值及调用。"
+            },
+            {
+              "subsection_id": "5.3.6",
+              "title": "函数类型与函数引用",
+              "scope": "介绍函数类型、函数引用及相关类型声明。"
+            },
+            {
+              "subsection_id": "5.3.7",
+              "title": "可变参数函数",
+              "scope": "介绍 C 风格省略号参数及其类型安全限制。"
+            }
+          ]
+        },
+        {
+          "section_id": "5.4",
+          "title": "Lambda 表达式",
+          "scope": "系统介绍 C++11 Lambda 表达式及其闭包对象机制。",
+          "sections": [
+            {
+              "subsection_id": "5.4.1",
+              "title": "Lambda 基础语法",
+              "scope": "介绍捕获列表、参数列表、返回类型和函数体。"
+            },
+            {
+              "subsection_id": "5.4.2",
+              "title": "值捕获与引用捕获",
+              "scope": "介绍按值和按引用捕获外部变量。"
+            },
+            {
+              "subsection_id": "5.4.3",
+              "title": "默认捕获方式",
+              "scope": "介绍 [=] 和 [&] 的语义及注意事项。"
+            },
+            {
+              "subsection_id": "5.4.4",
+              "title": "mutable Lambda",
+              "scope": "介绍 mutable 对闭包对象调用运算符的影响。"
+            },
+            {
+              "subsection_id": "5.4.5",
+              "title": "Lambda 返回类型",
+              "scope": "介绍自动返回类型推导及显式尾置返回类型。"
+            },
+            {
+              "subsection_id": "5.4.6",
+              "title": "Lambda 与闭包对象",
+              "scope": "介绍 Lambda 表达式生成的闭包类型及对象生命周期。"
+            },
+            {
+              "subsection_id": "5.4.7",
+              "title": "Lambda 与函数对象",
+              "scope": "介绍 Lambda、函数指针和 std::function 之间的关系。"
+            }
+          ]
+        },
+        {
+          "section_id": "5.5",
+          "title": "命名空间",
+          "scope": "介绍命名空间定义、名称查找和名称冲突管理。",
+          "sections": [
+            {
+              "subsection_id": "5.5.1",
+              "title": "命名空间定义",
+              "scope": "介绍 namespace 的基本语法。"
+            },
+            {
+              "subsection_id": "5.5.2",
+              "title": "嵌套命名空间",
+              "scope": "介绍命名空间嵌套及组织方式。"
+            },
+            {
+              "subsection_id": "5.5.3",
+              "title": "匿名命名空间",
+              "scope": "介绍匿名命名空间及内部链接属性。"
+            },
+            {
+              "subsection_id": "5.5.4",
+              "title": "using 声明与指令",
+              "scope": "介绍 using declaration 和 using directive。"
+            },
+            {
+              "subsection_id": "5.5.5",
+              "title": "名称查找与限定名称",
+              "scope": "介绍限定名称查找、非限定名称查找及相关规则。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "6",
+      "title": "指针、引用、数组与内存基础",
+      "scope": "介绍 C++ 的地址、指针、引用、数组、动态内存和内存布局；不深入智能指针和并发内存模型。",
+      "sections": [
+        {
+          "section_id": "6.1",
+          "title": "指针基础",
+          "scope": "介绍指针的概念、声明、初始化及操作。",
+          "sections": [
+            {
+              "subsection_id": "6.1.1",
+              "title": "内存地址与指针",
+              "scope": "介绍对象地址、指针变量及地址运算符。"
+            },
+            {
+              "subsection_id": "6.1.2",
+              "title": "指针声明与初始化",
+              "scope": "介绍指针类型、初始化和赋值。"
+            },
+            {
+              "subsection_id": "6.1.3",
+              "title": "解引用与间接访问",
+              "scope": "介绍 * 和 -> 运算符的使用。"
+            },
+            {
+              "subsection_id": "6.1.4",
+              "title": "空指针",
+              "scope": "介绍 nullptr、空指针判断及空指针使用限制。"
+            },
+            {
+              "subsection_id": "6.1.5",
+              "title": "野指针与悬空指针",
+              "scope": "介绍未初始化指针、悬空指针及相关错误。"
+            },
+            {
+              "subsection_id": "6.1.6",
+              "title": "指针与 const",
+              "scope": "介绍 const T*、T* const 和 const T* const。"
+            }
+          ]
+        },
+        {
+          "section_id": "6.2",
+          "title": "指针运算",
+          "scope": "介绍指针算术、指针比较及数组遍历。",
+          "sections": [
+            {
+              "subsection_id": "6.2.1",
+              "title": "指针递增与递减",
+              "scope": "介绍指针算术运算及其步长。"
+            },
+            {
+              "subsection_id": "6.2.2",
+              "title": "指针加减整数",
+              "scope": "介绍指针偏移及合法范围。"
+            },
+            {
+              "subsection_id": "6.2.3",
+              "title": "指针相减",
+              "scope": "介绍同一数组内指针差值的语义。"
+            },
+            {
+              "subsection_id": "6.2.4",
+              "title": "指针比较",
+              "scope": "介绍指针相等和关系比较的规则。"
+            },
+            {
+              "subsection_id": "6.2.5",
+              "title": "void 指针",
+              "scope": "介绍 void* 的通用对象指针用途和转换规则。"
+            }
+          ]
+        },
+        {
+          "section_id": "6.3",
+          "title": "引用",
+          "scope": "介绍左值引用、右值引用的基本概念及引用规则。",
+          "sections": [
+            {
+              "subsection_id": "6.3.1",
+              "title": "左值引用",
+              "scope": "介绍 T& 的声明、初始化和使用规则。"
+            },
+            {
+              "subsection_id": "6.3.2",
+              "title": "引用与对象",
+              "scope": "介绍引用与被引用对象的关系。"
+            },
+            {
+              "subsection_id": "6.3.3",
+              "title": "引用折叠基础",
+              "scope": "介绍引用类型组合的基本规则，为转发引用作准备。"
+            },
+            {
+              "subsection_id": "6.3.4",
+              "title": "右值引用",
+              "scope": "介绍 T&& 的基本语义及其与左值引用的区别。"
+            },
+            {
+              "subsection_id": "6.3.5",
+              "title": "引用与指针比较",
+              "scope": "比较两种间接访问机制的语义和使用场景。"
+            }
+          ]
+        },
+        {
+          "section_id": "6.4",
+          "title": "数组",
+          "scope": "介绍内置数组的声明、初始化、访问和内存布局。",
+          "sections": [
+            {
+              "subsection_id": "6.4.1",
+              "title": "一维数组",
+              "scope": "介绍一维数组的定义、初始化及元素访问。"
+            },
+            {
+              "subsection_id": "6.4.2",
+              "title": "多维数组",
+              "scope": "介绍二维和多维数组的存储及访问。"
+            },
+            {
+              "subsection_id": "6.4.3",
+              "title": "数组与指针",
+              "scope": "介绍数组到指针转换及二者的本质区别。"
+            },
+            {
+              "subsection_id": "6.4.4",
+              "title": "数组作为函数参数",
+              "scope": "介绍数组形参调整为指针的规则。"
+            },
+            {
+              "subsection_id": "6.4.5",
+              "title": "数组引用",
+              "scope": "介绍数组引用及其在保留数组长度信息方面的作用。"
+            },
+            {
+              "subsection_id": "6.4.6",
+              "title": "字符数组与字符串字面量",
+              "scope": "介绍 C 风格字符串及其终止字符。"
+            }
+          ]
+        },
+        {
+          "section_id": "6.5",
+          "title": "动态内存管理",
+          "scope": "介绍 new、delete 和动态对象生命周期；不展开智能指针。",
+          "sections": [
+            {
+              "subsection_id": "6.5.1",
+              "title": "动态内存分配",
+              "scope": "介绍 new 表达式和动态对象创建。"
+            },
+            {
+              "subsection_id": "6.5.2",
+              "title": "动态内存释放",
+              "scope": "介绍 delete 表达式及对象销毁。"
+            },
+            {
+              "subsection_id": "6.5.3",
+              "title": "动态数组",
+              "scope": "介绍 new[] 和 delete[] 的配对使用。"
+            },
+            {
+              "subsection_id": "6.5.4",
+              "title": "内存泄漏",
+              "scope": "介绍资源未释放导致的内存泄漏及其检测。"
+            },
+            {
+              "subsection_id": "6.5.5",
+              "title": "内存分配失败",
+              "scope": "介绍 bad_alloc、nothrow new 和分配失败处理。"
+            },
+            {
+              "subsection_id": "6.5.6",
+              "title": "placement new",
+              "scope": "介绍在指定内存位置构造对象及其使用限制。"
+            }
+          ]
+        },
+        {
+          "section_id": "6.6",
+          "title": "对象内存布局基础",
+          "scope": "介绍对象的大小、对齐、填充和基本内存表示。",
+          "sections": [
+            {
+              "subsection_id": "6.6.1",
+              "title": "sizeof 与对象大小",
+              "scope": "介绍 sizeof 对对象、数组和类类型的计算。"
+            },
+            {
+              "subsection_id": "6.6.2",
+              "title": "内存对齐",
+              "scope": "介绍 alignof、alignas 和对齐要求。"
+            },
+            {
+              "subsection_id": "6.6.3",
+              "title": "结构体填充",
+              "scope": "介绍 padding 和数据成员排列对对象大小的影响。"
+            },
+            {
+              "subsection_id": "6.6.4",
+              "title": "对象表示与字节表示",
+              "scope": "介绍 object representation、byte representation 及相关限制。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "7",
+      "title": "面向对象编程与类",
+      "scope": "系统介绍类、对象、封装、继承、多态、虚函数及运算符重载；不深入移动语义和模板元编程。",
+      "sections": [
+        {
+          "section_id": "7.1",
+          "title": "类与对象基础",
+          "scope": "介绍类的定义、对象创建及成员访问。",
+          "sections": [
+            {
+              "subsection_id": "7.1.1",
+              "title": "类的定义",
+              "scope": "介绍 class 和 struct 的声明及定义。"
+            },
+            {
+              "subsection_id": "7.1.2",
+              "title": "数据成员",
+              "scope": "介绍非静态数据成员和成员初始化。"
+            },
+            {
+              "subsection_id": "7.1.3",
+              "title": "成员函数",
+              "scope": "介绍成员函数声明、定义和调用。"
+            },
+            {
+              "subsection_id": "7.1.4",
+              "title": "访问控制",
+              "scope": "介绍 public、protected 和 private。"
+            },
+            {
+              "subsection_id": "7.1.5",
+              "title": "this 指针",
+              "scope": "介绍 this 指针及其在成员函数中的使用。"
+            },
+            {
+              "subsection_id": "7.1.6",
+              "title": "const 成员函数",
+              "scope": "介绍成员函数的 const 限定及常量对象访问规则。"
+            }
+          ]
+        },
+        {
+          "section_id": "7.2",
+          "title": "构造函数与析构函数",
+          "scope": "介绍对象初始化和销毁机制。",
+          "sections": [
+            {
+              "subsection_id": "7.2.1",
+              "title": "默认构造函数",
+              "scope": "介绍默认构造函数及其自动生成规则。"
+            },
+            {
+              "subsection_id": "7.2.2",
+              "title": "参数化构造函数",
+              "scope": "介绍带参数构造函数和对象初始化。"
+            },
+            {
+              "subsection_id": "7.2.3",
+              "title": "构造函数重载",
+              "scope": "介绍多个构造函数的重载决议。"
+            },
+            {
+              "subsection_id": "7.2.4",
+              "title": "初始化列表",
+              "scope": "介绍构造函数成员初始化列表及初始化顺序。"
+            },
+            {
+              "subsection_id": "7.2.5",
+              "title": "析构函数",
+              "scope": "介绍析构函数的调用时机和资源清理职责。"
+            },
+            {
+              "subsection_id": "7.2.6",
+              "title": "成员对象初始化",
+              "scope": "介绍成员对象和基类子对象的构造顺序。"
+            }
+          ]
+        },
+        {
+          "section_id": "7.3",
+          "title": "静态成员与特殊成员",
+          "scope": "介绍静态数据成员、静态成员函数及类成员特殊规则。",
+          "sections": [
+            {
+              "subsection_id": "7.3.1",
+              "title": "静态数据成员",
+              "scope": "介绍 static 数据成员的存储和定义规则。"
+            },
+            {
+              "subsection_id": "7.3.2",
+              "title": "静态成员函数",
+              "scope": "介绍 static 成员函数及其访问限制。"
+            },
+            {
+              "subsection_id": "7.3.3",
+              "title": "类内常量成员",
+              "scope": "介绍 const 和 constexpr 静态数据成员的 C++11 规则。"
+            },
+            {
+              "subsection_id": "7.3.4",
+              "title": "友元函数与友元类",
+              "scope": "介绍 friend 声明及访问权限机制。"
+            },
+            {
+              "subsection_id": "7.3.5",
+              "title": "嵌套类",
+              "scope": "介绍类内部定义类型的机制。"
+            }
+          ]
+        },
+        {
+          "section_id": "7.4",
+          "title": "继承",
+          "scope": "介绍类继承机制、访问控制和继承关系。",
+          "sections": [
+            {
+              "subsection_id": "7.4.1",
+              "title": "公有继承",
+              "scope": "介绍 public inheritance 及接口继承。"
+            },
+            {
+              "subsection_id": "7.4.2",
+              "title": "保护继承与私有继承",
+              "scope": "介绍 protected 和 private inheritance。"
+            },
+            {
+              "subsection_id": "7.4.3",
+              "title": "基类与派生类",
+              "scope": "介绍基类子对象、派生类成员及构造销毁顺序。"
+            },
+            {
+              "subsection_id": "7.4.4",
+              "title": "多重继承",
+              "scope": "介绍多重继承及其成员访问歧义。"
+            },
+            {
+              "subsection_id": "7.4.5",
+              "title": "虚继承",
+              "scope": "介绍 virtual inheritance 和菱形继承问题。"
+            },
+            {
+              "subsection_id": "7.4.6",
+              "title": "继承中的名称隐藏",
+              "scope": "介绍派生类成员对基类同名成员的隐藏规则。"
+            },
+            {
+              "subsection_id": "7.4.7",
+              "title": "using 与基类成员",
+              "scope": "介绍通过 using 声明调整继承成员的可见性。"
+            }
+          ]
+        },
+        {
+          "section_id": "7.5",
+          "title": "多态与虚函数",
+          "scope": "介绍运行时多态、虚函数和动态绑定。",
+          "sections": [
+            {
+              "subsection_id": "7.5.1",
+              "title": "虚函数",
+              "scope": "介绍 virtual 函数及动态绑定机制。"
+            },
+            {
+              "subsection_id": "7.5.2",
+              "title": "函数覆盖",
+              "scope": "介绍派生类对基类虚函数的覆盖。"
+            },
+            {
+              "subsection_id": "7.5.3",
+              "title": "override",
+              "scope": "介绍 C++11 override 说明符及编译期覆盖检查。"
+            },
+            {
+              "subsection_id": "7.5.4",
+              "title": "final",
+              "scope": "介绍 final 对虚函数覆盖和类继承的限制。"
+            },
+            {
+              "subsection_id": "7.5.5",
+              "title": "纯虚函数",
+              "scope": "介绍纯虚函数及抽象类。"
+            },
+            {
+              "subsection_id": "7.5.6",
+              "title": "虚析构函数",
+              "scope": "介绍多态基类的析构函数设计。"
+            },
+            {
+              "subsection_id": "7.5.7",
+              "title": "虚函数调用机制",
+              "scope": "介绍动态绑定原理及常见 ABI 实现方式；区分标准语义与实现细节。"
+            }
+          ]
+        },
+        {
+          "section_id": "7.6",
+          "title": "运算符重载",
+          "scope": "介绍类类型的运算符重载及其语义设计。",
+          "sections": [
+            {
+              "subsection_id": "7.6.1",
+              "title": "运算符重载基础",
+              "scope": "介绍 operator 函数及可重载运算符。"
+            },
+            {
+              "subsection_id": "7.6.2",
+              "title": "成员运算符重载",
+              "scope": "介绍通过成员函数实现运算符重载。"
+            },
+            {
+              "subsection_id": "7.6.3",
+              "title": "非成员运算符重载",
+              "scope": "介绍通过非成员函数和友元实现运算符重载。"
+            },
+            {
+              "subsection_id": "7.6.4",
+              "title": "赋值运算符",
+              "scope": "介绍 operator= 的设计及赋值语义。"
+            },
+            {
+              "subsection_id": "7.6.5",
+              "title": "函数调用运算符",
+              "scope": "介绍 operator() 及函数对象。"
+            },
+            {
+              "subsection_id": "7.6.6",
+              "title": "下标与成员访问运算符",
+              "scope": "介绍 operator[] 和 operator->。"
+            },
+            {
+              "subsection_id": "7.6.7",
+              "title": "类型转换运算符",
+              "scope": "介绍类的转换函数及 explicit 转换控制。"
+            }
+          ]
+        },
+        {
+          "section_id": "7.7",
+          "title": "类的高级特性",
+          "scope": "介绍类的嵌套类型、局部类、匿名联合体和聚合类型等。",
+          "sections": [
+            {
+              "subsection_id": "7.7.1",
+              "title": "聚合类型",
+              "scope": "介绍 C++11 聚合类型及其初始化条件。"
+            },
+            {
+              "subsection_id": "7.7.2",
+              "title": "POD 类型",
+              "scope": "介绍 C++11 中 POD、standard-layout 和 trivial 类型的基本概念。"
+            },
+            {
+              "subsection_id": "7.7.3",
+              "title": "union",
+              "scope": "介绍联合体成员共享存储及使用限制。"
+            },
+            {
+              "subsection_id": "7.7.4",
+              "title": "位域",
+              "scope": "介绍 bit-field 的声明、存储和限制。"
+            },
+            {
+              "subsection_id": "7.7.5",
+              "title": "局部类",
+              "scope": "介绍函数内部定义的类及其限制。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "8",
+      "title": "对象生命周期、特殊成员函数与移动语义",
+      "scope": "系统介绍对象生命周期、复制和移动操作、右值引用、完美转发、RAII 及异常安全；是 C++11 的核心章节之一。",
+      "sections": [
+        {
+          "section_id": "8.1",
+          "title": "对象生命周期",
+          "scope": "介绍对象从创建到销毁的完整过程。",
+          "sections": [
+            {
+              "subsection_id": "8.1.1",
+              "title": "对象创建",
+              "scope": "介绍对象定义、初始化和生命周期开始。"
+            },
+            {
+              "subsection_id": "8.1.2",
+              "title": "对象存储期与生命周期",
+              "scope": "区分 storage duration 和 object lifetime。"
+            },
+            {
+              "subsection_id": "8.1.3",
+              "title": "对象销毁",
+              "scope": "介绍析构函数调用和生命周期结束。"
+            },
+            {
+              "subsection_id": "8.1.4",
+              "title": "临时对象",
+              "scope": "介绍临时对象的创建、销毁和生命周期延长。"
+            },
+            {
+              "subsection_id": "8.1.5",
+              "title": "对象生命周期延长",
+              "scope": "介绍通过引用绑定延长临时对象生命周期的规则。"
+            },
+            {
+              "subsection_id": "8.1.6",
+              "title": "对象复制与消除复制",
+              "scope": "介绍复制初始化、返回值优化及 C++11 中的复制消除规则。"
+            }
+          ]
+        },
+        {
+          "section_id": "8.2",
+          "title": "特殊成员函数",
+          "scope": "介绍编译器生成的特殊成员函数及其控制机制。",
+          "sections": [
+            {
+              "subsection_id": "8.2.1",
+              "title": "默认构造函数",
+              "scope": "介绍默认构造函数的隐式生成条件。"
+            },
+            {
+              "subsection_id": "8.2.2",
+              "title": "复制构造函数",
+              "scope": "介绍 copy constructor 的生成、调用及行为。"
+            },
+            {
+              "subsection_id": "8.2.3",
+              "title": "复制赋值运算符",
+              "scope": "介绍 copy assignment operator 的生成和调用。"
+            },
+            {
+              "subsection_id": "8.2.4",
+              "title": "移动构造函数",
+              "scope": "介绍 move constructor 的声明和生成规则。"
+            },
+            {
+              "subsection_id": "8.2.5",
+              "title": "移动赋值运算符",
+              "scope": "介绍 move assignment operator 的声明和生成规则。"
+            },
+            {
+              "subsection_id": "8.2.6",
+              "title": "析构函数",
+              "scope": "介绍析构函数的生成及对其他特殊成员函数的影响。"
+            },
+            {
+              "subsection_id": "8.2.7",
+              "title": "Rule of Three 与 Rule of Five",
+              "scope": "介绍资源管理类的特殊成员函数设计原则。"
+            }
+          ]
+        },
+        {
+          "section_id": "8.3",
+          "title": "default 与 delete",
+          "scope": "介绍 C++11 对特殊成员函数的显式控制。",
+          "sections": [
+            {
+              "subsection_id": "8.3.1",
+              "title": "defaulted 函数",
+              "scope": "介绍 = default 的语法和语义。"
+            },
+            {
+              "subsection_id": "8.3.2",
+              "title": "deleted 函数",
+              "scope": "介绍 = delete 的语法和使用场景。"
+            },
+            {
+              "subsection_id": "8.3.3",
+              "title": "禁用复制操作",
+              "scope": "介绍通过 delete 限制对象复制。"
+            },
+            {
+              "subsection_id": "8.3.4",
+              "title": "特殊成员函数生成规则",
+              "scope": "系统整理构造、复制、移动和析构函数之间的相互影响。"
+            }
+          ]
+        },
+        {
+          "section_id": "8.4",
+          "title": "右值引用与移动语义",
+          "scope": "深入介绍 C++11 移动语义及其性能意义。",
+          "sections": [
+            {
+              "subsection_id": "8.4.1",
+              "title": "右值引用的设计动机",
+              "scope": "介绍传统复制操作的成本及移动语义的需求。"
+            },
+            {
+              "subsection_id": "8.4.2",
+              "title": "左值与右值引用绑定",
+              "scope": "介绍引用绑定规则及其重载行为。"
+            },
+            {
+              "subsection_id": "8.4.3",
+              "title": "std::move",
+              "scope": "介绍 std::move 的本质、类型转换行为和使用限制。"
+            },
+            {
+              "subsection_id": "8.4.4",
+              "title": "移动构造函数",
+              "scope": "介绍资源转移、移动后对象状态及实现方式。"
+            },
+            {
+              "subsection_id": "8.4.5",
+              "title": "移动赋值运算符",
+              "scope": "介绍资源转移式赋值及自移动赋值问题。"
+            },
+            {
+              "subsection_id": "8.4.6",
+              "title": "移动语义与复制语义",
+              "scope": "比较复制和移动操作的语义、复杂度及适用条件。"
+            },
+            {
+              "subsection_id": "8.4.7",
+              "title": "移动后对象状态",
+              "scope": "介绍 moved-from 对象的有效性和未指定状态。"
+            },
+            {
+              "subsection_id": "8.4.8",
+              "title": "移动语义与异常",
+              "scope": "介绍 noexcept 对容器移动策略和异常安全的影响。"
+            }
+          ]
+        },
+        {
+          "section_id": "8.5",
+          "title": "完美转发与引用折叠",
+          "scope": "介绍 C++11 泛型代码中的引用转发机制。",
+          "sections": [
+            {
+              "subsection_id": "8.5.1",
+              "title": "转发引用",
+              "scope": "介绍 forwarding reference 的推导条件及其与普通右值引用的区别。"
+            },
+            {
+              "subsection_id": "8.5.2",
+              "title": "引用折叠规则",
+              "scope": "介绍 T&、T&& 组合时的引用折叠规则。"
+            },
+            {
+              "subsection_id": "8.5.3",
+              "title": "模板参数推导",
+              "scope": "介绍转发引用相关的模板参数推导行为。"
+            },
+            {
+              "subsection_id": "8.5.4",
+              "title": "std::forward",
+              "scope": "介绍 std::forward 的条件转发机制。"
+            },
+            {
+              "subsection_id": "8.5.5",
+              "title": "完美转发",
+              "scope": "介绍保持实参值类别的泛型函数设计。"
+            },
+            {
+              "subsection_id": "8.5.6",
+              "title": "万能引用常见陷阱",
+              "scope": "分析 auto&&、模板 T&& 和普通 T&& 的区别及常见错误。"
+            }
+          ]
+        },
+        {
+          "section_id": "8.6",
+          "title": "RAII 与资源管理",
+          "scope": "介绍资源获取即初始化及其在现代 C++ 中的应用。",
+          "sections": [
+            {
+              "subsection_id": "8.6.1",
+              "title": "资源与生命周期",
+              "scope": "介绍内存、文件、锁和其他系统资源的生命周期。"
+            },
+            {
+              "subsection_id": "8.6.2",
+              "title": "RAII 设计思想",
+              "scope": "介绍将资源生命周期绑定到对象生命周期的设计方法。"
+            },
+            {
+              "subsection_id": "8.6.3",
+              "title": "资源管理类",
+              "scope": "介绍通过构造和析构函数管理资源。"
+            },
+            {
+              "subsection_id": "8.6.4",
+              "title": "异常安全与 RAII",
+              "scope": "介绍异常展开过程中资源自动释放的机制。"
+            },
+            {
+              "subsection_id": "8.6.5",
+              "title": "资源所有权",
+              "scope": "介绍独占所有权、共享所有权和借用关系。"
+            }
+          ]
+        },
+        {
+          "section_id": "8.7",
+          "title": "异常安全保证",
+          "scope": "介绍异常安全等级及资源管理类的正确设计。",
+          "sections": [
+            {
+              "subsection_id": "8.7.1",
+              "title": "No-throw Guarantee",
+              "scope": "介绍不抛异常保证及 noexcept 的关系。"
+            },
+            {
+              "subsection_id": "8.7.2",
+              "title": "Strong Guarantee",
+              "scope": "介绍强异常安全保证及事务式操作。"
+            },
+            {
+              "subsection_id": "8.7.3",
+              "title": "Basic Guarantee",
+              "scope": "介绍基本异常安全保证及对象有效状态。"
+            },
+            {
+              "subsection_id": "8.7.4",
+              "title": "异常安全与复制交换",
+              "scope": "介绍 copy-and-swap 技术及其适用范围。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "9",
+      "title": "泛型编程与模板",
+      "scope": "系统介绍函数模板、类模板、模板参数推导、变参模板、SFINAE 和类型萃取；不引入 C++20 Concepts。",
+      "sections": [
+        {
+          "section_id": "9.1",
+          "title": "模板基础",
+          "scope": "介绍泛型编程思想及模板基本语法。",
+          "sections": [
+            {
+              "subsection_id": "9.1.1",
+              "title": "泛型编程概念",
+              "scope": "介绍泛型算法、类型参数和代码复用思想。"
+            },
+            {
+              "subsection_id": "9.1.2",
+              "title": "模板声明与实例化",
+              "scope": "介绍模板定义、模板实例化和编译期生成代码。"
+            },
+            {
+              "subsection_id": "9.1.3",
+              "title": "模板参数",
+              "scope": "介绍类型模板参数和非类型模板参数。"
+            },
+            {
+              "subsection_id": "9.1.4",
+              "title": "模板实参",
+              "scope": "介绍模板实参的指定和推导。"
+            }
+          ]
+        },
+        {
+          "section_id": "9.2",
+          "title": "函数模板",
+          "scope": "介绍函数模板声明、推导、重载和特化。",
+          "sections": [
+            {
+              "subsection_id": "9.2.1",
+              "title": "函数模板定义",
+              "scope": "介绍 template 声明和函数模板语法。"
+            },
+            {
+              "subsection_id": "9.2.2",
+              "title": "模板参数推导",
+              "scope": "介绍函数调用过程中的模板实参推导。"
+            },
+            {
+              "subsection_id": "9.2.3",
+              "title": "显式模板实参",
+              "scope": "介绍显式指定模板类型参数。"
+            },
+            {
+              "subsection_id": "9.2.4",
+              "title": "函数模板重载",
+              "scope": "介绍普通函数与函数模板之间的重载决议。"
+            },
+            {
+              "subsection_id": "9.2.5",
+              "title": "函数模板特化",
+              "scope": "介绍函数模板显式特化及其限制。"
+            }
+          ]
+        },
+        {
+          "section_id": "9.3",
+          "title": "类模板",
+          "scope": "介绍类模板及其成员函数和特化。",
+          "sections": [
+            {
+              "subsection_id": "9.3.1",
+              "title": "类模板定义",
+              "scope": "介绍类模板的声明和定义。"
+            },
+            {
+              "subsection_id": "9.3.2",
+              "title": "类模板实例化",
+              "scope": "介绍类模板实例化及模板实参指定。"
+            },
+            {
+              "subsection_id": "9.3.3",
+              "title": "类模板成员函数",
+              "scope": "介绍模板类成员函数的定义和实例化。"
+            },
+            {
+              "subsection_id": "9.3.4",
+              "title": "类模板静态成员",
+              "scope": "介绍静态数据成员和静态函数成员的模板实例化。"
+            },
+            {
+              "subsection_id": "9.3.5",
+              "title": "类模板偏特化",
+              "scope": "介绍类模板的部分特化和适用场景。"
+            },
+            {
+              "subsection_id": "9.3.6",
+              "title": "类模板全特化",
+              "scope": "介绍类模板显式全特化。"
+            }
+          ]
+        },
+        {
+          "section_id": "9.4",
+          "title": "模板高级特性",
+          "scope": "介绍 C++11 模板系统的高级能力。",
+          "sections": [
+            {
+              "subsection_id": "9.4.1",
+              "title": "默认模板参数",
+              "scope": "介绍类型和非类型模板参数的默认值。"
+            },
+            {
+              "subsection_id": "9.4.2",
+              "title": "模板别名",
+              "scope": "介绍 C++11 using 定义模板别名。"
+            },
+            {
+              "subsection_id": "9.4.3",
+              "title": "变参模板",
+              "scope": "介绍 variadic templates 的声明和基本使用。"
+            },
+            {
+              "subsection_id": "9.4.4",
+              "title": "参数包展开",
+              "scope": "介绍 parameter pack 和 pack expansion。"
+            },
+            {
+              "subsection_id": "9.4.5",
+              "title": "递归变参模板",
+              "scope": "介绍通过递归实例化处理参数包。"
+            },
+            {
+              "subsection_id": "9.4.6",
+              "title": "完美转发与变参模板",
+              "scope": "介绍 std::forward 与参数包结合的泛型接口设计。"
+            },
+            {
+              "subsection_id": "9.4.7",
+              "title": "尾置返回类型",
+              "scope": "介绍 trailing return type 在模板中的应用。"
+            }
+          ]
+        },
+        {
+          "section_id": "9.5",
+          "title": "模板元编程",
+          "scope": "介绍利用模板实例化在编译期执行类型计算和逻辑选择。",
+          "sections": [
+            {
+              "subsection_id": "9.5.1",
+              "title": "编译期计算",
+              "scope": "介绍模板递归和编译期常量计算。"
+            },
+            {
+              "subsection_id": "9.5.2",
+              "title": "类型计算",
+              "scope": "介绍模板对类型进行组合和变换。"
+            },
+            {
+              "subsection_id": "9.5.3",
+              "title": "模板递归终止",
+              "scope": "介绍偏特化及递归模板的终止条件。"
+            },
+            {
+              "subsection_id": "9.5.4",
+              "title": "std::integral_constant",
+              "scope": "介绍以类型表达编译期常量的机制。"
+            },
+            {
+              "subsection_id": "9.5.5",
+              "title": "std::conditional",
+              "scope": "介绍编译期条件类型选择。"
+            },
+            {
+              "subsection_id": "9.5.6",
+              "title": "SFINAE",
+              "scope": "介绍 Substitution Failure Is Not An Error 及其在重载选择中的作用。"
+            },
+            {
+              "subsection_id": "9.5.7",
+              "title": "enable_if",
+              "scope": "介绍 std::enable_if 实现模板条件约束。"
+            }
+          ]
+        },
+        {
+          "section_id": "9.6",
+          "title": "模板名称查找与实例化规则",
+          "scope": "介绍模板编译过程中名称查找、依赖名称和实例化机制。",
+          "sections": [
+            {
+              "subsection_id": "9.6.1",
+              "title": "依赖名称与非依赖名称",
+              "scope": "介绍 dependent name 和 non-dependent name。"
+            },
+            {
+              "subsection_id": "9.6.2",
+              "title": "typename 关键字",
+              "scope": "介绍 typename 在依赖类型名称中的作用。"
+            },
+            {
+              "subsection_id": "9.6.3",
+              "title": "template 关键字",
+              "scope": "介绍依赖模板成员访问中的 template 消歧义语法。"
+            },
+            {
+              "subsection_id": "9.6.4",
+              "title": "ADL",
+              "scope": "介绍 Argument-Dependent Lookup 及其对泛型代码的影响。"
+            },
+            {
+              "subsection_id": "9.6.5",
+              "title": "两阶段名称查找",
+              "scope": "介绍模板定义阶段和实例化阶段的名称查找规则。"
+            },
+            {
+              "subsection_id": "9.6.6",
+              "title": "显式实例化",
+              "scope": "介绍显式实例化声明和定义。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "10",
+      "title": "C++11 标准库容器与迭代器",
+      "scope": "介绍 C++11 标准库容器、迭代器和容器适配器；不展开具体算法实现。",
+      "sections": [
+        {
+          "section_id": "10.1",
+          "title": "标准模板库 STL 概述",
+          "scope": "介绍 STL 的设计理念、组件划分和容器分类。",
+          "sections": [
+            {
+              "subsection_id": "10.1.1",
+              "title": "STL 的基本组成",
+              "scope": "介绍容器、迭代器、算法和函数对象。"
+            },
+            {
+              "subsection_id": "10.1.2",
+              "title": "序列容器",
+              "scope": "介绍按照元素顺序组织数据的容器。"
+            },
+            {
+              "subsection_id": "10.1.3",
+              "title": "关联容器",
+              "scope": "介绍基于键组织数据的有序关联容器。"
+            },
+            {
+              "subsection_id": "10.1.4",
+              "title": "无序关联容器",
+              "scope": "介绍基于哈希组织数据的无序关联容器。"
+            },
+            {
+              "subsection_id": "10.1.5",
+              "title": "容器适配器",
+              "scope": "介绍 stack、queue 和 priority_queue。"
+            }
+          ]
+        },
+        {
+          "section_id": "10.2",
+          "title": "序列容器",
+          "scope": "系统介绍 C++11 的序列容器及其复杂度和失效规则。",
+          "sections": [
+            {
+              "subsection_id": "10.2.1",
+              "title": "std::array",
+              "scope": "介绍固定大小数组容器及其与内置数组的区别。"
+            },
+            {
+              "subsection_id": "10.2.2",
+              "title": "std::vector",
+              "scope": "介绍动态数组、容量管理、扩容及迭代器失效。"
+            },
+            {
+              "subsection_id": "10.2.3",
+              "title": "std::deque",
+              "scope": "介绍双端队列及其存储和访问特点。"
+            },
+            {
+              "subsection_id": "10.2.4",
+              "title": "std::list",
+              "scope": "介绍双向链表及插入、删除的特点。"
+            },
+            {
+              "subsection_id": "10.2.5",
+              "title": "std::forward_list",
+              "scope": "介绍 C++11 单向链表及其接口特点。"
+            },
+            {
+              "subsection_id": "10.2.6",
+              "title": "序列容器比较",
+              "scope": "比较不同序列容器的复杂度、内存布局和适用场景。"
+            }
+          ]
+        },
+        {
+          "section_id": "10.3",
+          "title": "有序关联容器",
+          "scope": "介绍基于排序关系组织元素的关联容器。",
+          "sections": [
+            {
+              "subsection_id": "10.3.1",
+              "title": "std::set",
+              "scope": "介绍唯一键集合及其排序规则。"
+            },
+            {
+              "subsection_id": "10.3.2",
+              "title": "std::multiset",
+              "scope": "介绍允许重复键的有序集合。"
+            },
+            {
+              "subsection_id": "10.3.3",
+              "title": "std::map",
+              "scope": "介绍键值映射、元素访问及插入操作。"
+            },
+            {
+              "subsection_id": "10.3.4",
+              "title": "std::multimap",
+              "scope": "介绍允许重复键的映射容器。"
+            },
+            {
+              "subsection_id": "10.3.5",
+              "title": "比较函数与排序规则",
+              "scope": "介绍 Compare 模板参数及严格弱序关系。"
+            }
+          ]
+        },
+        {
+          "section_id": "10.4",
+          "title": "无序关联容器",
+          "scope": "介绍 C++11 基于哈希表的容器。",
+          "sections": [
+            {
+              "subsection_id": "10.4.1",
+              "title": "std::unordered_set",
+              "scope": "介绍无序唯一键集合。"
+            },
+            {
+              "subsection_id": "10.4.2",
+              "title": "std::unordered_multiset",
+              "scope": "介绍无序重复键集合。"
+            },
+            {
+              "subsection_id": "10.4.3",
+              "title": "std::unordered_map",
+              "scope": "介绍无序键值映射。"
+            },
+            {
+              "subsection_id": "10.4.4",
+              "title": "std::unordered_multimap",
+              "scope": "介绍无序重复键映射。"
+            },
+            {
+              "subsection_id": "10.4.5",
+              "title": "哈希函数",
+              "scope": "介绍 hash 函数及自定义哈希策略。"
+            },
+            {
+              "subsection_id": "10.4.6",
+              "title": "冲突处理与负载因子",
+              "scope": "介绍哈希冲突、bucket 和 load factor。"
+            },
+            {
+              "subsection_id": "10.4.7",
+              "title": "哈希容器扩容",
+              "scope": "介绍 rehash、reserve 及其性能影响。"
+            }
+          ]
+        },
+        {
+          "section_id": "10.5",
+          "title": "容器适配器",
+          "scope": "介绍基于底层序列容器封装的受限接口。",
+          "sections": [
+            {
+              "subsection_id": "10.5.1",
+              "title": "std::stack",
+              "scope": "介绍后进先出结构及其基本操作。"
+            },
+            {
+              "subsection_id": "10.5.2",
+              "title": "std::queue",
+              "scope": "介绍先进先出结构及其基本操作。"
+            },
+            {
+              "subsection_id": "10.5.3",
+              "title": "std::priority_queue",
+              "scope": "介绍优先队列及其排序规则。"
+            },
+            {
+              "subsection_id": "10.5.4",
+              "title": "底层容器与适配器",
+              "scope": "介绍适配器对底层容器接口的依赖关系。"
+            }
+          ]
+        },
+        {
+          "section_id": "10.6",
+          "title": "迭代器",
+          "scope": "介绍 STL 迭代器类别、操作及容器适配关系。",
+          "sections": [
+            {
+              "subsection_id": "10.6.1",
+              "title": "迭代器基础",
+              "scope": "介绍 begin、end、解引用和递增操作。"
+            },
+            {
+              "subsection_id": "10.6.2",
+              "title": "Input Iterator",
+              "scope": "介绍输入迭代器的读取能力和使用限制。"
+            },
+            {
+              "subsection_id": "10.6.3",
+              "title": "Output Iterator",
+              "scope": "介绍输出迭代器的写入能力。"
+            },
+            {
+              "subsection_id": "10.6.4",
+              "title": "Forward Iterator",
+              "scope": "介绍前向迭代器的多次遍历能力。"
+            },
+            {
+              "subsection_id": "10.6.5",
+              "title": "Bidirectional Iterator",
+              "scope": "介绍双向迭代器的前后移动能力。"
+            },
+            {
+              "subsection_id": "10.6.6",
+              "title": "Random Access Iterator",
+              "scope": "介绍随机访问迭代器及常数时间跳转。"
+            },
+            {
+              "subsection_id": "10.6.7",
+              "title": "Reverse Iterator",
+              "scope": "介绍反向迭代器及 rbegin、rend。"
+            },
+            {
+              "subsection_id": "10.6.8",
+              "title": "Iterator Traits",
+              "scope": "介绍 iterator_traits 及迭代器类型信息。"
+            },
+            {
+              "subsection_id": "10.6.9",
+              "title": "迭代器失效",
+              "scope": "介绍容器修改对迭代器、指针和引用有效性的影响。"
+            }
+          ]
+        },
+        {
+          "section_id": "10.7",
+          "title": "容器内存管理与复杂度",
+          "scope": "介绍容器的内存管理、元素存储及操作复杂度。",
+          "sections": [
+            {
+              "subsection_id": "10.7.1",
+              "title": "容器容量与大小",
+              "scope": "介绍 size、capacity 和 max_size 的区别。"
+            },
+            {
+              "subsection_id": "10.7.2",
+              "title": "容器扩容机制",
+              "scope": "介绍动态容器扩容及其性能代价。"
+            },
+            {
+              "subsection_id": "10.7.3",
+              "title": "容器元素生命周期",
+              "scope": "介绍元素构造、移动、复制和销毁。"
+            },
+            {
+              "subsection_id": "10.7.4",
+              "title": "容器复杂度",
+              "scope": "比较主要容器操作的时间复杂度。"
+            },
+            {
+              "subsection_id": "10.7.5",
+              "title": "Allocator",
+              "scope": "介绍标准分配器及容器内存分配接口。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "11",
+      "title": "标准库算法与函数式工具",
+      "scope": "介绍标准算法、迭代器操作、函数对象、Lambda 和函数包装器；不展开具体容器内部实现。",
+      "sections": [
+        {
+          "section_id": "11.1",
+          "title": "标准算法概述",
+          "scope": "介绍 algorithm 头文件和 STL 算法设计模式。",
+          "sections": [
+            {
+              "subsection_id": "11.1.1",
+              "title": "算法与容器分离",
+              "scope": "介绍 STL 算法通过迭代器操作容器的设计。"
+            },
+            {
+              "subsection_id": "11.1.2",
+              "title": "算法参数",
+              "scope": "介绍范围参数、谓词参数和输出迭代器。"
+            },
+            {
+              "subsection_id": "11.1.3",
+              "title": "算法复杂度",
+              "scope": "介绍常见算法的时间复杂度和操作次数。"
+            }
+          ]
+        },
+        {
+          "section_id": "11.2",
+          "title": "非修改序列算法",
+          "scope": "介绍不直接修改输入序列的算法。",
+          "sections": [
+            {
+              "subsection_id": "11.2.1",
+              "title": "find 与 find_if",
+              "scope": "介绍元素查找和谓词查找。"
+            },
+            {
+              "subsection_id": "11.2.2",
+              "title": "count 与 count_if",
+              "scope": "介绍元素计数和条件计数。"
+            },
+            {
+              "subsection_id": "11.2.3",
+              "title": "all_of、any_of 与 none_of",
+              "scope": "介绍 C++11 全部满足、任意满足和全部不满足的判断。"
+            },
+            {
+              "subsection_id": "11.2.4",
+              "title": "for_each",
+              "scope": "介绍对序列元素执行操作。"
+            },
+            {
+              "subsection_id": "11.2.5",
+              "title": "equal 与 mismatch",
+              "scope": "介绍序列比较和不匹配位置查找。"
+            },
+            {
+              "subsection_id": "11.2.6",
+              "title": "search 与 find_end",
+              "scope": "介绍子序列搜索。"
+            }
+          ]
+        },
+        {
+          "section_id": "11.3",
+          "title": "修改序列算法",
+          "scope": "介绍复制、变换、替换、删除和重排算法。",
+          "sections": [
+            {
+              "subsection_id": "11.3.1",
+              "title": "copy 与 copy_if",
+              "scope": "介绍序列复制及条件复制。"
+            },
+            {
+              "subsection_id": "11.3.2",
+              "title": "move 与 move_backward",
+              "scope": "介绍算法层面的元素移动操作。"
+            },
+            {
+              "subsection_id": "11.3.3",
+              "title": "transform",
+              "scope": "介绍一元和二元变换算法。"
+            },
+            {
+              "subsection_id": "11.3.4",
+              "title": "replace 与 replace_if",
+              "scope": "介绍元素替换。"
+            },
+            {
+              "subsection_id": "11.3.5",
+              "title": "remove 与 remove_if",
+              "scope": "介绍基于逻辑覆盖的删除机制及 erase-remove idiom。"
+            },
+            {
+              "subsection_id": "11.3.6",
+              "title": "unique",
+              "scope": "介绍相邻重复元素消除。"
+            },
+            {
+              "subsection_id": "11.3.7",
+              "title": "reverse 与 rotate",
+              "scope": "介绍序列反转和循环旋转。"
+            },
+            {
+              "subsection_id": "11.3.8",
+              "title": "shuffle",
+              "scope": "介绍 C++11 随机重排算法及随机数引擎。"
+            }
+          ]
+        },
+        {
+          "section_id": "11.4",
+          "title": "排序与有序序列算法",
+          "scope": "介绍排序、部分排序和二分查找。",
+          "sections": [
+            {
+              "subsection_id": "11.4.1",
+              "title": "sort",
+              "scope": "介绍快速排序接口、比较器和复杂度要求。"
+            },
+            {
+              "subsection_id": "11.4.2",
+              "title": "stable_sort",
+              "scope": "介绍稳定排序及其与 sort 的区别。"
+            },
+            {
+              "subsection_id": "11.4.3",
+              "title": "partial_sort",
+              "scope": "介绍部分排序及 Top-N 场景。"
+            },
+            {
+              "subsection_id": "11.4.4",
+              "title": "nth_element",
+              "scope": "介绍按指定位置进行部分排序。"
+            },
+            {
+              "subsection_id": "11.4.5",
+              "title": "binary_search",
+              "scope": "介绍二分查找及有序范围要求。"
+            },
+            {
+              "subsection_id": "11.4.6",
+              "title": "lower_bound 与 upper_bound",
+              "scope": "介绍有序序列中的边界查找。"
+            },
+            {
+              "subsection_id": "11.4.7",
+              "title": "equal_range",
+              "scope": "介绍等价元素范围查询。"
+            },
+            {
+              "subsection_id": "11.4.8",
+              "title": "merge 与 inplace_merge",
+              "scope": "介绍有序序列合并。"
+            }
+          ]
+        },
+        {
+          "section_id": "11.5",
+          "title": "数值算法",
+          "scope": "介绍 numeric 头文件中的数值计算算法。",
+          "sections": [
+            {
+              "subsection_id": "11.5.1",
+              "title": "accumulate",
+              "scope": "介绍累积计算及初始值类型对结果的影响。"
+            },
+            {
+              "subsection_id": "11.5.2",
+              "title": "inner_product",
+              "scope": "介绍内积及自定义二元运算。"
+            },
+            {
+              "subsection_id": "11.5.3",
+              "title": "partial_sum",
+              "scope": "介绍部分和计算。"
+            },
+            {
+              "subsection_id": "11.5.4",
+              "title": "adjacent_difference",
+              "scope": "介绍相邻元素差值计算。"
+            },
+            {
+              "subsection_id": "11.5.5",
+              "title": "iota",
+              "scope": "介绍连续递增值填充。"
+            }
+          ]
+        },
+        {
+          "section_id": "11.6",
+          "title": "函数对象与函数适配",
+          "scope": "介绍函数对象、标准函数对象及函数包装工具。",
+          "sections": [
+            {
+              "subsection_id": "11.6.1",
+              "title": "函数对象",
+              "scope": "介绍重载 operator() 的类及其用途。"
+            },
+            {
+              "subsection_id": "11.6.2",
+              "title": "标准函数对象",
+              "scope": "介绍 plus、less、greater 等标准函数对象。"
+            },
+            {
+              "subsection_id": "11.6.3",
+              "title": "std::function",
+              "scope": "介绍可调用对象包装器及其类型擦除机制。"
+            },
+            {
+              "subsection_id": "11.6.4",
+              "title": "std::bind",
+              "scope": "介绍函数参数绑定及占位符。"
+            },
+            {
+              "subsection_id": "11.6.5",
+              "title": "std::ref 与 std::cref",
+              "scope": "介绍引用包装器及其在值传递接口中的作用。"
+            },
+            {
+              "subsection_id": "11.6.6",
+              "title": "可调用对象",
+              "scope": "介绍函数指针、成员函数指针、Lambda 和函数对象的统一调用概念。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "12",
+      "title": "C++11 标准库实用组件",
+      "scope": "介绍 C++11 标准库中常用的字符串、元组、时间、随机数、正则表达式、数值和输入输出组件。",
+      "sections": [
+        {
+          "section_id": "12.1",
+          "title": "字符串与字符处理",
+          "scope": "介绍标准字符串类和字符处理工具。",
+          "sections": [
+            {
+              "subsection_id": "12.1.1",
+              "title": "std::string",
+              "scope": "介绍动态字符串的创建、访问、修改和比较。"
+            },
+            {
+              "subsection_id": "12.1.2",
+              "title": "字符串查找",
+              "scope": "介绍 find、rfind、find_first_of 和相关接口。"
+            },
+            {
+              "subsection_id": "12.1.3",
+              "title": "字符串截取与拼接",
+              "scope": "介绍 substr、append、insert 和 erase。"
+            },
+            {
+              "subsection_id": "12.1.4",
+              "title": "字符串与数值转换",
+              "scope": "介绍 stoi、stol、stoll、stof、stod 和 to_string。"
+            },
+            {
+              "subsection_id": "12.1.5",
+              "title": "字符分类与转换",
+              "scope": "介绍 cctype 中的字符分类和转换函数。"
+            },
+            {
+              "subsection_id": "12.1.6",
+              "title": "Unicode 与字符编码基础",
+              "scope": "介绍 char、宽字符、UTF-8 和 Unicode 编码概念；不展开完整国际化处理。"
+            }
+          ]
+        },
+        {
+          "section_id": "12.2",
+          "title": "元组与类型组合",
+          "scope": "介绍 pair、tuple 及其类型访问机制。",
+          "sections": [
+            {
+              "subsection_id": "12.2.1",
+              "title": "std::pair",
+              "scope": "介绍二元组及键值组合。"
+            },
+            {
+              "subsection_id": "12.2.2",
+              "title": "std::tuple",
+              "scope": "介绍异构多元素类型组合。"
+            },
+            {
+              "subsection_id": "12.2.3",
+              "title": "std::get",
+              "scope": "介绍通过索引或类型访问 tuple 元素。"
+            },
+            {
+              "subsection_id": "12.2.4",
+              "title": "std::tie",
+              "scope": "介绍 tuple 解包及多变量赋值。"
+            },
+            {
+              "subsection_id": "12.2.5",
+              "title": "std::tuple_size 与 tuple_element",
+              "scope": "介绍 tuple 的编译期结构信息。"
+            },
+            {
+              "subsection_id": "12.2.6",
+              "title": "std::make_tuple",
+              "scope": "介绍 tuple 对象构造和类型推导。"
+            }
+          ]
+        },
+        {
+          "section_id": "12.3",
+          "title": "时间与日期",
+          "scope": "介绍 C++11 chrono 时间库。",
+          "sections": [
+            {
+              "subsection_id": "12.3.1",
+              "title": "std::chrono 概述",
+              "scope": "介绍 duration、time_point 和 clock 三个核心概念。"
+            },
+            {
+              "subsection_id": "12.3.2",
+              "title": "duration",
+              "scope": "介绍时间间隔及时间单位转换。"
+            },
+            {
+              "subsection_id": "12.3.3",
+              "title": "time_point",
+              "scope": "介绍时间点及其与 clock 的关系。"
+            },
+            {
+              "subsection_id": "12.3.4",
+              "title": "system_clock",
+              "scope": "介绍系统时钟及日历时间。"
+            },
+            {
+              "subsection_id": "12.3.5",
+              "title": "steady_clock",
+              "scope": "介绍单调时钟及性能测量用途。"
+            },
+            {
+              "subsection_id": "12.3.6",
+              "title": "high_resolution_clock",
+              "scope": "介绍高分辨率时钟及其实现相关特征。"
+            },
+            {
+              "subsection_id": "12.3.7",
+              "title": "时间计算与转换",
+              "scope": "介绍 duration 运算、时间点运算及时间间隔测量。"
+            }
+          ]
+        },
+        {
+          "section_id": "12.4",
+          "title": "随机数库",
+          "scope": "介绍 C++11 random 头文件及随机数生成模型。",
+          "sections": [
+            {
+              "subsection_id": "12.4.1",
+              "title": "随机数库设计模型",
+              "scope": "介绍随机数引擎与随机数分布的分离设计。"
+            },
+            {
+              "subsection_id": "12.4.2",
+              "title": "随机数引擎",
+              "scope": "介绍 mt19937 和其他标准随机数引擎。"
+            },
+            {
+              "subsection_id": "12.4.3",
+              "title": "随机数种子",
+              "scope": "介绍 seed、seed_seq 和随机状态初始化。"
+            },
+            {
+              "subsection_id": "12.4.4",
+              "title": "随机数分布",
+              "scope": "介绍 uniform_int_distribution、uniform_real_distribution 和常见概率分布。"
+            },
+            {
+              "subsection_id": "12.4.5",
+              "title": "随机数应用",
+              "scope": "介绍模拟、抽样和随机测试场景。"
+            }
+          ]
+        },
+        {
+          "section_id": "12.5",
+          "title": "正则表达式",
+          "scope": "介绍 C++11 regex 标准库及正则匹配操作。",
+          "sections": [
+            {
+              "subsection_id": "12.5.1",
+              "title": "std::regex",
+              "scope": "介绍正则表达式对象及语法选项。"
+            },
+            {
+              "subsection_id": "12.5.2",
+              "title": "std::regex_match",
+              "scope": "介绍完整字符串匹配。"
+            },
+            {
+              "subsection_id": "12.5.3",
+              "title": "std::regex_search",
+              "scope": "介绍子串搜索和匹配结果。"
+            },
+            {
+              "subsection_id": "12.5.4",
+              "title": "std::regex_replace",
+              "scope": "介绍正则匹配替换。"
+            },
+            {
+              "subsection_id": "12.5.5",
+              "title": "std::smatch 与匹配结果",
+              "scope": "介绍子匹配、捕获组和匹配迭代器。"
+            },
+            {
+              "subsection_id": "12.5.6",
+              "title": "正则表达式异常",
+              "scope": "介绍 regex_error 及非法正则表达式处理。"
+            }
+          ]
+        },
+        {
+          "section_id": "12.6",
+          "title": "数值与数学工具",
+          "scope": "介绍数值极限、数学函数和复数组件。",
+          "sections": [
+            {
+              "subsection_id": "12.6.1",
+              "title": "numeric_limits",
+              "scope": "介绍类型数值范围、精度和特殊数值属性。"
+            },
+            {
+              "subsection_id": "12.6.2",
+              "title": "数学函数",
+              "scope": "介绍 cmath 中的常用数学函数。"
+            },
+            {
+              "subsection_id": "12.6.3",
+              "title": "无穷大与 NaN",
+              "scope": "介绍 infinity、NaN、isinf、isnan 和 isfinite。"
+            },
+            {
+              "subsection_id": "12.6.4",
+              "title": "std::complex",
+              "scope": "介绍复数模板类、算术运算及复数数学函数。"
+            },
+            {
+              "subsection_id": "12.6.5",
+              "title": "std::valarray",
+              "scope": "介绍数值数组及其批量运算能力。"
+            }
+          ]
+        },
+        {
+          "section_id": "12.7",
+          "title": "输入输出与文件系统基础",
+          "scope": "介绍 C++11 iostream 和文件流；不引入 C++17 filesystem。",
+          "sections": [
+            {
+              "subsection_id": "12.7.1",
+              "title": "iostream 基础",
+              "scope": "介绍标准输入、标准输出和标准错误流。"
+            },
+            {
+              "subsection_id": "12.7.2",
+              "title": "格式化输出",
+              "scope": "介绍流格式标志、精度、宽度和填充字符。"
+            },
+            {
+              "subsection_id": "12.7.3",
+              "title": "字符串流",
+              "scope": "介绍 stringstream、istringstream 和 ostringstream。"
+            },
+            {
+              "subsection_id": "12.7.4",
+              "title": "文件输入输出",
+              "scope": "介绍 ifstream、ofstream 和 fstream。"
+            },
+            {
+              "subsection_id": "12.7.5",
+              "title": "文件流状态",
+              "scope": "介绍 eof、fail、bad、good 和流状态管理。"
+            },
+            {
+              "subsection_id": "12.7.6",
+              "title": "文件路径与文件操作",
+              "scope": "介绍 C++11 标准库文件流支持的路径及文件操作；不覆盖跨平台 filesystem API。"
+            }
+          ]
+        },
+        {
+          "section_id": "12.8",
+          "title": "其他实用标准库组件",
+          "scope": "介绍 C++11 中其他重要的基础工具和实用组件。",
+          "sections": [
+            {
+              "subsection_id": "12.8.1",
+              "title": "std::initializer_list",
+              "scope": "介绍初始化列表对象及其在容器和构造函数中的应用。"
+            },
+            {
+              "subsection_id": "12.8.2",
+              "title": "std::bitset",
+              "scope": "介绍固定长度位集合及位操作。"
+            },
+            {
+              "subsection_id": "12.8.3",
+              "title": "std::ratio",
+              "scope": "介绍编译期有理数表示及 chrono 中的应用。"
+            },
+            {
+              "subsection_id": "12.8.4",
+              "title": "std::type_index",
+              "scope": "介绍运行时类型索引及其作为关联容器键的用途。"
+            },
+            {
+              "subsection_id": "12.8.5",
+              "title": "std::utility",
+              "scope": "介绍 move、forward、swap、pair 和其他常用工具。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "13",
+      "title": "智能指针与现代资源管理",
+      "scope": "介绍 C++11 智能指针、所有权模型、引用计数和自定义删除器；不覆盖 C++14 make_unique。",
+      "sections": [
+        {
+          "section_id": "13.1",
+          "title": "智能指针概述",
+          "scope": "介绍智能指针设计目的及其与裸指针的区别。",
+          "sections": [
+            {
+              "subsection_id": "13.1.1",
+              "title": "裸指针管理问题",
+              "scope": "介绍手动内存管理的风险及常见错误。"
+            },
+            {
+              "subsection_id": "13.1.2",
+              "title": "智能指针设计思想",
+              "scope": "介绍通过对象生命周期自动管理动态资源。"
+            },
+            {
+              "subsection_id": "13.1.3",
+              "title": "所有权模型",
+              "scope": "介绍独占所有权、共享所有权和弱引用关系。"
+            },
+            {
+              "subsection_id": "13.1.4",
+              "title": "智能指针与 RAII",
+              "scope": "介绍智能指针如何实现 RAII 资源管理。"
+            }
+          ]
+        },
+        {
+          "section_id": "13.2",
+          "title": "std::unique_ptr",
+          "scope": "介绍独占所有权智能指针。",
+          "sections": [
+            {
+              "subsection_id": "13.2.1",
+              "title": "unique_ptr 基础",
+              "scope": "介绍 unique_ptr 创建、访问和释放。"
+            },
+            {
+              "subsection_id": "13.2.2",
+              "title": "独占所有权",
+              "scope": "介绍 unique_ptr 不可复制的语义。"
+            },
+            {
+              "subsection_id": "13.2.3",
+              "title": "所有权转移",
+              "scope": "介绍通过 std::move 转移 unique_ptr 所有权。"
+            },
+            {
+              "subsection_id": "13.2.4",
+              "title": "release 与 reset",
+              "scope": "介绍释放所有权和重置托管对象。"
+            },
+            {
+              "subsection_id": "13.2.5",
+              "title": "自定义删除器",
+              "scope": "介绍 unique_ptr 自定义资源销毁策略。"
+            },
+            {
+              "subsection_id": "13.2.6",
+              "title": "unique_ptr 数组",
+              "scope": "介绍 unique_ptr 对动态数组的管理。"
+            },
+            {
+              "subsection_id": "13.2.7",
+              "title": "unique_ptr 与容器",
+              "scope": "介绍将独占所有权对象存储于标准容器。"
+            }
+          ]
+        },
+        {
+          "section_id": "13.3",
+          "title": "std::shared_ptr",
+          "scope": "介绍共享所有权及引用计数管理。",
+          "sections": [
+            {
+              "subsection_id": "13.3.1",
+              "title": "shared_ptr 基础",
+              "scope": "介绍 shared_ptr 的创建、访问和复制。"
+            },
+            {
+              "subsection_id": "13.3.2",
+              "title": "引用计数",
+              "scope": "介绍 use_count 和共享所有权的生命周期。"
+            },
+            {
+              "subsection_id": "13.3.3",
+              "title": "控制块",
+              "scope": "介绍 shared_ptr 控制块及其主要组成。"
+            },
+            {
+              "subsection_id": "13.3.4",
+              "title": "make_shared",
+              "scope": "介绍 C++11 make_shared 的构造方式和分配优势。"
+            },
+            {
+              "subsection_id": "13.3.5",
+              "title": "自定义删除器",
+              "scope": "介绍 shared_ptr 的删除器及资源管理扩展。"
+            },
+            {
+              "subsection_id": "13.3.6",
+              "title": "别名构造函数",
+              "scope": "介绍 shared_ptr aliasing constructor 的语义。"
+            },
+            {
+              "subsection_id": "13.3.7",
+              "title": "shared_ptr 与线程安全",
+              "scope": "区分不同 shared_ptr 实例的控制块操作安全性与被管理对象本身的线程安全性。"
+            }
+          ]
+        },
+        {
+          "section_id": "13.4",
+          "title": "std::weak_ptr",
+          "scope": "介绍不参与共享所有权计数的弱引用。",
+          "sections": [
+            {
+              "subsection_id": "13.4.1",
+              "title": "weak_ptr 基础",
+              "scope": "介绍 weak_ptr 的创建和基本用途。"
+            },
+            {
+              "subsection_id": "13.4.2",
+              "title": "lock 与 expired",
+              "scope": "介绍弱引用有效性检查及安全获取 shared_ptr。"
+            },
+            {
+              "subsection_id": "13.4.3",
+              "title": "循环引用",
+              "scope": "介绍 shared_ptr 循环引用导致的资源无法释放问题。"
+            },
+            {
+              "subsection_id": "13.4.4",
+              "title": "weak_ptr 解决循环引用",
+              "scope": "介绍在对象关系中使用 weak_ptr 打破循环所有权。"
+            }
+          ]
+        },
+        {
+          "section_id": "13.5",
+          "title": "智能指针设计实践",
+          "scope": "介绍智能指针的选型、所有权设计和常见错误。",
+          "sections": [
+            {
+              "subsection_id": "13.5.1",
+              "title": "unique_ptr 与 shared_ptr 比较",
+              "scope": "比较两种智能指针的所有权语义和性能开销。"
+            },
+            {
+              "subsection_id": "13.5.2",
+              "title": "裸指针与智能指针接口",
+              "scope": "介绍借用指针与所有权指针的接口设计。"
+            },
+            {
+              "subsection_id": "13.5.3",
+              "title": "this 与 shared_ptr",
+              "scope": "介绍 enable_shared_from_this 和 shared_from_this 的正确使用。"
+            },
+            {
+              "subsection_id": "13.5.4",
+              "title": "智能指针常见陷阱",
+              "scope": "分析重复接管裸指针、循环引用和生命周期错误。"
+            },
+            {
+              "subsection_id": "13.5.5",
+              "title": "智能指针与性能",
+              "scope": "介绍引用计数、控制块分配和所有权管理的成本。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "14",
+      "title": "C++11 并发编程与内存模型",
+      "scope": "系统介绍 C++11 多线程、同步原语、原子操作、内存模型及异步任务；是现代 C++ 系统编程的核心章节。",
+      "sections": [
+        {
+          "section_id": "14.1",
+          "title": "并发编程基础",
+          "scope": "介绍并发、并行、线程及多核程序执行模型。",
+          "sections": [
+            {
+              "subsection_id": "14.1.1",
+              "title": "Concurrency 与 Parallelism",
+              "scope": "区分并发与并行的概念及应用场景。"
+            },
+            {
+              "subsection_id": "14.1.2",
+              "title": "进程与线程",
+              "scope": "介绍进程、线程和操作系统调度的基本概念。"
+            },
+            {
+              "subsection_id": "14.1.3",
+              "title": "共享内存与线程通信",
+              "scope": "介绍线程之间通过共享对象交换数据的方式。"
+            },
+            {
+              "subsection_id": "14.1.4",
+              "title": "数据竞争",
+              "scope": "介绍 data race 的定义及其未定义行为后果。"
+            },
+            {
+              "subsection_id": "14.1.5",
+              "title": "线程安全",
+              "scope": "介绍线程安全、可重入性及同步保护。"
+            }
+          ]
+        },
+        {
+          "section_id": "14.2",
+          "title": "std::thread",
+          "scope": "介绍 C++11 标准线程创建、执行和生命周期管理。",
+          "sections": [
+            {
+              "subsection_id": "14.2.1",
+              "title": "线程创建",
+              "scope": "介绍 std::thread 构造及线程启动。"
+            },
+            {
+              "subsection_id": "14.2.2",
+              "title": "线程函数与参数传递",
+              "scope": "介绍普通函数、函数对象和 Lambda 作为线程入口。"
+            },
+            {
+              "subsection_id": "14.2.3",
+              "title": "join",
+              "scope": "介绍等待线程执行结束。"
+            },
+            {
+              "subsection_id": "14.2.4",
+              "title": "detach",
+              "scope": "介绍分离线程及其生命周期风险。"
+            },
+            {
+              "subsection_id": "14.2.5",
+              "title": "joinable",
+              "scope": "介绍线程对象是否关联执行线程的判断。"
+            },
+            {
+              "subsection_id": "14.2.6",
+              "title": "线程移动语义",
+              "scope": "介绍 std::thread 的不可复制和可移动特性。"
+            },
+            {
+              "subsection_id": "14.2.7",
+              "title": "线程局部存储",
+              "scope": "介绍 thread_local 在线程隔离数据中的应用。"
+            },
+            {
+              "subsection_id": "14.2.8",
+              "title": "线程硬件并发能力",
+              "scope": "介绍 hardware_concurrency 及其实现相关限制。"
+            }
+          ]
+        },
+        {
+          "section_id": "14.3",
+          "title": "互斥锁与同步",
+          "scope": "介绍 C++11 mutex 系列同步原语及其使用方式。",
+          "sections": [
+            {
+              "subsection_id": "14.3.1",
+              "title": "std::mutex",
+              "scope": "介绍基本互斥锁及 lock、unlock 操作。"
+            },
+            {
+              "subsection_id": "14.3.2",
+              "title": "std::recursive_mutex",
+              "scope": "介绍递归互斥锁及其适用限制。"
+            },
+            {
+              "subsection_id": "14.3.3",
+              "title": "std::timed_mutex",
+              "scope": "介绍支持超时获取的互斥锁。"
+            },
+            {
+              "subsection_id": "14.3.4",
+              "title": "std::recursive_timed_mutex",
+              "scope": "介绍可递归且支持超时的互斥锁。"
+            },
+            {
+              "subsection_id": "14.3.5",
+              "title": "std::lock_guard",
+              "scope": "介绍基于 RAII 的互斥锁自动管理。"
+            },
+            {
+              "subsection_id": "14.3.6",
+              "title": "std::unique_lock",
+              "scope": "介绍延迟加锁、手动解锁、移动和锁所有权管理。"
+            },
+            {
+              "subsection_id": "14.3.7",
+              "title": "std::lock 与 std::try_lock",
+              "scope": "介绍多互斥锁同时获取及死锁避免。"
+            },
+            {
+              "subsection_id": "14.3.8",
+              "title": "死锁",
+              "scope": "介绍 deadlock 的产生条件及锁顺序控制。"
+            }
+          ]
+        },
+        {
+          "section_id": "14.4",
+          "title": "条件变量",
+          "scope": "介绍线程等待、通知及生产者消费者同步模式。",
+          "sections": [
+            {
+              "subsection_id": "14.4.1",
+              "title": "std::condition_variable",
+              "scope": "介绍条件变量的基本概念及使用接口。"
+            },
+            {
+              "subsection_id": "14.4.2",
+              "title": "wait",
+              "scope": "介绍条件变量等待及锁的释放和重新获取。"
+            },
+            {
+              "subsection_id": "14.4.3",
+              "title": "notify_one 与 notify_all",
+              "scope": "介绍线程通知及唤醒策略。"
+            },
+            {
+              "subsection_id": "14.4.4",
+              "title": "虚假唤醒",
+              "scope": "介绍 spurious wakeup 及谓词等待的重要性。"
+            },
+            {
+              "subsection_id": "14.4.5",
+              "title": "生产者消费者模型",
+              "scope": "通过条件变量和互斥锁实现线程间任务交接。"
+            },
+            {
+              "subsection_id": "14.4.6",
+              "title": "std::condition_variable_any",
+              "scope": "介绍支持通用锁类型的条件变量。"
+            }
+          ]
+        },
+        {
+          "section_id": "14.5",
+          "title": "原子操作",
+          "scope": "介绍 C++11 atomic 类型及原子操作的基本语义。",
+          "sections": [
+            {
+              "subsection_id": "14.5.1",
+              "title": "原子操作基础",
+              "scope": "介绍 atomicity 和原子操作的意义。"
+            },
+            {
+              "subsection_id": "14.5.2",
+              "title": "std::atomic",
+              "scope": "介绍原子类型模板及其基本操作。"
+            },
+            {
+              "subsection_id": "14.5.3",
+              "title": "原子加载与存储",
+              "scope": "介绍 load、store 和 exchange。"
+            },
+            {
+              "subsection_id": "14.5.4",
+              "title": "compare_exchange",
+              "scope": "介绍 compare_exchange_weak 和 compare_exchange_strong。"
+            },
+            {
+              "subsection_id": "14.5.5",
+              "title": "fetch_add 与 fetch_sub",
+              "scope": "介绍原子读改写操作及其应用。"
+            },
+            {
+              "subsection_id": "14.5.6",
+              "title": "原子标志",
+              "scope": "介绍 std::atomic_flag 及其在自旋锁中的应用。"
+            },
+            {
+              "subsection_id": "14.5.7",
+              "title": "原子操作与无锁",
+              "scope": "区分原子操作、lock-free、wait-free 和 obstruction-free。"
+            },
+            {
+              "subsection_id": "14.5.8",
+              "title": "is_lock_free",
+              "scope": "介绍原子类型的无锁能力查询及平台依赖性。"
+            }
+          ]
+        },
+        {
+          "section_id": "14.6",
+          "title": "C++11 内存模型",
+          "scope": "深入介绍 C++11 抽象机的内存模型、可见性、顺序关系和内存序。",
+          "sections": [
+            {
+              "subsection_id": "14.6.1",
+              "title": "内存模型概述",
+              "scope": "介绍 C++ 抽象机、线程间内存交互和内存模型设计目标。"
+            },
+            {
+              "subsection_id": "14.6.2",
+              "title": "Sequenced-before",
+              "scope": "介绍单线程内表达式和求值操作的先后关系。"
+            },
+            {
+              "subsection_id": "14.6.3",
+              "title": "Synchronizes-with",
+              "scope": "介绍跨线程同步关系的建立方式。"
+            },
+            {
+              "subsection_id": "14.6.4",
+              "title": "Happens-before",
+              "scope": "介绍 happens-before 关系及其传递性。"
+            },
+            {
+              "subsection_id": "14.6.5",
+              "title": "Modification Order",
+              "scope": "介绍单个原子对象修改顺序的规则。"
+            },
+            {
+              "subsection_id": "14.6.6",
+              "title": "Memory Order",
+              "scope": "介绍 C++11 六种内存序的定义及使用。"
+            },
+            {
+              "subsection_id": "14.6.7",
+              "title": "memory_order_relaxed",
+              "scope": "介绍 relaxed 原子操作及其不提供同步关系的特征。"
+            },
+            {
+              "subsection_id": "14.6.8",
+              "title": "memory_order_consume",
+              "scope": "介绍 consume 的依赖顺序语义及其实际使用限制。"
+            },
+            {
+              "subsection_id": "14.6.9",
+              "title": "memory_order_acquire",
+              "scope": "介绍 acquire 操作及其与 release 的同步关系。"
+            },
+            {
+              "subsection_id": "14.6.10",
+              "title": "memory_order_release",
+              "scope": "介绍 release 操作及发布数据的机制。"
+            },
+            {
+              "subsection_id": "14.6.11",
+              "title": "memory_order_acq_rel",
+              "scope": "介绍 acquire-release 读改写操作。"
+            },
+            {
+              "subsection_id": "14.6.12",
+              "title": "memory_order_seq_cst",
+              "scope": "介绍顺序一致性及全局顺序约束。"
+            },
+            {
+              "subsection_id": "14.6.13",
+              "title": "Release-Acquire 同步模式",
+              "scope": "通过跨线程发布和获取演示数据可见性。"
+            },
+            {
+              "subsection_id": "14.6.14",
+              "title": "Fence",
+              "scope": "介绍 atomic_thread_fence 和 atomic_signal_fence 的语义。"
+            },
+            {
+              "subsection_id": "14.6.15",
+              "title": "编译器重排与 CPU 重排",
+              "scope": "介绍程序顺序、编译器优化和处理器内存顺序之间的关系。"
+            }
+          ]
+        },
+        {
+          "section_id": "14.7",
+          "title": "异步任务与 Future",
+          "scope": "介绍 C++11 基于任务和共享状态的异步执行模型。",
+          "sections": [
+            {
+              "subsection_id": "14.7.1",
+              "title": "std::async",
+              "scope": "介绍异步任务创建及执行策略。"
+            },
+            {
+              "subsection_id": "14.7.2",
+              "title": "std::future",
+              "scope": "介绍 future 结果获取及等待操作。"
+            },
+            {
+              "subsection_id": "14.7.3",
+              "title": "std::shared_future",
+              "scope": "介绍多个消费者共享异步结果。"
+            },
+            {
+              "subsection_id": "14.7.4",
+              "title": "std::promise",
+              "scope": "介绍显式设置异步结果和异常。"
+            },
+            {
+              "subsection_id": "14.7.5",
+              "title": "std::packaged_task",
+              "scope": "介绍将可调用对象封装为异步任务。"
+            },
+            {
+              "subsection_id": "14.7.6",
+              "title": "共享状态",
+              "scope": "介绍 promise、future 和 packaged_task 之间的共享状态机制。"
+            },
+            {
+              "subsection_id": "14.7.7",
+              "title": "异步异常传播",
+              "scope": "介绍任务异常如何通过 future 传播。"
+            },
+            {
+              "subsection_id": "14.7.8",
+              "title": "launch 策略",
+              "scope": "介绍 launch::async 和 launch::deferred 的区别。"
+            }
+          ]
+        },
+        {
+          "section_id": "14.8",
+          "title": "并发设计与常见问题",
+          "scope": "介绍实际并发系统中的同步设计、性能问题及常见错误。",
+          "sections": [
+            {
+              "subsection_id": "14.8.1",
+              "title": "Race Condition",
+              "scope": "介绍竞争条件及其与 data race 的区别。"
+            },
+            {
+              "subsection_id": "14.8.2",
+              "title": "Deadlock",
+              "scope": "介绍死锁条件、锁顺序和预防策略。"
+            },
+            {
+              "subsection_id": "14.8.3",
+              "title": "Livelock",
+              "scope": "介绍活锁的产生原因及避免方式。"
+            },
+            {
+              "subsection_id": "14.8.4",
+              "title": "Starvation",
+              "scope": "介绍线程饥饿及公平性问题。"
+            },
+            {
+              "subsection_id": "14.8.5",
+              "title": "Priority Inversion",
+              "scope": "介绍优先级反转及操作系统层面的相关机制。"
+            },
+            {
+              "subsection_id": "14.8.6",
+              "title": "False Sharing",
+              "scope": "介绍伪共享、缓存行和性能影响。"
+            },
+            {
+              "subsection_id": "14.8.7",
+              "title": "Spinlock",
+              "scope": "介绍自旋锁的实现、性能及适用条件。"
+            },
+            {
+              "subsection_id": "14.8.8",
+              "title": "线程池基础",
+              "scope": "介绍基于 C++11 线程、任务队列和条件变量实现线程池的基本结构。"
+            },
+            {
+              "subsection_id": "14.8.9",
+              "title": "并发性能分析",
+              "scope": "介绍锁竞争、上下文切换、缓存局部性及吞吐量和延迟分析。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "15",
+      "title": "异常处理与程序错误管理",
+      "scope": "介绍 C++ 异常机制、异常传播、异常安全及错误处理策略；不深入第三方错误处理框架。",
+      "sections": [
+        {
+          "section_id": "15.1",
+          "title": "异常处理基础",
+          "scope": "介绍异常的基本概念和处理流程。",
+          "sections": [
+            {
+              "subsection_id": "15.1.1",
+              "title": "异常与错误",
+              "scope": "介绍异常和普通错误状态的区别。"
+            },
+            {
+              "subsection_id": "15.1.2",
+              "title": "throw 表达式",
+              "scope": "介绍异常对象抛出。"
+            },
+            {
+              "subsection_id": "15.1.3",
+              "title": "try-catch",
+              "scope": "介绍异常捕获和处理。"
+            },
+            {
+              "subsection_id": "15.1.4",
+              "title": "异常匹配",
+              "scope": "介绍异常类型匹配和处理器选择。"
+            },
+            {
+              "subsection_id": "15.1.5",
+              "title": "异常重新抛出",
+              "scope": "介绍 throw; 及异常继续传播。"
+            }
+          ]
+        },
+        {
+          "section_id": "15.2",
+          "title": "标准异常体系",
+          "scope": "介绍标准库异常类及其继承关系。",
+          "sections": [
+            {
+              "subsection_id": "15.2.1",
+              "title": "std::exception",
+              "scope": "介绍标准异常基类及 what 接口。"
+            },
+            {
+              "subsection_id": "15.2.2",
+              "title": "逻辑错误异常",
+              "scope": "介绍 logic_error 及其派生类型。"
+            },
+            {
+              "subsection_id": "15.2.3",
+              "title": "运行时错误异常",
+              "scope": "介绍 runtime_error 及其派生类型。"
+            },
+            {
+              "subsection_id": "15.2.4",
+              "title": "资源分配异常",
+              "scope": "介绍 bad_alloc 和 bad_array_new_length。"
+            },
+            {
+              "subsection_id": "15.2.5",
+              "title": "自定义异常",
+              "scope": "介绍自定义异常类的设计。"
+            }
+          ]
+        },
+        {
+          "section_id": "15.3",
+          "title": "异常传播与栈展开",
+          "scope": "介绍异常从抛出到捕获的运行过程。",
+          "sections": [
+            {
+              "subsection_id": "15.3.1",
+              "title": "异常传播",
+              "scope": "介绍跨函数调用层级的异常传播。"
+            },
+            {
+              "subsection_id": "15.3.2",
+              "title": "Stack Unwinding",
+              "scope": "介绍栈展开过程中局部对象析构函数的调用。"
+            },
+            {
+              "subsection_id": "15.3.3",
+              "title": "析构函数与异常",
+              "scope": "介绍析构函数不应抛出异常的原因及相关风险。"
+            },
+            {
+              "subsection_id": "15.3.4",
+              "title": "noexcept",
+              "scope": "介绍 C++11 noexcept 说明符和异常规范。"
+            },
+            {
+              "subsection_id": "15.3.5",
+              "title": "noexcept 运算符",
+              "scope": "介绍 noexcept(expression) 编译期异常属性判断。"
+            },
+            {
+              "subsection_id": "15.3.6",
+              "title": "std::terminate",
+              "scope": "介绍违反异常规范及其他导致程序终止的场景。"
+            }
+          ]
+        },
+        {
+          "section_id": "15.4",
+          "title": "异常处理策略",
+          "scope": "介绍异常安全、错误传播和程序边界处理。",
+          "sections": [
+            {
+              "subsection_id": "15.4.1",
+              "title": "异常与返回码",
+              "scope": "比较异常机制与错误码机制。"
+            },
+            {
+              "subsection_id": "15.4.2",
+              "title": "异常边界",
+              "scope": "介绍异常跨模块和 API 边界的处理。"
+            },
+            {
+              "subsection_id": "15.4.3",
+              "title": "异常与构造函数",
+              "scope": "介绍构造失败时对象生命周期及资源清理。"
+            },
+            {
+              "subsection_id": "15.4.4",
+              "title": "异常与多线程",
+              "scope": "介绍线程入口、异步任务和 future 中的异常处理。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "16",
+      "title": "类型系统高级特性与运行时类型信息",
+      "scope": "介绍 C++11 类型萃取、类型转换工具、RTTI、static_assert 和编译期类型检查。",
+      "sections": [
+        {
+          "section_id": "16.1",
+          "title": "类型信息基础",
+          "scope": "介绍类型系统中的类型分类和类型属性。",
+          "sections": [
+            {
+              "subsection_id": "16.1.1",
+              "title": "类型分类",
+              "scope": "介绍基本类型、复合类型、类类型和函数类型。"
+            },
+            {
+              "subsection_id": "16.1.2",
+              "title": "cv 限定类型",
+              "scope": "介绍 const 和 volatile 类型属性。"
+            },
+            {
+              "subsection_id": "16.1.3",
+              "title": "类型别名与类型身份",
+              "scope": "介绍类型别名及底层类型身份关系。"
+            },
+            {
+              "subsection_id": "16.1.4",
+              "title": "typeid",
+              "scope": "介绍 typeid 运算符和 type_info。"
+            }
+          ]
+        },
+        {
+          "section_id": "16.2",
+          "title": "RTTI",
+          "scope": "介绍运行时类型识别机制。",
+          "sections": [
+            {
+              "subsection_id": "16.2.1",
+              "title": "RTTI 基础",
+              "scope": "介绍 Runtime Type Information 的基本概念。"
+            },
+            {
+              "subsection_id": "16.2.2",
+              "title": "std::type_info",
+              "scope": "介绍运行时类型信息对象及类型比较。"
+            },
+            {
+              "subsection_id": "16.2.3",
+              "title": "dynamic_cast 与 RTTI",
+              "scope": "介绍多态类型的运行时安全转换。"
+            },
+            {
+              "subsection_id": "16.2.4",
+              "title": "RTTI 性能与使用场景",
+              "scope": "介绍 RTTI 的成本、限制及设计考虑。"
+            }
+          ]
+        },
+        {
+          "section_id": "16.3",
+          "title": "Type Traits",
+          "scope": "介绍 type_traits 头文件及编译期类型属性查询。",
+          "sections": [
+            {
+              "subsection_id": "16.3.1",
+              "title": "Type Traits 概述",
+              "scope": "介绍类型萃取及其在泛型编程中的作用。"
+            },
+            {
+              "subsection_id": "16.3.2",
+              "title": "类型判断 Traits",
+              "scope": "介绍 is_integral、is_floating_point、is_class 和 is_enum 等类型判断。"
+            },
+            {
+              "subsection_id": "16.3.3",
+              "title": "类型关系 Traits",
+              "scope": "介绍 is_same、is_base_of 和 is_convertible。"
+            },
+            {
+              "subsection_id": "16.3.4",
+              "title": "类型修饰 Traits",
+              "scope": "介绍 remove_const、remove_reference、add_const 和 decay 等类型转换工具。"
+            },
+            {
+              "subsection_id": "16.3.5",
+              "title": "构造属性 Traits",
+              "scope": "介绍 is_constructible、is_default_constructible 和 is_nothrow_move_constructible。"
+            },
+            {
+              "subsection_id": "16.3.6",
+              "title": "类型属性与模板约束",
+              "scope": "介绍使用类型萃取和 enable_if 实现编译期条件选择。"
+            }
+          ]
+        },
+        {
+          "section_id": "16.4",
+          "title": "static_assert 与编译期检查",
+          "scope": "介绍编译期断言和类型约束。",
+          "sections": [
+            {
+              "subsection_id": "16.4.1",
+              "title": "static_assert 基础",
+              "scope": "介绍 C++11 静态断言的语法。"
+            },
+            {
+              "subsection_id": "16.4.2",
+              "title": "static_assert 与类型检查",
+              "scope": "介绍利用类型萃取执行编译期检查。"
+            },
+            {
+              "subsection_id": "16.4.3",
+              "title": "static_assert 与模板",
+              "scope": "介绍模板实例化过程中的编译期约束。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "17",
+      "title": "编译、链接与程序二进制模型",
+      "scope": "介绍 C++11 程序的编译单元、链接规则、ODR、符号、ABI 和二进制兼容性；不绑定某一个特定平台。",
+      "sections": [
+        {
+          "section_id": "17.1",
+          "title": "翻译单元与编译模型",
+          "scope": "介绍源代码到翻译单元的形成过程。",
+          "sections": [
+            {
+              "subsection_id": "17.1.1",
+              "title": "Translation Unit",
+              "scope": "介绍翻译单元的定义和组成。"
+            },
+            {
+              "subsection_id": "17.1.2",
+              "title": "头文件包含",
+              "scope": "介绍预处理阶段的头文件展开机制。"
+            },
+            {
+              "subsection_id": "17.1.3",
+              "title": "头文件保护",
+              "scope": "介绍 include guard 和 pragma once 的使用。"
+            },
+            {
+              "subsection_id": "17.1.4",
+              "title": "单独编译",
+              "scope": "介绍 Separate Compilation 及其工程价值。"
+            }
+          ]
+        },
+        {
+          "section_id": "17.2",
+          "title": "链接与符号",
+          "scope": "介绍符号解析、链接属性和链接错误。",
+          "sections": [
+            {
+              "subsection_id": "17.2.1",
+              "title": "内部链接与外部链接",
+              "scope": "介绍 internal linkage 和 external linkage。"
+            },
+            {
+              "subsection_id": "17.2.2",
+              "title": "符号解析",
+              "scope": "介绍符号定义、引用及链接器解析过程。"
+            },
+            {
+              "subsection_id": "17.2.3",
+              "title": "名称修饰",
+              "scope": "介绍 name mangling 和函数重载的二进制表示。"
+            },
+            {
+              "subsection_id": "17.2.4",
+              "title": "静态库与动态库",
+              "scope": "介绍静态链接和动态链接的基本区别。"
+            },
+            {
+              "subsection_id": "17.2.5",
+              "title": "链接错误",
+              "scope": "介绍 undefined reference、multiple definition 等常见问题。"
+            }
+          ]
+        },
+        {
+          "section_id": "17.3",
+          "title": "One Definition Rule",
+          "scope": "介绍 C++ 的单一定义规则及其工程影响。",
+          "sections": [
+            {
+              "subsection_id": "17.3.1",
+              "title": "ODR 基础",
+              "scope": "介绍 One Definition Rule 的基本要求。"
+            },
+            {
+              "subsection_id": "17.3.2",
+              "title": "类与函数定义规则",
+              "scope": "介绍类、函数和模板定义的 ODR 约束。"
+            },
+            {
+              "subsection_id": "17.3.3",
+              "title": "头文件定义问题",
+              "scope": "介绍重复定义和跨翻译单元定义不一致问题。"
+            },
+            {
+              "subsection_id": "17.3.4",
+              "title": "inline 与 ODR",
+              "scope": "介绍 inline 函数和变量相关规则；明确 C++11 不支持 inline 变量。"
+            }
+          ]
+        },
+        {
+          "section_id": "17.4",
+          "title": "ABI 与二进制兼容性",
+          "scope": "介绍应用二进制接口及其对大型 C++ 工程的影响。",
+          "sections": [
+            {
+              "subsection_id": "17.4.1",
+              "title": "ABI 基础",
+              "scope": "介绍 Application Binary Interface 的定义和组成。"
+            },
+            {
+              "subsection_id": "17.4.2",
+              "title": "对象布局",
+              "scope": "介绍类布局、数据成员偏移和对齐。"
+            },
+            {
+              "subsection_id": "17.4.3",
+              "title": "虚函数表实现",
+              "scope": "介绍 vtable 和 vptr 等常见 ABI 实现方式，不将其视为标准强制布局。"
+            },
+            {
+              "subsection_id": "17.4.4",
+              "title": "C++ ABI 兼容性",
+              "scope": "介绍编译器版本、标准库和编译选项对 ABI 的影响。"
+            },
+            {
+              "subsection_id": "17.4.5",
+              "title": "C 与 C++ 接口",
+              "scope": "介绍 extern C 和跨语言二进制接口设计。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "18",
+      "title": "C++11 工程实践、设计原则与性能优化",
+      "scope": "将 C++11 语言特性应用于实际软件工程，介绍接口设计、资源管理、性能优化、测试和旧代码迁移。",
+      "sections": [
+        {
+          "section_id": "18.1",
+          "title": "现代 C++ 编程风格",
+          "scope": "介绍利用 C++11 特性编写安全、清晰和可维护代码的原则。",
+          "sections": [
+            {
+              "subsection_id": "18.1.1",
+              "title": "优先使用自动类型推导",
+              "scope": "介绍 auto 的合理使用及可读性权衡。"
+            },
+            {
+              "subsection_id": "18.1.2",
+              "title": "统一初始化",
+              "scope": "介绍花括号初始化在防止未初始化和窄化转换中的作用。"
+            },
+            {
+              "subsection_id": "18.1.3",
+              "title": "优先使用范围 for",
+              "scope": "介绍范围 for 对容器遍历代码的简化。"
+            },
+            {
+              "subsection_id": "18.1.4",
+              "title": "优先使用智能指针",
+              "scope": "介绍智能指针在资源所有权管理中的使用原则。"
+            },
+            {
+              "subsection_id": "18.1.5",
+              "title": "优先使用标准算法",
+              "scope": "介绍利用 STL 算法减少手写循环和重复逻辑。"
+            },
+            {
+              "subsection_id": "18.1.6",
+              "title": "Lambda 编程风格",
+              "scope": "介绍 Lambda 在回调、算法和局部行为封装中的使用。"
+            }
+          ]
+        },
+        {
+          "section_id": "18.2",
+          "title": "类与接口设计",
+          "scope": "介绍现代 C++ 类设计、所有权表达和 API 设计。",
+          "sections": [
+            {
+              "subsection_id": "18.2.1",
+              "title": "封装与接口设计",
+              "scope": "介绍类职责划分及公共接口设计。"
+            },
+            {
+              "subsection_id": "18.2.2",
+              "title": "值语义与对象语义",
+              "scope": "介绍 value semantics 和 object identity 的设计差异。"
+            },
+            {
+              "subsection_id": "18.2.3",
+              "title": "复制与移动策略",
+              "scope": "介绍类型的复制能力、移动能力及资源所有权。"
+            },
+            {
+              "subsection_id": "18.2.4",
+              "title": "const 正确性",
+              "scope": "介绍 const correctness 和接口约束。"
+            },
+            {
+              "subsection_id": "18.2.5",
+              "title": "依赖注入基础",
+              "scope": "介绍通过构造函数和接口传递依赖的基本方法。"
+            },
+            {
+              "subsection_id": "18.2.6",
+              "title": "Pimpl 惯用法",
+              "scope": "介绍 Pointer to Implementation 技术及其对编译依赖和 ABI 的影响。"
+            }
+          ]
+        },
+        {
+          "section_id": "18.3",
+          "title": "性能优化",
+          "scope": "介绍 C++11 对性能的影响及常见优化方法。",
+          "sections": [
+            {
+              "subsection_id": "18.3.1",
+              "title": "复制成本",
+              "scope": "介绍对象复制、深复制和浅复制的成本。"
+            },
+            {
+              "subsection_id": "18.3.2",
+              "title": "移动语义优化",
+              "scope": "介绍移动构造和移动赋值减少资源复制的机制。"
+            },
+            {
+              "subsection_id": "18.3.3",
+              "title": "返回值优化",
+              "scope": "介绍返回值优化和复制消除的性能意义。"
+            },
+            {
+              "subsection_id": "18.3.4",
+              "title": "容器性能",
+              "scope": "介绍容器选型、reserve、扩容和迭代器访问成本。"
+            },
+            {
+              "subsection_id": "18.3.5",
+              "title": "内存局部性",
+              "scope": "介绍缓存局部性和数据布局对性能的影响。"
+            },
+            {
+              "subsection_id": "18.3.6",
+              "title": "动态内存分配成本",
+              "scope": "介绍堆分配、分配器和内存管理开销。"
+            },
+            {
+              "subsection_id": "18.3.7",
+              "title": "基准测试",
+              "scope": "介绍微基准测试、统计误差和性能测试注意事项。"
+            }
+          ]
+        },
+        {
+          "section_id": "18.4",
+          "title": "并发编程实践",
+          "scope": "介绍 C++11 并发组件在真实系统中的设计应用。",
+          "sections": [
+            {
+              "subsection_id": "18.4.1",
+              "title": "共享数据保护",
+              "scope": "介绍通过互斥锁保护共享状态。"
+            },
+            {
+              "subsection_id": "18.4.2",
+              "title": "线程间任务队列",
+              "scope": "介绍通过互斥锁和条件变量实现线程安全任务队列。"
+            },
+            {
+              "subsection_id": "18.4.3",
+              "title": "原子计数器",
+              "scope": "介绍使用 atomic 实现无数据竞争的计数器。"
+            },
+            {
+              "subsection_id": "18.4.4",
+              "title": "生产者消费者系统",
+              "scope": "介绍多生产者和多消费者任务分发。"
+            },
+            {
+              "subsection_id": "18.4.5",
+              "title": "线程生命周期管理",
+              "scope": "介绍线程创建、等待、退出和资源清理。"
+            },
+            {
+              "subsection_id": "18.4.6",
+              "title": "并发测试与调试",
+              "scope": "介绍 ThreadSanitizer、压力测试和并发错误定位。"
+            }
+          ]
+        },
+        {
+          "section_id": "18.5",
+          "title": "C++98 到 C++11 迁移",
+          "scope": "介绍现有 C++98/03 项目逐步迁移到 C++11 的方法及兼容性问题。",
+          "sections": [
+            {
+              "subsection_id": "18.5.1",
+              "title": "迁移前评估",
+              "scope": "介绍编译器支持、第三方库依赖和构建系统评估。"
+            },
+            {
+              "subsection_id": "18.5.2",
+              "title": "语法迁移",
+              "scope": "介绍 nullptr、auto、enum class、override 等语法更新。"
+            },
+            {
+              "subsection_id": "18.5.3",
+              "title": "资源管理迁移",
+              "scope": "介绍从手动 new/delete 向 RAII 和智能指针迁移。"
+            },
+            {
+              "subsection_id": "18.5.4",
+              "title": "容器与算法迁移",
+              "scope": "介绍使用 C++11 新容器和标准库工具改进旧代码。"
+            },
+            {
+              "subsection_id": "18.5.5",
+              "title": "并发代码迁移",
+              "scope": "介绍利用标准线程库替代部分平台相关线程接口。"
+            },
+            {
+              "subsection_id": "18.5.6",
+              "title": "ABI 与二进制兼容性",
+              "scope": "介绍迁移过程中接口、布局和二进制兼容性风险。"
+            },
+            {
+              "subsection_id": "18.5.7",
+              "title": "增量迁移与回归测试",
+              "scope": "介绍分阶段迁移、自动化测试和行为一致性验证。"
+            }
+          ]
+        },
+        {
+          "section_id": "18.6",
+          "title": "代码质量与工程工具",
+          "scope": "介绍 C++11 工程的静态分析、动态检测、构建和测试实践。",
+          "sections": [
+            {
+              "subsection_id": "18.6.1",
+              "title": "编译器警告",
+              "scope": "介绍常见编译警告及警告即错误的工程策略。"
+            },
+            {
+              "subsection_id": "18.6.2",
+              "title": "静态代码分析",
+              "scope": "介绍静态分析工具及潜在错误检测。"
+            },
+            {
+              "subsection_id": "18.6.3",
+              "title": "AddressSanitizer",
+              "scope": "介绍内存越界、释放后使用等问题检测。"
+            },
+            {
+              "subsection_id": "18.6.4",
+              "title": "UndefinedBehaviorSanitizer",
+              "scope": "介绍未定义行为检测。"
+            },
+            {
+              "subsection_id": "18.6.5",
+              "title": "ThreadSanitizer",
+              "scope": "介绍数据竞争检测及其使用限制。"
+            },
+            {
+              "subsection_id": "18.6.6",
+              "title": "单元测试",
+              "scope": "介绍 C++ 单元测试、边界条件测试和回归测试。"
+            },
+            {
+              "subsection_id": "18.6.7",
+              "title": "CMake 与 C++11",
+              "scope": "介绍通过 CMake 配置 C++11 编译标准及目标属性。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

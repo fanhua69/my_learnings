@@ -1,0 +1,17 @@
+1 fanhua1 fanhua1@gmail.com 1000 
+2 fanhua2 fanhua2@gmail.com 2000 
+3 fanhua3 fanhua3@gmail.com 3000 
+4 fanhua4 fanhua4@gmail.com 4000 
+5 fanhua5 fanhua5@gmail.com 5000 
+6 fanhua6 fanhua6@gmail.com 6000 
+7 fanhua7 fanhua7@gmail.com 7000 
+8 fanhua8 fanhua8@gmail.com 8000 
+9 fanhua9 fanhua9@gmail.com 9000 
+10 fanhua10 fanhua10@gmail.com 10000 
+11 fanhua11 fanhua11@gmail.com 11000 
+2 fanhua12 fanhua12@gmail.com 12000 
+Bucks Milwaukee     60   22  0.732
+Raptors Toronto     58   24  0.707
+Tiers Philadelphia  51   31  0.622
+Celtics Boston      49   33  0.598
+Pacers Indiana      48   34  0.585

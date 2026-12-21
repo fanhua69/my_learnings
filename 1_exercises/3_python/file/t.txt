@@ -1,0 +1,10 @@
+1 beijing   asia
+2 newyork   america
+3 berlin    europe
+4 nanjing   asia
+5 tokyo     asia
+6 paris     europe
+7 san francisco     america
+8 seatle            america
+9 chicago           america
+10 soul             asia

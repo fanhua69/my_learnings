@@ -1,0 +1,995 @@
+{
+  "title": "Cross-Platform Inter-Process Communication (IPC) Engineering",
+  "language": "zh-CN",
+  "description": "一套系统讲解跨平台进程间通信（IPC）的工程教材，深入覆盖理论基础与安全边界，并全面剖析 Linux、macOS（XNU/Darwin）与 Windows 三大主流操作系统的原生及通用 IPC 机制、性能优化与跨平台架构抽象。",
+  "navigation": {
+    "mode": "depth_first_all_index_pages",
+    "description": "前一页/后一页按教材目录深度优先顺序排列，包含部分、二级节和三级节的 index.md。"
+  },
+  "parts": [
+    {
+      "title": "IPC 基础理论与核心抽象",
+      "slug": "01_ipc_fundamentals_and_abstractions",
+      "intro": "建立进程间通信的系统级认知：理解虚拟内存隔离、内核态/用户态边界、通信模型分类、跨进程同步原语以及安全权限体系。",
+      "sections": [
+        {
+          "title": "进程隔离与跨进程通信本质",
+          "slug": "01_进程隔离与跨进程通信本质",
+          "intro": "从虚拟地址空间、页表映射与内核中介视角理解为何需要 IPC 以及数据如何在隔离进程间流转。",
+          "subsections": [
+            {
+              "title": "虚拟内存隔离与地址空间边界",
+              "slug": "01_虚拟内存隔离与地址空间边界",
+              "intro": "剖析进程独立虚拟地址空间、页表隔离机制以及为何普通指针无法直接跨进程传递。",
+              "examples": [
+                "两个独立进程分别打印同一虚拟地址，观察其映射到不同物理页；演示进程内指针不能直接作为跨进程地址使用。"
+              ]
+            },
+            {
+              "title": "数据拷贝路径与零拷贝（Zero-Copy）原理",
+              "slug": "02_数据拷贝路径与零拷贝_zero_copy_原理",
+              "intro": "对比双次内核拷贝（发送方->内核->接收方）与共享物理页映射（mmap/VirtualAlloc）的开销差异。",
+              "examples": [
+                "比较 Pipe/Socket 的 read-write 数据路径与 mmap 共享页映射；测量不同消息大小的复制成本。"
+              ]
+            },
+            {
+              "title": "IPC 的五大通信模型：消息传递、字节流、共享内存、RPC 与事件信号",
+              "slug": "03_ipc_的五大通信模型_消息传递_字节流_共享内存_rpc_与事件信号",
+              "intro": "梳理不同通信范式的边界语义、吞吐延迟特征与典型应用场景。",
+              "examples": [
+                "用 Pipe、Unix Socket、Shared Memory、RPC 和 Signal 分别完成同一通知/数据交换任务。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "跨进程同步原语与无锁内存模型",
+          "slug": "02_跨进程同步原语与无锁内存模型",
+          "intro": "解决共享内存与异步通知中的竞态问题，掌握跨进程锁、事件等待与共享内存中的原子操作。",
+          "subsections": [
+            {
+              "title": "共享内存中的 std::atomic 与内存序（Memory Order）",
+              "slug": "01_共享内存中的_std_atomic_与内存序_memory_order",
+              "intro": "理解 lock-free 原子对象在跨进程映射内存中的合法性要求、缓存一致性与 acquire-release 语义。",
+              "examples": [
+                "用共享内存中的进程共享原子状态实现 Ready/Done 握手；比较 relaxed 与 release/acquire 的可见性要求。"
+              ]
+            },
+            {
+              "title": "跨进程无锁环形缓冲区（SPSC / MPSC / MPMC Ring Buffer）",
+              "slug": "02_跨进程无锁环形缓冲区_spsc_mpsc_mpmc_ring_buffer",
+              "intro": "设计基于共享内存的零拷贝无锁队列，处理伪共享（False Sharing）与缓存行对齐。",
+              "examples": [
+                "实现 SPSC Ring Buffer；扩展到 MPSC/MPMC，并测试缓存行填充与伪共享。"
+              ]
+            },
+            {
+              "title": "跨进程阻塞等待与唤醒机制（futex / ulock / WaitOnAddress）",
+              "slug": "03_跨进程阻塞等待与唤醒机制_futex_ulock_waitonaddress",
+              "intro": "对比三大系统底层用户态快速路径 + 内核态挂起唤醒原语的设计共性与差异。",
+              "examples": [
+                "Linux futex、Windows WaitOnAddress 分别实现等待一个共享状态变化；说明 macOS ulock 的可用性与接口边界。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "生命周期、身份认证与安全边界",
+          "slug": "03_生命周期_身份认证与安全边界",
+          "intro": "构建健壮、抗崩溃且符合最小权限原则的工业级 IPC 通道。",
+          "subsections": [
+            {
+              "title": "命名空间、服务发现与连接握手协议",
+              "slug": "01_命名空间_服务发现与连接握手协议",
+              "intro": "对比文件系统路径、全局内核对象名、Mach 服务名与动态端口协商策略。",
+              "examples": [
+                "通过 Unix Socket 路径、Windows Global 名称、Mach Service 名称注册服务并完成客户端连接。"
+              ]
+            },
+            {
+              "title": "对端身份认证与权限校验（PID / UID / Audit Token / SID）",
+              "slug": "02_对端身份认证与权限校验_pid_uid_audit_token_sid",
+              "intro": "防止 PID 复用欺骗，掌握各平台防篡改的进程凭证与代码签名校验方法。",
+              "examples": [
+                "Linux 获取 SO_PEERCRED；macOS 校验 XPC Audit Token；Windows 校验客户端 Token/SID。"
+              ]
+            },
+            {
+              "title": "句柄/描述符传递与异常崩溃恢复（Crash Recovery）",
+              "slug": "03_句柄_描述符传递与异常崩溃恢复_crash_recovery",
+              "intro": "理解跨进程传递内核对象权柄的原理，以及对端崩溃时的孤儿锁清理与状态重建。",
+              "examples": [
+                "通过 SCM_RIGHTS 传递 fd；Windows DuplicateHandle 复制句柄；模拟持锁进程崩溃并恢复共享状态。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "IPC 分类、通信语义与选型基础",
+          "slug": "04_ipc_classification_semantics_and_selection",
+          "intro": "统一比较消息传递、字节流、数据报、共享内存、事件通知与 RPC；区分通信机制、同步原语和上层通信框架。",
+          "subsections": [
+            {
+              "title": "字节流、消息边界与数据报语义",
+              "slug": "01_字节流_消息边界与数据报语义",
+              "intro": "理解 Pipe/TCP 字节流、消息队列/SEQPACKET 消息边界，以及 UDP 数据报语义。",
+              "examples": [
+                "分别用 Pipe、SOCK_STREAM、SOCK_DGRAM 传输三条消息，观察接收端读到的数据边界。"
+              ]
+            },
+            {
+              "title": "单向、双向、请求响应与发布订阅模型",
+              "slug": "02_单向_双向_请求响应与发布订阅模型",
+              "intro": "比较通信方向、连接关系、消息路由与解耦程度。",
+              "examples": [
+                "用两个 Pipe 实现双向通信；用 Socket 实现 Request-Response；用消息代理实现 Pub-Sub。"
+              ]
+            },
+            {
+              "title": "同步、异步、阻塞、非阻塞与背压",
+              "slug": "03_同步_异步_阻塞_非阻塞与背压",
+              "intro": "区分调用是否等待、I/O 是否阻塞，以及生产速度超过消费速度时的流量控制。",
+              "examples": [
+                "分别实现阻塞读、非阻塞读和事件驱动读；模拟慢消费者并观察队列背压。"
+              ]
+            },
+            {
+              "title": "IPC 机制、同步原语与通信框架的边界",
+              "slug": "04_ipc_机制_同步原语与通信框架的边界",
+              "intro": "明确共享内存、Socket、信号量、Mutex、RPC 和消息代理各自解决的问题，避免将同步工具误认为数据通道。",
+              "examples": [
+                "用共享内存传输数据、用 Semaphore 唤醒接收端；对比单独使用 Semaphore 无法承载任意消息内容。"
+              ]
+            },
+            {
+              "title": "IPC 技术选型决策方法",
+              "slug": "05_ipc_技术选型决策方法",
+              "intro": "根据平台、延迟、吞吐、消息大小、权限、可靠性、可维护性和部署边界选择机制。",
+              "examples": [
+                "分别为日志采集、桌面 App Helper、大型数据交换和跨主机服务选择 IPC，并说明理由。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Linux 平台 IPC 机制深度剖析",
+      "slug": "02_linux_ipc_mechanisms",
+      "intro": "深入 Linux 内核与 POSIX/System V 体系，掌握高并发服务器与低延迟系统中的 Linux 核心 IPC 技术。",
+      "sections": [
+        {
+          "title": "管道（Pipe / FIFO）与信号机制",
+          "slug": "01_管道_pipe_fifo_与信号机制",
+          "intro": "理解 UNIX 最经典的字节流管道、命名管道与异步进程通知。",
+          "subsections": [
+            {
+              "title": "匿名管道（pipe / pipe2）与命名管道（mkfifo）",
+              "slug": "01_匿名管道_pipe_pipe2_与命名管道_mkfifo",
+              "intro": "掌握内核环形缓冲区页大小（PIPE_BUF）原子写保证、非阻塞模式与进程组协作。",
+              "examples": [
+                "C++ 父子进程用 pipe2 双向通信；两个无亲缘关系进程用 mkfifo 交换文本消息。"
+              ]
+            },
+            {
+              "title": "信号（Signal）与实时信号（sigqueue）",
+              "slug": "02_信号_signal_与实时信号_sigqueue",
+              "intro": "理解异步信号安全（Async-Signal-Safe）约束、信号掩码及 sigval 载荷传递局限。",
+              "examples": [
+                "用 SIGTERM 优雅关闭服务；用 sigqueue 发送有限载荷通知，并演示信号处理函数的安全限制。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UNIX Domain Sockets（AF_UNIX）",
+          "slug": "02_unix_domain_sockets_af_unix",
+          "intro": "全面掌握 Linux 本地服务通信主力机制：流式、数据报、顺序包及控制消息。",
+          "subsections": [
+            {
+              "title": "SOCK_STREAM、SOCK_DGRAM 与 SOCK_SEQPACKET 语义对比",
+              "slug": "01_sock_stream_sock_dgram_与_sock_seqpacket_语义对比",
+              "intro": "分析消息边界保留、可靠性、背压控制及抽象命名空间（Abstract Namespace）特性。",
+              "examples": [
+                "同一客户端分别使用三种 Socket 类型发送多条消息，比较消息边界与接收行为。"
+              ]
+            },
+            {
+              "title": "辅助数据（cmsg）：SCM_RIGHTS 与 SCM_CREDENTIALS",
+              "slug": "02_辅助数据_cmsg_scm_rights_与_scm_credentials",
+              "intro": "实现跨进程传递文件描述符（fd）以及基于内核验证的 ucred 身份认证。",
+              "examples": [
+                "通过 sendmsg/recvmsg 传递已打开文件的 fd；读取对端凭据并验证 UID/PID。"
+              ]
+            },
+            {
+              "title": "结合 epoll 的高并发本地事件循环",
+              "slug": "03_结合_epoll_的高并发本地事件循环",
+              "intro": "构建单线程或多线程 Reactor 模型处理海量本地 Socket 连接。",
+              "examples": [
+                "构建非阻塞 Unix Socket Server，用 epoll 管理多个本地客户端连接。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "共享内存与内存文件描述符",
+          "slug": "03_共享内存与内存文件描述符",
+          "intro": "掌握 Linux 下零拷贝数据交换的演进与现代实践。",
+          "subsections": [
+            {
+              "title": "POSIX 共享内存（shm_open + mmap）与 System V shm 对比",
+              "slug": "01_posix_共享内存_shm_open_mmap_与_system_v_shm_对比",
+              "intro": "比较 /dev/shm 虚拟文件系统映射、内核参数限制（shmmax）与生命周期清理。",
+              "examples": [
+                "分别使用 shm_open/mmap 与 shmget/shmat 共享一个结构体，并比较创建、命名和清理方式。"
+              ]
+            },
+            {
+              "title": "匿名内存文件 memfd_create 与文件封印（File Sealing）",
+              "slug": "02_匿名内存文件_memfd_create_与文件封印_file_sealing",
+              "intro": "使用 memfd 避免命名冲突，并通过 F_SEAL_SHRINK / F_SEAL_WRITE 防止对端恶意截断引发 SIGBUS。",
+              "examples": [
+                "创建 memfd、映射数据并添加 seals；验证对端无法缩小或修改被封印区域。"
+              ]
+            },
+            {
+              "title": "大页内存（HugeTLB / THP）与 NUMA 亲和性优化",
+              "slug": "03_大页内存_hugetlb_thp_与_numa_亲和性优化",
+              "intro": "降低高频交易与高性能计算场景下共享内存的 TLB Miss 与跨 NUMA 节点访问延迟。",
+              "examples": [
+                "编写共享内存吞吐基准，比较普通页与大页，并观察 NUMA 节点绑定对延迟的影响。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "现代内核事件通知与消息总线",
+          "slug": "04_现代内核事件通知与消息总线",
+          "intro": "了解 Linux 轻量级事件驱动原语、futex 与桌面/系统总线。",
+          "subsections": [
+            {
+              "title": "eventfd 与 POSIX 消息队列（mq_open）",
+              "slug": "01_eventfd_与_posix_消息队列_mq_open",
+              "intro": "使用 eventfd 配合 epoll 实现极轻量内核计数器唤醒，对比优先级消息队列。",
+              "examples": [
+                "用 eventfd 通知 epoll 事件循环；用 POSIX MQ 发送带优先级的结构化消息。"
+              ]
+            },
+            {
+              "title": "Linux futex 原理与跨进程同步封装",
+              "slug": "02_linux_futex_原理与跨进程同步封装",
+              "intro": "理解 FUTEX_WAIT / FUTEX_WAKE 底层系统调用及 Robust Mutex 崩溃恢复机制。",
+              "examples": [
+                "用共享内存状态字配合 FUTEX_WAIT/FUTEX_WAKE 构造跨进程等待/唤醒示例。"
+              ]
+            },
+            {
+              "title": "D-Bus 系统总线架构与应用场景",
+              "slug": "03_d_bus_系统总线架构与应用场景",
+              "intro": "理解 Linux 桌面与系统服务（systemd）中基于 Daemon 路由的面向对象消息总线。",
+              "examples": [
+                "编写 D-Bus 服务和客户端，调用方法、订阅信号并观察总线名称注册。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "macOS（XNU / Darwin）平台 IPC 机制深度剖析",
+      "slug": "03_macos_ipc_mechanisms",
+      "intro": "深入理解 XNU 混合内核（Mach + BSD）下的 macOS 特有 IPC 体系，重点掌握 XPC、Mach Port、Sandbox 限制与系统级架构。",
+      "sections": [
+        {
+          "title": "XNU 混合内核与 Mach Ports 底层原语",
+          "slug": "01_xnu_混合内核与_mach_ports_底层原语",
+          "intro": "探究苹果操作系统 IPC 的微内核基石：Mach 消息传递与端口权限模型。",
+          "subsections": [
+            {
+              "title": "Mach Port、Send/Receive Rights 与端口命名空间",
+              "slug": "01_mach_port_send_receive_rights_与端口命名空间",
+              "intro": "理解内核管理的单向消息队列、端口引用计数以及权限转移机制。",
+              "examples": [
+                "分配 Mach receive right，插入 send right，并演示端口权限传递。"
+              ]
+            },
+            {
+              "title": "mach_msg() 消息结构与 Out-of-Line（OOL）内存描述符",
+              "slug": "02_mach_msg_消息结构与_out_of_line_ool_内存描述符",
+              "intro": "剖析内联数据与写时复制（COW）跨进程虚拟内存页传输原理。",
+              "examples": [
+                "使用 mach_msg 发送内联消息；扩展为 OOL 内存描述符传输较大数据。"
+              ]
+            },
+            {
+              "title": "Bootstrap Server 与 launchd 服务注册机制",
+              "slug": "03_bootstrap_server_与_launchd_服务注册机制",
+              "intro": "理解 macOS 启动守护进程（LaunchDaemon / LaunchAgent）如何通过 MachService 暴露端点。",
+              "examples": [
+                "注册一个 Mach service，由 launchd 按需启动服务端并由客户端连接。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "XPC 框架：macOS 现代 IPC 核心",
+          "slug": "02_xpc_框架_macos_现代_ipc_核心",
+          "intro": "全面掌握苹果官方推荐的 XPC C API 与 NSXPCConnection 架构。",
+          "subsections": [
+            {
+              "title": "底层 C API（libxpc / xpc_connection_t）与序列化类型系统",
+              "slug": "01_底层_c_api_libxpc_xpc_connection_t_与序列化类型系统",
+              "intro": "掌握 xpc_dictionary、xpc_shmem、事件处理器与 C/C++ 无 Objective-C 运行时依赖集成。",
+              "examples": [
+                "用 libxpc 创建 listener 和 client，传递 dictionary、data 和错误状态。"
+              ]
+            },
+            {
+              "title": "NSXPCConnection、NSXPCInterface 与远程对象代理",
+              "slug": "02_nsxpcconnection_nsxpcinterface_与远程对象代理",
+              "intro": "设计强类型 Protocol 契约、NSSecureCoding 白名单校验与异步 Reply Block。",
+              "examples": [
+                "定义 Objective-C protocol，通过 NSXPCConnection 调用独立 Helper 的方法并接收异步 reply。"
+              ]
+            },
+            {
+              "title": "按需启动（On-Demand）、连接中断（Interruption）与作废（Invalidation）",
+              "slug": "03_按需启动_on_demand_连接中断_interruption_与作废_invalidation",
+              "intro": "处理特权 Helper 进程动态拉起、崩溃恢复与防止循环引用的生命周期管理。",
+              "examples": [
+                "模拟 XPC 服务端退出，处理 interruption、invalidation，并重建连接。"
+              ]
+            },
+            {
+              "title": "Audit Token 校验与代码签名（Code Signing Requirement）安全加固",
+              "slug": "04_audit_token_校验与代码签名_code_signing_requirement_安全加固",
+              "intro": "使用 xpc_connection_get_audit_token 与 SecCodeCopyGuestWithAttributes 防范未授权客户端。",
+              "examples": [
+                "在 XPC 服务端读取 Audit Token，校验客户端签名要求并拒绝未授权调用。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "macOS 下的 POSIX / BSD IPC 与沙盒（App Sandbox）边界",
+          "slug": "03_macos_下的_posix_bsd_ipc_与沙盒_app_sandbox_边界",
+          "intro": "对比 macOS 与 Linux 在 POSIX IPC 上的细微差异及 App Sandbox 安全约束。",
+          "subsections": [
+            {
+              "title": "macOS 共享内存（shm_open / mach_vm_remap）与 xpc_shmem",
+              "slug": "01_macos_共享内存_shm_open_mach_vm_remap_与_xpc_shmem",
+              "intro": "解决沙盒环境下 POSIX 共享内存命名受限问题，结合 XPC 传递共享内存区域实现高速数据面。",
+              "examples": [
+                "比较 POSIX 共享内存与通过 XPC 传递共享内存区域的方案，演示共享大块数据。"
+              ]
+            },
+            {
+              "title": "UNIX Domain Socket、kqueue 与 macOS POSIX 信号量限制",
+              "slug": "02_unix_domain_socket_kqueue_与_macos_posix_信号量限制",
+              "intro": "注意 macOS 不支持进程间无名 sem_init、默认 SysV shm 上限较小等平台陷阱。",
+              "examples": [
+                "用 kqueue 监听 Unix Socket；验证目标 macOS 版本对 POSIX unnamed semaphore 的限制。"
+              ]
+            },
+            {
+              "title": "App Group 容器、NSDistributedNotificationCenter 与 System Extension 通信",
+              "slug": "03_app_group_容器_nsdistributednotificationcenter_与_system_extension_通信",
+              "intro": "掌握沙盒应用间共享容器、轻量广播及 EndpointSecurity / NetworkExtension 的 IPC 规范。",
+              "examples": [
+                "主 App 与 Extension 通过 App Group 文件共享数据；用通知传递轻量事件。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Linux 文件通知与文件描述符事件机制",
+          "slug": "05_linux_file_notifications_and_fd_events",
+          "intro": "补充以文件描述符为中心的事件通知和文件系统变化监控。",
+          "subsections": [
+            {
+              "title": "inotify 与文件系统事件通知",
+              "slug": "01_inotify_file_system_notifications",
+              "intro": "监控目录和文件创建、删除、修改事件；理解它是通知机制而非可靠消息队列。",
+              "examples": [
+                "一个进程监控目录，另一个进程通过原子 rename 发布文件，接收端用 inotify 发现更新。"
+              ]
+            },
+            {
+              "title": "timerfd、signalfd 与 epoll 统一事件循环",
+              "slug": "02_timerfd_signalfd_epoll_event_loop",
+              "intro": "把定时器、信号和 IPC fd 统一纳入 Linux 事件循环。",
+              "examples": [
+                "构建同时监听 Unix Socket、signalfd、timerfd 和 eventfd 的 Reactor。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Windows 平台 IPC 机制深度剖析",
+      "slug": "04_windows_ipc_mechanisms",
+      "intro": "深入 Windows NT 内核对象模型，掌握命名管道、共享内存（File Mapping）、Windows 同步原语、ALPC 与 COM/RPC。",
+      "sections": [
+        {
+          "title": "Windows 内核对象模型、句柄与安全描述符",
+          "slug": "01_windows_内核对象模型_句柄与安全描述符",
+          "intro": "建立 Windows IPC 的底层统一视角：一切皆内核对象与句柄引用。",
+          "subsections": [
+            {
+              "title": "内核对象命名空间（Global\\、Local\\ 与 Session 隔离）",
+              "slug": "01_内核对象命名空间_global_local_与_session_隔离",
+              "intro": "理解 Windows Service（Session 0）与桌面用户会话（Session 1+）之间的跨会话 IPC 隔离与穿透。",
+              "examples": [
+                "创建 Local 与 Global 命名事件，比较不同 Windows Session 下的可见性。"
+              ]
+            },
+            {
+              "title": "句柄继承、DuplicateHandle 与访问控制列表（ACL / DACL）",
+              "slug": "02_句柄继承_duplicatehandle_与访问控制列表_acl_dacl",
+              "intro": "实现跨进程句柄复制以及基于 SECURITY_ATTRIBUTES 的细粒度权限控制。",
+              "examples": [
+                "将事件句柄继承给子进程；再用 DuplicateHandle 复制句柄并设置 DACL。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "命名管道（Named Pipes）与匿名管道",
+          "slug": "02_命名管道_named_pipes_与匿名管道",
+          "intro": "掌握 Windows 本地及局域网服务间最常用的双向消息/字节流管道。",
+          "subsections": [
+            {
+              "title": "CreateNamedPipe、消息模式（PIPE_TYPE_MESSAGE）与事务读取",
+              "slug": "01_createnamedpipe_消息模式_pipe_type_message_与事务读取",
+              "intro": "利用原生消息边界、多实例并发连接及客户端模拟（ImpersonateNamedPipeClient）构建服务。",
+              "examples": [
+                "创建多实例 Named Pipe Server，使用消息模式读写并验证客户端身份模拟。"
+              ]
+            },
+            {
+              "title": "基于 Overlapped I/O 与 IOCP（完成端口）的异步管道服务器",
+              "slug": "02_基于_overlapped_i_o_与_iocp_完成端口_的异步管道服务器",
+              "intro": "结合 I/O Completion Ports 实现高吞吐、低线程开销的异步管道通信。",
+              "examples": [
+                "用 Overlapped I/O 和 IOCP 实现多客户端异步 Named Pipe Server。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "共享内存（File Mapping）与同步原语",
+          "slug": "03_共享内存_file_mapping_与同步原语",
+          "intro": "构建 Windows 平台下的零拷贝共享内存与低延迟唤醒通道。",
+          "subsections": [
+            {
+              "title": "CreateFileMapping（INVALID_HANDLE_VALUE）与 MapViewOfFile",
+              "slug": "01_createfilemapping_invalid_handle_value_与_mapviewoffile",
+              "intro": "基于页文件（Pagefile-backed）创建命名或匿名共享内存视图，支持大页（SEC_LARGE_PAGES）。",
+              "examples": [
+                "创建 pagefile-backed 命名共享内存，两个进程映射同一区域并交换结构体。"
+              ]
+            },
+            {
+              "title": "Named Event、Mutex、Semaphore 与 WaitOnAddress 同步组合",
+              "slug": "02_named_event_mutex_semaphore_与_waitonaddress_同步组合",
+              "intro": "处理 WAIT_ABANDONED 崩溃检测，以及 Windows 8+ 用户态原语 WaitOnAddress 的低开销唤醒。",
+              "examples": [
+                "使用 Named Event 通知数据就绪；用 Mutex 保护临界区；处理 WAIT_ABANDONED。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Windows Socket（AF_UNIX）、ALPC 与 RPC / COM",
+          "slug": "04_windows_socket_af_unix_alpc_与_rpc_com",
+          "intro": "了解现代 Windows 跨平台本地套接字与系统底层高级本地过程调用。",
+          "subsections": [
+            {
+              "title": "Windows 10+ 原生 AF_UNIX Socket 支持与局限",
+              "slug": "01_windows_10_原生_af_unix_socket_支持与局限",
+              "intro": "使用 Winsock AF_UNIX 统一跨平台代码，规避不支持 SCM_RIGHTS 传递句柄等平台差异。",
+              "examples": [
+                "使用 Winsock AF_UNIX 实现本机 Client/Server，并比较其与 Linux SCM_RIGHTS 能力差异。"
+              ]
+            },
+            {
+              "title": "ALPC（Advanced Local Procedure Call）、MS-RPC 与 Out-of-Proc COM",
+              "slug": "02_alpc_advanced_local_procedure_call_ms_rpc_与_out_of_proc_com",
+              "intro": "理解 Windows 系统服务背后高速内核通道 ALPC 的架构定位及上层 RPC/COM 接口。",
+              "examples": [
+                "用 COM Local Server 演示跨进程方法调用；分析 ALPC 在 Windows 内部服务中的定位。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Windows 消息、桌面与历史 IPC 机制",
+          "slug": "05_windows_messages_and_legacy_ipc",
+          "intro": "补充 Windows GUI 消息和历史机制，理解其适用边界及现代替代方案。",
+          "subsections": [
+            {
+              "title": "Windows Messages 与 WM_COPYDATA",
+              "slug": "01_windows_messages_and_wm_copydata",
+              "intro": "通过窗口消息在桌面进程间传递有限数据，理解同步发送和窗口生命周期。",
+              "examples": [
+                "创建两个 Win32 窗口进程，用 WM_COPYDATA 传递短文本并验证接收方。"
+              ]
+            },
+            {
+              "title": "Mailslots 与 DDE",
+              "slug": "02_mailslots_and_dde",
+              "intro": "了解 Mailslot 的单向消息广播特性和 DDE 的历史定位。",
+              "examples": [
+                "用 Mailslot 完成本机单向消息发送；阅读 DDE 与现代 COM/RPC 的适用性差异。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "三大平台横评、跨平台抽象设计与实战",
+      "slug": "05_cross_platform_comparison_and_architecture",
+      "intro": "打通 Linux、macOS 与 Windows 的工程壁垒，提炼统一 C++ 抽象层设计方法论，并通过可落地的性能基准与混合架构完成实战闭环。",
+      "sections": [
+        {
+          "title": "Linux、macOS 与 Windows IPC 机制全景对比",
+          "slug": "01_linux_macos_与_windows_ipc_机制全景对比",
+          "intro": "从通信模型、延迟吞吐、句柄传递、身份认证与生命周期管理维度建立全景映射表。",
+          "subsections": [
+            {
+              "title": "对等机制映射表与特性矩阵",
+              "slug": "01_对等机制映射表与特性矩阵",
+              "intro": "对照三平台在共享内存、本地流/消息通道、事件通知与特权 RPC 上的对应实现。",
+              "examples": [
+                "建立 Pipe/FIFO、Unix Socket/Named Pipe、POSIX shm/File Mapping、Mach/XPC/Binder 的映射矩阵。"
+              ]
+            },
+            {
+              "title": "常见跨平台陷阱与平台专属行为差异",
+              "slug": "02_常见跨平台陷阱与平台专属行为差异",
+              "intro": "总结命名规则、权限模型、崩溃资源回收（内核自动清理 vs 文件系统残留）与沙盒限制。",
+              "examples": [
+                "比较命名空间、权限、对象清理、句柄传递、消息边界和沙盒行为。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "跨平台 C++ IPC 抽象层与混合架构设计",
+          "slug": "02_跨平台_c__ipc_抽象层与混合架构设计",
+          "intro": "设计薄而清晰、不牺牲零拷贝性能的现代 C++ 跨平台 IPC 抽象接口。",
+          "subsections": [
+            {
+              "title": "“控制面 + 数据面”分离架构模式",
+              "slug": "01_控制面_数据面_分离架构模式",
+              "intro": "控制面（XPC / AF_UNIX / Named Pipe）负责握手与认证，数据面（Shm + 无锁队列）负责零拷贝流转。",
+              "examples": [
+                "用 XPC/Unix Socket/Named Pipe 完成握手认证，再用共享内存 Ring Buffer 传输大块数据。"
+              ]
+            },
+            {
+              "title": "统一 C++20 抽象接口设计（Channel / SharedRegion / Notifier）",
+              "slug": "02_统一_c_20_抽象接口设计_channel_sharedregion_notifier",
+              "intro": "运用 RAII、C ABI 边界与策略模式封装平台后端，避免虚函数进入热路径。",
+              "examples": [
+                "设计 Channel、SharedRegion、Notifier 三个 RAII 类型，并分别实现 Linux、macOS、Windows 后端。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "综合实战与性能基准测试",
+          "slug": "03_综合实战与性能基准测试",
+          "intro": "通过端到端工程项目验证延迟分布（P50 / P99 / P99.9）与吞吐上限。",
+          "subsections": [
+            {
+              "title": "实战项目：跨三平台低延迟共享内存无锁消息总线",
+              "slug": "01_实战项目_跨三平台低延迟共享内存无锁消息总线",
+              "intro": "实现支持 Linux（memfd + futex）、macOS（xpc_shmem/shm + ulock）与 Windows（FileMapping + WaitOnAddress）的统一总线。",
+              "examples": [
+                "实现 Linux memfd/futex、macOS 共享内存/通知、Windows File Mapping/WaitOnAddress 后端，并提供统一 C++ API。"
+              ]
+            },
+            {
+              "title": "IPC 延迟与吞吐基准测试（Round-Trip Latency & Tail Latency）",
+              "slug": "02_ipc_延迟与吞吐基准测试_round_trip_latency_tail_latency",
+              "intro": "设计 Ping-Pong 往返延迟测试框架，实测对比本地 Socket、命名管道、XPC 与无锁共享内存的纳秒级表现。",
+              "examples": [
+                "实现 Ping-Pong 基准，比较 Unix Socket、Named Pipe、XPC 和共享内存的 P50/P99/P99.9。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Android 平台 IPC 机制",
+      "slug": "06_android_ipc_mechanisms",
+      "intro": "从 Linux 进程隔离出发，深入 Android Binder、AIDL、共享内存及应用组件通信机制。",
+      "sections": [
+        {
+          "title": "Android 进程模型与 IPC 架构",
+          "slug": "01_android_process_model_and_ipc_architecture",
+          "intro": "理解 Android UID 沙盒、Zygote、Service Manager、Binder Driver 与系统服务。",
+          "subsections": [
+            {
+              "title": "进程、UID、应用沙盒与组件边界",
+              "slug": "01_进程_uid_应用沙盒与组件边界",
+              "intro": "理解应用进程隔离、权限身份和跨应用访问限制。",
+              "examples": [
+                "查看应用 UID 和进程；比较同一应用多进程与不同应用进程的权限边界。"
+              ]
+            },
+            {
+              "title": "Binder Driver、Context Manager 与 Service Manager",
+              "slug": "02_binder_driver_context_manager_service_manager",
+              "intro": "理解 Binder 内核驱动、服务注册发现和事务分发。",
+              "examples": [
+                "追踪客户端查找系统服务、获得 Binder Proxy 并发起事务的过程。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Binder 与 AIDL",
+          "slug": "02_binder_and_aidl",
+          "intro": "掌握 Android 主流 IPC 的代理/桩、事务、线程池、对象引用和故障通知。",
+          "subsections": [
+            {
+              "title": "Binder Proxy、Stub 与 Transaction",
+              "slug": "01_binder_proxy_stub_and_transaction",
+              "intro": "分析 Parcel 编组、Binder Transaction 和对象引用传递。",
+              "examples": [
+                "使用 AIDL 定义接口，编写 Android 客户端与服务端。"
+              ]
+            },
+            {
+              "title": "AIDL、Java/Kotlin Binder 与 NDK Binder",
+              "slug": "02_aidl_java_kotlin_and_ndk_binder",
+              "intro": "比较语言绑定和 Native Binder 接口。",
+              "examples": [
+                "分别用 Kotlin AIDL 和 NDK Binder 实现简单计算服务。"
+              ]
+            },
+            {
+              "title": "Binder 线程池、死亡通知与事务限制",
+              "slug": "03_binder_thread_pool_death_notification_and_limits",
+              "intro": "理解并发调用、线程池调度、死亡接收器和事务缓冲区限制。",
+              "examples": [
+                "配置并发 Binder 服务；注册 DeathRecipient 并模拟服务进程退出。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Android 共享内存与其他 IPC",
+          "slug": "03_android_shared_memory_and_other_ipc",
+          "intro": "覆盖大数据传输、组件间通信及 Native 本地通道。",
+          "subsections": [
+            {
+              "title": "ASharedMemory、mmap 与 FD 传递",
+              "slug": "01_asharedmemory_mmap_and_fd_passing",
+              "intro": "使用共享内存承载大块数据，并通过 Binder 传递文件描述符。",
+              "examples": [
+                "使用 ASharedMemory_create 分配共享区域，通过 Binder FD 交给另一个进程映射。"
+              ]
+            },
+            {
+              "title": "ashmem 历史机制与 HardwareBuffer",
+              "slug": "02_ashmem_and_hardwarebuffer",
+              "intro": "了解 ashmem 的历史地位、现代替代方案及图形缓冲区共享。",
+              "examples": [
+                "比较 ASharedMemory 与 HardwareBuffer 的用途；说明 ashmem 的历史兼容背景。"
+              ]
+            },
+            {
+              "title": "Intent、Broadcast、ContentProvider 与 Messenger",
+              "slug": "03_intent_broadcast_contentprovider_messenger",
+              "intro": "理解 Android 应用组件层的消息、数据访问和服务通信抽象。",
+              "examples": [
+                "用 Intent 启动组件；用 Broadcast 发送事件；用 ContentProvider 查询数据；用 Messenger 发送消息。"
+              ]
+            },
+            {
+              "title": "Unix Domain Socket、LocalSocket 与 Pipe",
+              "slug": "04_unix_domain_socket_localsocket_and_pipe",
+              "intro": "掌握 Android Native 层可用的 BSD/POSIX 本地通信通道及权限约束。",
+              "examples": [
+                "使用 C++ AF_UNIX Socket 在两个 Native 进程间传输消息。"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "通用 IPC、网络通信与 RPC 体系",
+      "slug": "07_general_ipc_networking_and_rpc",
+      "intro": "补足跨平台通用通信机制、网络 Socket、RPC、消息中间件、序列化和协议设计；区分本机 IPC 与分布式通信。",
+      "sections": [
+        {
+          "title": "跨平台 Socket 与本地通信",
+          "slug": "01_cross_platform_sockets",
+          "intro": "比较 Unix Domain Socket、Windows AF_UNIX、TCP/UDP 和 socketpair 的平台差异。",
+          "subsections": [
+            {
+              "title": "TCP Socket：本机回环与跨主机通信",
+              "slug": "01_tcp_socket_loopback_and_network",
+              "intro": "理解 TCP 字节流、连接管理、端口、半包粘包和回环地址。",
+              "examples": [
+                "用 C++ 编写 TCP Echo Server/Client；分别绑定 127.0.0.1 与网络接口。"
+              ]
+            },
+            {
+              "title": "UDP Socket：数据报与丢包语义",
+              "slug": "02_udp_socket_datagram_semantics",
+              "intro": "理解数据报边界、丢包、乱序和应用层可靠性。",
+              "examples": [
+                "用 C++ 编写 UDP Sender/Receiver，并模拟丢包与超时。"
+              ]
+            },
+            {
+              "title": "跨平台本地 Socket：AF_UNIX、Windows AF_UNIX 与 socketpair",
+              "slug": "03_cross_platform_local_sockets",
+              "intro": "比较地址命名、权限、句柄传递和 API 可用性。",
+              "examples": [
+                "用条件编译封装 Linux/macOS Unix Socket 与 Windows AF_UNIX；用 socketpair 做双向通道。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "RPC 原理与框架",
+          "slug": "02_rpc_fundamentals_and_frameworks",
+          "intro": "从本地 IPC 延伸到跨主机调用，理解 Stub、序列化、超时、重试和失败语义。",
+          "subsections": [
+            {
+              "title": "RPC 基本原理：Stub、Marshalling 与调用语义",
+              "slug": "01_rpc_stub_marshalling_and_call_semantics",
+              "intro": "理解远程调用如何被编码为消息，以及网络失败为何不同于本地函数调用。",
+              "examples": [
+                "用 C++ Socket 和 JSON 手工实现一个请求/响应 RPC。"
+              ]
+            },
+            {
+              "title": "gRPC 与 Protocol Buffers",
+              "slug": "02_grpc_and_protobuf",
+              "intro": "掌握 IDL、代码生成、Unary、Streaming、Deadline 和 Status。",
+              "examples": [
+                "编写 C++ gRPC 服务端和客户端，演示 Unary 与双向 Streaming。"
+              ]
+            },
+            {
+              "title": "Apache Thrift、Cap'n Proto 与 JSON-RPC",
+              "slug": "03_thrift_capnproto_and_jsonrpc",
+              "intro": "比较多语言 RPC、低开销序列化和轻量调用协议。",
+              "examples": [
+                "用 Thrift 定义跨语言服务；用 JSON-RPC 暴露简单方法。"
+              ]
+            },
+            {
+              "title": "D-Bus、COM、XPC 与 Binder 的 RPC 风格接口比较",
+              "slug": "04_dbus_com_xpc_binder_comparison",
+              "intro": "从服务发现、对象代理、权限模型和调用语义比较平台原生 IPC 框架。",
+              "examples": [
+                "对同一 Calculator 服务分别设计 D-Bus、COM、XPC 和 Binder 接口。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "消息代理与消息中间件",
+          "slug": "03_message_brokers_and_messaging",
+          "intro": "理解 Broker、队列、发布订阅、持久化和投递保证；明确它们通常服务于更松耦合或分布式场景。",
+          "subsections": [
+            {
+              "title": "消息模式：Point-to-Point 与 Publish-Subscribe",
+              "slug": "01_point_to_point_and_pub_sub",
+              "intro": "比较竞争消费、广播订阅、主题路由和消费者组。",
+              "examples": [
+                "实现一个内存版 Pub/Sub Broker，多个进程订阅不同 Topic。"
+              ]
+            },
+            {
+              "title": "RabbitMQ、Kafka、NATS 与 Redis Pub/Sub",
+              "slug": "02_rabbitmq_kafka_nats_redis",
+              "intro": "比较队列、日志流、轻量消息总线和持久化能力。",
+              "examples": [
+                "用 C++ Producer/Consumer 分别发送消息；观察确认、重放和消费者组行为。"
+              ]
+            },
+            {
+              "title": "投递语义、持久化、顺序与幂等",
+              "slug": "03_delivery_persistence_ordering_idempotency",
+              "intro": "理解 at-most-once、at-least-once、effectively-once、重试和重复消费。",
+              "examples": [
+                "实现消息 ID 去重、ACK 和失败重试；验证重复投递下的幂等处理。"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "数据交换、序列化与协议设计",
+          "slug": "04_data_exchange_serialization_and_protocol_design",
+          "intro": "建立稳定的消息格式和版本演进策略，覆盖文本、二进制与零拷贝序列化。",
+          "subsections": [
+            {
+              "title": "JSON、XML、MessagePack 与 CBOR",
+              "slug": "01_json_xml_messagepack_cbor",
+              "intro": "比较可读性、体积、解析成本和类型表达能力。",
+              "examples": [
+                "用 nlohmann/json、MessagePack 和 CBOR 编码同一 C++ 结构体并比较大小与耗时。"
+              ]
+            },
+            {
+              "title": "Protocol Buffers、FlatBuffers 与 Cap'n Proto",
+              "slug": "02_protobuf_flatbuffers_capnproto",
+              "intro": "比较 schema 演进、访问方式、拷贝行为和兼容性。",
+              "examples": [
+                "定义同一消息 schema，分别使用 Protobuf 和 FlatBuffers 传输并基准测试。"
+              ]
+            },
+            {
+              "title": "消息帧、长度前缀、版本号与字节序",
+              "slug": "03_framing_length_prefix_version_and_endianness",
+              "intro": "解决字节流边界、协议升级、字段兼容和跨架构字节序问题。",
+              "examples": [
+                "实现 4 字节长度前缀协议、版本化 Header 和完整读写循环。"
+              ]
+            },
+            {
+              "title": "共享内存 ABI、相对偏移与结构布局",
+              "slug": "04_shared_memory_abi_offsets_and_layout",
+              "intro": "处理不同进程映射地址不同、指针失效、对齐和版本兼容问题。",
+              "examples": [
+                "使用 offset 替代裸指针构造共享内存对象图；验证不同映射基址仍可访问。"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "implementation_requirements": {
+    "primary_language": "C++",
+    "cpp_versions": [
+      "C++11",
+      "C++14",
+      "C++17",
+      "C++20",
+      "C++23"
+    ],
+    "platform_languages": [
+      "C",
+      "Objective-C",
+      "Swift",
+      "Java",
+      "Kotlin",
+      "Python"
+    ],
+    "platforms": [
+      "Linux",
+      "FreeBSD/BSD",
+      "Solaris（历史与特定机制）",
+      "Windows",
+      "macOS",
+      "iOS/iPadOS",
+      "Android"
+    ],
+    "example_requirements": [
+      "每种 IPC 机制至少提供一个完整、可运行的示例；平台专属 API 使用该平台要求的语言。",
+      "有客户端/服务端概念时，分别提供独立 Client 和 Server 源文件。",
+      "明确操作系统版本、SDK、编译器、API 可用性和权限/Entitlement 要求。",
+      "给出编译命令、运行步骤、预期输出和清理步骤。",
+      "解释关键系统调用/API 的参数、返回值、错误码和资源所有权。",
+      "解释数据路径：用户态、系统调用、内核对象、映射页及接收端。",
+      "覆盖正常路径、异常退出、超时、断连、资源耗尽和权限拒绝。",
+      "提供同类 IPC 的语义、性能、安全和可移植性比较。",
+      "性能示例必须报告消息大小、测试轮数、预热、CPU 亲和性和 P50/P99/P99.9。",
+      "区分标准保证、操作系统实现细节和特定版本行为；不得把 Linux 行为泛化为 POSIX 保证。"
+    ],
+    "standard_chapter_template": [
+      "What：定义与解决的问题",
+      "Why：设计动机与适用场景",
+      "Architecture：用户态/内核态架构",
+      "How It Works：数据路径、同步和生命周期",
+      "API：核心 API、参数、返回值与错误处理",
+      "Example：完整代码示例",
+      "Build and Run：编译、运行与预期结果",
+      "Failure Modes：异常、断连、崩溃和清理",
+      "Performance：延迟、吞吐、复制与调度开销",
+      "Security：身份认证、权限与攻击面",
+      "Comparison：与相邻机制的对比"
+    ]
+  },
+  "appendices": [
+    {
+      "title": "IPC API Reference",
+      "title_zh": "IPC API 参考手册",
+      "topics": [
+        "POSIX IPC API",
+        "Linux System Calls",
+        "Windows Win32 IPC API",
+        "Mach IPC API",
+        "Apple XPC API",
+        "Android Binder API"
+      ]
+    },
+    {
+      "title": "IPC Comparison Matrix",
+      "title_zh": "IPC 技术比较矩阵",
+      "topics": [
+        "Platform Support",
+        "Communication Direction",
+        "Message Semantics",
+        "Data Copying",
+        "Latency",
+        "Throughput",
+        "Synchronization",
+        "Security",
+        "Portability"
+      ]
+    },
+    {
+      "title": "IPC Troubleshooting",
+      "title_zh": "IPC 故障排查",
+      "topics": [
+        "strace",
+        "ltrace",
+        "lsof",
+        "ipcs",
+        "ipcrm",
+        "/proc",
+        "Windows Process Explorer",
+        "Windows WinDbg",
+        "ETW",
+        "macOS Activity Monitor",
+        "Console",
+        "Instruments",
+        "LLDB",
+        "Android adb",
+        "dumpsys",
+        "Perfetto"
+      ]
+    },
+    {
+      "title": "平台 IPC API 与版本可用性速查",
+      "title_zh": "平台 IPC API 与版本可用性速查",
+      "topics": [
+        "POSIX 标准与实现差异",
+        "Linux Kernel API 与 glibc",
+        "Windows Win32 API 与最低 Windows 版本",
+        "Mach/XPC 与 macOS SDK",
+        "iOS App Sandbox 与 App Groups",
+        "Android API Level、NDK 与 Binder"
+      ]
+    },
+    {
+      "title": "IPC 实验环境与工具链",
+      "title_zh": "IPC 实验环境与工具链",
+      "topics": [
+        "Linux: strace、ltrace、lsof、ipcs、ipcrm、/proc",
+        "Windows: Process Explorer、WinDbg、ETW",
+        "macOS: Activity Monitor、Console、Instruments、LLDB",
+        "Android: adb、dumpsys、Perfetto、simpleperf",
+        "CMake 跨平台构建与 CI"
+      ]
+    },
+    {
+      "title": "术语表与机制对照",
+      "title_zh": "术语表与机制对照",
+      "topics": [
+        "File Descriptor vs HANDLE vs Mach Port vs Binder Handle",
+        "Pipe vs FIFO vs Named Pipe",
+        "Shared Memory vs Memory-Mapped File",
+        "Signal vs Event vs Notification",
+        "IPC vs RPC vs Message Broker",
+        "Control Plane vs Data Plane"
+      ]
+    }
+  ]
+}

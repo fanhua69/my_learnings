@@ -1,0 +1,43 @@
+#include <stdio.h>
+#include <string>
+#include <utility>
+#include <algorithm>
+#include <iostream>
+#include <vector>
+#include <deque>
+#include <stack>
+#include <list>
+#include <map>
+#include <set>
+#include <unordered_map>
+#include <unordered_set>
+#include <chrono>
+#include <thread>
+#include <mutex>
+#include <atomic>
+#include <condition_variable>
+#include <future>
+#include <filesystem>
+#include <functional>
+#include <numeric>
+#include <coroutine>
+#include <latch>
+#include <barrier>
+#include <semaphore>
+#include <regex>
+#include <random>
+#include <shared_mutex>
+#include <typeindex>
+#include <fstream>
+#include <exception>
+#include <any>
+#include <ranges>
+#include <concepts>
+#include <mdspan>
+#include "print.h"
+#include "my_timer.h"
+
+void print_thin_line();
+void print_thick_line();
+
+using namespace std;

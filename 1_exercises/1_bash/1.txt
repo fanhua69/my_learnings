@@ -1,0 +1,22 @@
+# 内容：
+# apple
+# apple
+# banana
+# cherry
+# cherry
+# cherry
+fdsa
+fsda
+fafdsa
+fdsa
+fsa
+
+
+fds
+a
+f
+sdaf
+as
+df
+EOF
+ssss

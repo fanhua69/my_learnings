@@ -1,0 +1,760 @@
+{
+  "title": {
+    "en": "SQL Query Optimization",
+    "zh": "SQL 查询优化与数据库性能工程"
+  },
+  "tags": [
+    "SQL Performance Tuning",
+    "Query Execution Engine",
+    "Indexing",
+    "Database Internals"
+  ],
+  "metadata": {
+    "level": "Beginner → Advanced",
+    "purpose": "Interview Preparation",
+    "databases": [
+      "MySQL",
+      "PostgreSQL"
+    ],
+    "target_stack": [
+      "C++ Backend"
+    ]
+  },
+  "parts": [
+    {
+      "part_number": 1,
+      "title": {
+        "zh": "SQL 查询优化基础",
+        "en": "SQL Query Optimization Fundamentals"
+      },
+      "description": "理解 SQL 查询优化的目标、基本原理和性能指标。",
+      "chapters": [
+        {
+          "chapter": "1.1",
+          "zh": "SQL 查询优化概述",
+          "en": "Introduction to SQL Query Optimization"
+        },
+        {
+          "chapter": "1.2",
+          "zh": "数据库查询处理流程",
+          "en": "Database Query Processing Pipeline"
+        },
+        {
+          "chapter": "1.3",
+          "zh": "SQL 语法与逻辑执行顺序",
+          "en": "SQL Logical Query Processing Order"
+        },
+        {
+          "chapter": "1.4",
+          "zh": "查询延迟与性能指标",
+          "en": "Query Latency and Performance Metrics"
+        },
+        {
+          "chapter": "1.5",
+          "zh": "吞吐量与并发查询",
+          "en": "Throughput and Concurrent Queries"
+        },
+        {
+          "chapter": "1.6",
+          "zh": "数据库性能瓶颈分析",
+          "en": "Database Performance Bottleneck Analysis"
+        },
+        {
+          "chapter": "1.7",
+          "zh": "OLTP 与 OLAP 查询优化",
+          "en": "OLTP vs. OLAP Query Optimization"
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "title": {
+        "zh": "数据库索引原理",
+        "en": "Database Indexing"
+      },
+      "description": "理解数据库如何通过索引减少数据搜索范围，以及不同索引结构的性能特点。",
+      "chapters": [
+        {
+          "chapter": "2.1",
+          "zh": "索引基础与工作原理",
+          "en": "Index Fundamentals and Internals"
+        },
+        {
+          "chapter": "2.2",
+          "zh": "B-Tree 与 B+Tree",
+          "en": "B-Tree and B+Tree"
+        },
+        {
+          "chapter": "2.3",
+          "zh": "聚簇索引与非聚簇索引",
+          "en": "Clustered vs. Non-Clustered Index"
+        },
+        {
+          "chapter": "2.4",
+          "zh": "主键索引与二级索引",
+          "en": "Primary and Secondary Indexes"
+        },
+        {
+          "chapter": "2.5",
+          "zh": "复合索引与最左前缀原则",
+          "en": "Composite Index and Leftmost Prefix Rule"
+        },
+        {
+          "chapter": "2.6",
+          "zh": "覆盖索引与索引下推",
+          "en": "Covering Index and Index Condition Pushdown"
+        },
+        {
+          "chapter": "2.7",
+          "zh": "唯一索引与普通索引",
+          "en": "Unique vs. Non-Unique Index"
+        },
+        {
+          "chapter": "2.8",
+          "zh": "Hash Index",
+          "en": "Hash Index"
+        },
+        {
+          "chapter": "2.9",
+          "zh": "Bitmap Index",
+          "en": "Bitmap Index"
+        },
+        {
+          "chapter": "2.10",
+          "zh": "Partial Index 与 Filtered Index",
+          "en": "Partial and Filtered Indexes"
+        },
+        {
+          "chapter": "2.11",
+          "zh": "索引选择性与基数",
+          "en": "Index Selectivity and Cardinality"
+        },
+        {
+          "chapter": "2.12",
+          "zh": "索引维护成本",
+          "en": "Index Maintenance Overhead"
+        },
+        {
+          "chapter": "2.13",
+          "zh": "索引设计与优化策略",
+          "en": "Index Design and Optimization Strategies"
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "title": {
+        "zh": "查询执行计划",
+        "en": "Query Execution Plans"
+      },
+      "description": "学习数据库如何解析 SQL、生成执行计划，以及如何通过执行计划发现性能问题。",
+      "chapters": [
+        {
+          "chapter": "3.1",
+          "zh": "SQL Parser 与查询解析",
+          "en": "SQL Parser and Query Parsing"
+        },
+        {
+          "chapter": "3.2",
+          "zh": "查询优化器",
+          "en": "Query Optimizer"
+        },
+        {
+          "chapter": "3.3",
+          "zh": "EXPLAIN 基础",
+          "en": "EXPLAIN Fundamentals"
+        },
+        {
+          "chapter": "3.4",
+          "zh": "EXPLAIN ANALYZE",
+          "en": "EXPLAIN ANALYZE"
+        },
+        {
+          "chapter": "3.5",
+          "zh": "Sequential Scan 与 Index Scan",
+          "en": "Sequential Scan vs. Index Scan"
+        },
+        {
+          "chapter": "3.6",
+          "zh": "Index Seek 与 Index Range Scan",
+          "en": "Index Seek and Index Range Scan"
+        },
+        {
+          "chapter": "3.7",
+          "zh": "Estimated Rows 与 Actual Rows",
+          "en": "Estimated vs. Actual Rows"
+        },
+        {
+          "chapter": "3.8",
+          "zh": "Cost-Based Optimization",
+          "en": "Cost-Based Optimization"
+        },
+        {
+          "chapter": "3.9",
+          "zh": "Statistics 与 Histograms",
+          "en": "Database Statistics and Histograms"
+        },
+        {
+          "chapter": "3.10",
+          "zh": "查询计划错误估算",
+          "en": "Cardinality Estimation Errors"
+        },
+        {
+          "chapter": "3.11",
+          "zh": "查询计划缓存",
+          "en": "Execution Plan Cache"
+        },
+        {
+          "chapter": "3.12",
+          "zh": "查询计划回归",
+          "en": "Execution Plan Regression"
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "title": {
+        "zh": "JOIN 查询优化",
+        "en": "JOIN Optimization"
+      },
+      "description": "理解多表关联查询的执行方式，以及不同 JOIN 算法的适用场景。",
+      "chapters": [
+        {
+          "chapter": "4.1",
+          "zh": "JOIN 基础",
+          "en": "JOIN Fundamentals"
+        },
+        {
+          "chapter": "4.2",
+          "zh": "Nested Loop Join",
+          "en": "Nested Loop Join"
+        },
+        {
+          "chapter": "4.3",
+          "zh": "Hash Join",
+          "en": "Hash Join"
+        },
+        {
+          "chapter": "4.4",
+          "zh": "Sort Merge Join",
+          "en": "Sort Merge Join"
+        },
+        {
+          "chapter": "4.5",
+          "zh": "JOIN 顺序优化",
+          "en": "Join Order Optimization"
+        },
+        {
+          "chapter": "4.6",
+          "zh": "JOIN 条件与索引设计",
+          "en": "Join Predicates and Index Design"
+        },
+        {
+          "chapter": "4.7",
+          "zh": "INNER JOIN 与 OUTER JOIN 优化",
+          "en": "INNER JOIN and OUTER JOIN Optimization"
+        },
+        {
+          "chapter": "4.8",
+          "zh": "子查询与相关子查询",
+          "en": "Subqueries and Correlated Subqueries"
+        },
+        {
+          "chapter": "4.9",
+          "zh": "EXISTS 与 IN 优化",
+          "en": "EXISTS vs. IN"
+        },
+        {
+          "chapter": "4.10",
+          "zh": "JOIN 与子查询的性能比较",
+          "en": "JOIN vs. Subquery Performance"
+        }
+      ]
+    },
+    {
+      "part_number": 5,
+      "title": {
+        "zh": "SQL 查询改写与优化",
+        "en": "SQL Query Rewriting"
+      },
+      "description": "通过改变 SQL 表达方式，减少不必要的数据扫描、计算和数据库操作。",
+      "chapters": [
+        {
+          "chapter": "5.1",
+          "zh": "WHERE 条件优化",
+          "en": "WHERE Clause Optimization"
+        },
+        {
+          "chapter": "5.2",
+          "zh": "Predicate Pushdown",
+          "en": "Predicate Pushdown"
+        },
+        {
+          "chapter": "5.3",
+          "zh": "Projection Pushdown",
+          "en": "Projection Pushdown"
+        },
+        {
+          "chapter": "5.4",
+          "zh": "避免 SELECT *",
+          "en": "Avoid SELECT *"
+        },
+        {
+          "chapter": "5.5",
+          "zh": "函数与索引失效",
+          "en": "Functions and Non-Sargable Predicates"
+        },
+        {
+          "chapter": "5.6",
+          "zh": "OR 条件优化",
+          "en": "OR Predicate Optimization"
+        },
+        {
+          "chapter": "5.7",
+          "zh": "UNION 与 UNION ALL",
+          "en": "UNION vs. UNION ALL"
+        },
+        {
+          "chapter": "5.8",
+          "zh": "DISTINCT 与 GROUP BY 优化",
+          "en": "DISTINCT and GROUP BY Optimization"
+        },
+        {
+          "chapter": "5.9",
+          "zh": "ORDER BY 与 LIMIT 优化",
+          "en": "ORDER BY and LIMIT Optimization"
+        },
+        {
+          "chapter": "5.10",
+          "zh": "分页查询优化",
+          "en": "Pagination Optimization"
+        },
+        {
+          "chapter": "5.11",
+          "zh": "CTE 与递归查询",
+          "en": "Common Table Expressions and Recursive Queries"
+        },
+        {
+          "chapter": "5.12",
+          "zh": "Window Functions 优化",
+          "en": "Window Function Optimization"
+        }
+      ]
+    },
+    {
+      "part_number": 6,
+      "title": {
+        "zh": "聚合与排序优化",
+        "en": "Aggregation and Sorting Optimization"
+      },
+      "description": "分析数据库在聚合、排序和分组操作中的 CPU、内存和磁盘开销。",
+      "chapters": [
+        {
+          "chapter": "6.1",
+          "zh": "聚合操作原理",
+          "en": "Aggregation Fundamentals"
+        },
+        {
+          "chapter": "6.2",
+          "zh": "Hash Aggregation",
+          "en": "Hash Aggregation"
+        },
+        {
+          "chapter": "6.3",
+          "zh": "Sort-Based Aggregation",
+          "en": "Sort-Based Aggregation"
+        },
+        {
+          "chapter": "6.4",
+          "zh": "GROUP BY 优化",
+          "en": "GROUP BY Optimization"
+        },
+        {
+          "chapter": "6.5",
+          "zh": "ORDER BY 优化",
+          "en": "ORDER BY Optimization"
+        },
+        {
+          "chapter": "6.6",
+          "zh": "External Sorting",
+          "en": "External Sorting"
+        },
+        {
+          "chapter": "6.7",
+          "zh": "临时表与临时文件",
+          "en": "Temporary Tables and Files"
+        },
+        {
+          "chapter": "6.8",
+          "zh": "内存不足与 Spill to Disk",
+          "en": "Memory Pressure and Spill to Disk"
+        }
+      ]
+    },
+    {
+      "part_number": 7,
+      "title": {
+        "zh": "数据库存储与 I/O 优化",
+        "en": "Database Storage and I/O Optimization"
+      },
+      "description": "从数据库存储引擎角度理解查询性能，包括 Buffer Pool、Page、磁盘 I/O 和缓存。",
+      "chapters": [
+        {
+          "chapter": "7.1",
+          "zh": "数据库存储结构",
+          "en": "Database Storage Architecture"
+        },
+        {
+          "chapter": "7.2",
+          "zh": "Page 与 Block",
+          "en": "Database Pages and Blocks"
+        },
+        {
+          "chapter": "7.3",
+          "zh": "Buffer Pool",
+          "en": "Buffer Pool"
+        },
+        {
+          "chapter": "7.4",
+          "zh": "Logical Read 与 Physical Read",
+          "en": "Logical vs. Physical Reads"
+        },
+        {
+          "chapter": "7.5",
+          "zh": "Sequential I/O 与 Random I/O",
+          "en": "Sequential vs. Random I/O"
+        },
+        {
+          "chapter": "7.6",
+          "zh": "Page Cache 与 OS Cache",
+          "en": "Page Cache and OS Cache"
+        },
+        {
+          "chapter": "7.7",
+          "zh": "Read Amplification",
+          "en": "Read Amplification"
+        },
+        {
+          "chapter": "7.8",
+          "zh": "Write Amplification",
+          "en": "Write Amplification"
+        },
+        {
+          "chapter": "7.9",
+          "zh": "数据压缩与存储优化",
+          "en": "Data Compression and Storage Optimization"
+        }
+      ]
+    },
+    {
+      "part_number": 8,
+      "title": {
+        "zh": "高并发与事务性能优化",
+        "en": "Concurrency and Transaction Optimization"
+      },
+      "description": "理解多个并发查询、事务锁竞争和数据库资源争用对性能的影响。",
+      "chapters": [
+        {
+          "chapter": "8.1",
+          "zh": "ACID 与事务基础",
+          "en": "ACID and Transaction Fundamentals"
+        },
+        {
+          "chapter": "8.2",
+          "zh": "Transaction Isolation Levels",
+          "en": "Transaction Isolation Levels"
+        },
+        {
+          "chapter": "8.3",
+          "zh": "MVCC",
+          "en": "Multi-Version Concurrency Control"
+        },
+        {
+          "chapter": "8.4",
+          "zh": "Row Lock 与 Table Lock",
+          "en": "Row Locks and Table Locks"
+        },
+        {
+          "chapter": "8.5",
+          "zh": "Deadlock 分析",
+          "en": "Deadlock Analysis"
+        },
+        {
+          "chapter": "8.6",
+          "zh": "Lock Contention",
+          "en": "Lock Contention"
+        },
+        {
+          "chapter": "8.7",
+          "zh": "Long-Running Transactions",
+          "en": "Long-Running Transactions"
+        },
+        {
+          "chapter": "8.8",
+          "zh": "Connection Pool 优化",
+          "en": "Database Connection Pool Optimization"
+        },
+        {
+          "chapter": "8.9",
+          "zh": "并发查询与资源竞争",
+          "en": "Concurrent Queries and Resource Contention"
+        },
+        {
+          "chapter": "8.10",
+          "zh": "Read Replica 与读写分离",
+          "en": "Read Replicas and Read/Write Splitting"
+        }
+      ]
+    },
+    {
+      "part_number": 9,
+      "title": {
+        "zh": "高级数据库优化技术",
+        "en": "Advanced Database Optimization"
+      },
+      "description": "学习适用于大型数据集和企业级系统的高级优化技术。",
+      "chapters": [
+        {
+          "chapter": "9.1",
+          "zh": "Table Partitioning",
+          "en": "Table Partitioning"
+        },
+        {
+          "chapter": "9.2",
+          "zh": "Sharding",
+          "en": "Database Sharding"
+        },
+        {
+          "chapter": "9.3",
+          "zh": "Materialized Views",
+          "en": "Materialized Views"
+        },
+        {
+          "chapter": "9.4",
+          "zh": "Query Result Caching",
+          "en": "Query Result Caching"
+        },
+        {
+          "chapter": "9.5",
+          "zh": "Prepared Statements",
+          "en": "Prepared Statements"
+        },
+        {
+          "chapter": "9.6",
+          "zh": "Parameter Sniffing",
+          "en": "Parameter Sniffing"
+        },
+        {
+          "chapter": "9.7",
+          "zh": "Adaptive Query Optimization",
+          "en": "Adaptive Query Optimization"
+        },
+        {
+          "chapter": "9.8",
+          "zh": "Parallel Query Execution",
+          "en": "Parallel Query Execution"
+        },
+        {
+          "chapter": "9.9",
+          "zh": "Columnar Storage",
+          "en": "Columnar Storage"
+        },
+        {
+          "chapter": "9.10",
+          "zh": "Vectorized Query Execution",
+          "en": "Vectorized Query Execution"
+        }
+      ]
+    },
+    {
+      "part_number": 10,
+      "title": {
+        "zh": "数据库性能监控与诊断",
+        "en": "Database Performance Monitoring"
+      },
+      "description": "建立性能监控体系，通过实际运行数据定位 SQL 性能问题。",
+      "chapters": [
+        {
+          "chapter": "10.1",
+          "zh": "Slow Query Log",
+          "en": "Slow Query Log"
+        },
+        {
+          "chapter": "10.2",
+          "zh": "Query Profiling",
+          "en": "Query Profiling"
+        },
+        {
+          "chapter": "10.3",
+          "zh": "Database Metrics",
+          "en": "Database Performance Metrics"
+        },
+        {
+          "chapter": "10.4",
+          "zh": "QPS 与 TPS",
+          "en": "Queries and Transactions Per Second"
+        },
+        {
+          "chapter": "10.5",
+          "zh": "Average、P95、P99 延迟",
+          "en": "Average, P95 and P99 Latency"
+        },
+        {
+          "chapter": "10.6",
+          "zh": "CPU 与 Memory Profiling",
+          "en": "CPU and Memory Profiling"
+        },
+        {
+          "chapter": "10.7",
+          "zh": "Database I/O Monitoring",
+          "en": "Database I/O Monitoring"
+        },
+        {
+          "chapter": "10.8",
+          "zh": "Performance Benchmarking",
+          "en": "Performance Benchmarking"
+        },
+        {
+          "chapter": "10.9",
+          "zh": "Load Testing 与 Stress Testing",
+          "en": "Load Testing and Stress Testing"
+        },
+        {
+          "chapter": "10.10",
+          "zh": "Performance Regression Testing",
+          "en": "Performance Regression Testing"
+        }
+      ]
+    },
+    {
+      "part_number": 11,
+      "title": {
+        "zh": "SQL 与 C++ 后端架构优化",
+        "en": "SQL and C++ Backend Integration"
+      },
+      "description": "这一部分是重点，将 SQL 优化与 C++ 高性能服务、低延迟架构结合起来。",
+      "chapters": [
+        {
+          "chapter": "11.1",
+          "zh": "C++ 服务与数据库交互",
+          "en": "C++ Database Interaction"
+        },
+        {
+          "chapter": "11.2",
+          "zh": "Database Connection Pool",
+          "en": "Database Connection Pool"
+        },
+        {
+          "chapter": "11.3",
+          "zh": "Prepared Statement 与参数绑定",
+          "en": "Prepared Statements and Parameter Binding"
+        },
+        {
+          "chapter": "11.4",
+          "zh": "批量查询与批量写入",
+          "en": "Batch Queries and Batch Writes"
+        },
+        {
+          "chapter": "11.5",
+          "zh": "N+1 Query Problem",
+          "en": "N+1 Query Problem"
+        },
+        {
+          "chapter": "11.6",
+          "zh": "Application-Level Caching",
+          "en": "Application-Level Caching"
+        },
+        {
+          "chapter": "11.7",
+          "zh": "Cache-Aside Pattern",
+          "en": "Cache-Aside Pattern"
+        },
+        {
+          "chapter": "11.8",
+          "zh": "Write-Through 与 Write-Behind",
+          "en": "Write-Through and Write-Behind"
+        },
+        {
+          "chapter": "11.9",
+          "zh": "数据库与消息队列数据同步",
+          "en": "Database and Message Queue Synchronization"
+        },
+        {
+          "chapter": "11.10",
+          "zh": "CDC 与增量数据更新",
+          "en": "Change Data Capture and Incremental Updates"
+        },
+        {
+          "chapter": "11.11",
+          "zh": "Database Bottleneck vs. Application Bottleneck",
+          "en": "Database vs. Application Bottlenecks"
+        },
+        {
+          "chapter": "11.12",
+          "zh": "Low-Latency Database Access",
+          "en": "Low-Latency Database Access"
+        }
+      ]
+    },
+    {
+      "part_number": 12,
+      "title": {
+        "zh": "企业级 SQL 优化实战",
+        "en": "Enterprise SQL Optimization Projects"
+      },
+      "description": "通过完整案例练习，从发现问题、分析执行计划到优化和验证。",
+      "chapters": [
+        {
+          "chapter": "12.1",
+          "zh": "百万级数据表查询优化",
+          "en": "Optimizing Queries on Million-Row Tables"
+        },
+        {
+          "chapter": "12.2",
+          "zh": "复合索引优化权限查询",
+          "en": "Composite Index Optimization for Entitlement Queries"
+        },
+        {
+          "chapter": "12.3",
+          "zh": "多表 JOIN 性能优化",
+          "en": "Multi-Table JOIN Optimization"
+        },
+        {
+          "chapter": "12.4",
+          "zh": "慢查询与执行计划诊断",
+          "en": "Slow Query and Execution Plan Diagnosis"
+        },
+        {
+          "chapter": "12.5",
+          "zh": "高并发读请求优化",
+          "en": "High-Concurrency Read Optimization"
+        },
+        {
+          "chapter": "12.6",
+          "zh": "批量数据同步优化",
+          "en": "Bulk Data Synchronization Optimization"
+        },
+        {
+          "chapter": "12.7",
+          "zh": "数据库与本地缓存协同",
+          "en": "Database and Local Cache Integration"
+        },
+        {
+          "chapter": "12.8",
+          "zh": "大规模数据分页优化",
+          "en": "Large-Scale Pagination Optimization"
+        },
+        {
+          "chapter": "12.9",
+          "zh": "数据库性能回归测试",
+          "en": "Database Performance Regression Testing"
+        },
+        {
+          "chapter": "12.10",
+          "zh": "Bloomberg Entitlement 架构案例",
+          "en": "Bloomberg Entitlement Architecture Case Study"
+        }
+      ]
+    }
+  ]
+}

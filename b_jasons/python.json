@@ -1,0 +1,691 @@
+
+{
+  "textbook": {
+    "title": "Python语言学习",
+    "title_en": "Python Language Learning",
+    "language": "zh-CN",
+    "bilingual": true,
+    "description": "系统学习 Python 编程语言、运行时、内部实现、生态系统和软件工程实践。",
+    "description_en": "A systematic study of Python language, runtime, implementation, ecosystem and software engineering.",
+    "target_versions": [
+      "Python 3.10",
+      "Python 3.11",
+      "Python 3.12",
+      "Python 3.13",
+      "Python 3.14",
+      "未来 Python 版本"
+    ],
+    "comparison_language": "Modern C++",
+    "chapters": [
+      {
+        "id": "01",
+        "title": "Python语言概述",
+        "title_en": "Introduction to Python",
+        "sections": [
+          "Python 的历史与发展",
+          "Python 的设计哲学",
+          "Python 的语言特征",
+          "Python 与 C++ 的比较",
+          "Python 的主要实现：CPython、PyPy、Jython、IronPython",
+          "Python 的应用领域与生态系统"
+        ]
+      },
+      {
+        "id": "02",
+        "title": "Python开发环境",
+        "title_en": "Python Development Environment",
+        "sections": [
+          "Python 的安装与版本管理",
+          "Python 解释器与交互式环境",
+          "Python 命令行接口",
+          "IDLE 与交互式开发",
+          "VS Code 与 PyCharm",
+          "Python 虚拟环境",
+          "pip 与软件包管理",
+          "uv 与现代 Python 工具链",
+          "Python 项目结构"
+        ]
+      },
+      {
+        "id": "03",
+        "title": "Python语法基础",
+        "title_en": "Python Syntax Fundamentals",
+        "sections": [
+          "Python 源代码与执行过程",
+          "缩进与代码块",
+          "注释与文档字符串",
+          "标识符与关键字",
+          "变量与赋值",
+          "基本输入与输出",
+          "表达式与语句",
+          "运算符与优先级",
+          "程序控制流程",
+          "条件语句：if、elif、else",
+          "循环语句：for 与 while",
+          "循环控制：break、continue、pass",
+          "结构化模式匹配：match 与 case"
+        ]
+      },
+      {
+        "id": "04",
+        "title": "Python内置数据类型",
+        "title_en": "Python Built-in Data Types",
+        "sections": [
+          "数值类型：int、float、complex",
+          "布尔类型：bool",
+          "字符串类型：str",
+          "字节类型：bytes 与 bytearray",
+          "列表：list",
+          "元组：tuple",
+          "集合：set 与 frozenset",
+          "字典：dict",
+          "空值类型：NoneType",
+          "范围对象：range",
+          "数据类型转换",
+          "可变对象与不可变对象",
+          "对象身份与对象相等性"
+        ]
+      },
+      {
+        "id": "05",
+        "title": "Python运算符与表达式",
+        "title_en": "Python Operators and Expressions",
+        "sections": [
+          "算术运算符",
+          "比较运算符",
+          "逻辑运算符",
+          "位运算符",
+          "赋值运算符",
+          "身份运算符",
+          "成员运算符",
+          "条件表达式",
+          "海象运算符（Walrus Operator）",
+          "运算符重载"
+        ]
+      },
+      {
+        "id": "06",
+        "title": "Python函数",
+        "title_en": "Python Functions",
+        "sections": [
+          "函数的定义与调用",
+          "函数参数与实参",
+          "位置参数与关键字参数",
+          "默认参数",
+          "可变长度参数",
+          "*args 与 **kwargs",
+          "仅限关键字参数与仅限位置参数",
+          "函数返回值",
+          "变量作用域与命名空间",
+          "LEGB 作用域规则",
+          "闭包（Closure）",
+          "装饰器（Decorator）",
+          "匿名函数（Lambda）",
+          "递归函数",
+          "一等函数（First-Class Function）",
+          "高阶函数（Higher-Order Function）"
+        ]
+      },
+      {
+        "id": "07",
+        "title": "Python面向对象编程",
+        "title_en": "Python Object-Oriented Programming",
+        "sections": [
+          "类与对象",
+          "属性与方法",
+          "实例变量与类变量",
+          "实例方法、类方法与静态方法",
+          "对象初始化：__init__",
+          "对象创建：__new__",
+          "继承机制",
+          "多重继承",
+          "方法解析顺序（MRO）",
+          "多态",
+          "封装",
+          "属性与描述符（Descriptor）",
+          "抽象基类（ABC）",
+          "协议与结构化类型",
+          "组合与继承的比较",
+          "数据类（Dataclass）"
+        ]
+      },
+      {
+        "id": "08",
+        "title": "Python对象模型与数据模型",
+        "title_en": "Python Object Model and Data Model",
+        "sections": [
+          "Python 中的一切皆对象",
+          "对象身份、类型与值",
+          "PyObject 与 PyVarObject",
+          "对象属性与属性访问",
+          "特殊方法与双下划线方法",
+          "__repr__ 与 __str__",
+          "__eq__ 与比较方法",
+          "__len__ 与容器协议",
+          "__iter__ 与 __next__",
+          "__call__ 与可调用对象",
+          "__getattr__ 与 __getattribute__",
+          "描述符协议",
+          "属性查找机制",
+          "元类（Metaclass）",
+          "类的创建协议"
+        ]
+      },
+      {
+        "id": "09",
+        "title": "Python模块与包",
+        "title_en": "Python Modules and Packages",
+        "sections": [
+          "模块与模块对象",
+          "Python 导入系统",
+          "import 与 from import",
+          "绝对导入与相对导入",
+          "模块搜索路径：sys.path",
+          "模块缓存：sys.modules",
+          "__name__ 与 __main__",
+          "包与 __init__.py",
+          "命名空间包",
+          "导入钩子（Import Hooks）",
+          "importlib 模块",
+          "循环导入问题",
+          "Python 模块加载的内部机制"
+        ]
+      },
+      {
+        "id": "10",
+        "title": "Python异常处理机制",
+        "title_en": "Python Exception Handling",
+        "sections": [
+          "错误与异常的区别",
+          "异常类层次结构",
+          "try、except 与 finally",
+          "else 子句",
+          "主动抛出异常",
+          "自定义异常类",
+          "异常链（Exception Chaining）",
+          "异常组（Exception Groups）",
+          "except* 语法",
+          "上下文管理器",
+          "异常处理最佳实践"
+        ]
+      },
+      {
+        "id": "11",
+        "title": "Python迭代器与生成器",
+        "title_en": "Python Iterators and Generators",
+        "sections": [
+          "可迭代对象",
+          "迭代器协议",
+          "迭代器的实现",
+          "生成器",
+          "yield 与 yield from",
+          "生成器表达式",
+          "生成器状态与生命周期",
+          "惰性求值",
+          "协程与生成器的发展关系",
+          "itertools 模块"
+        ]
+      },
+      {
+        "id": "12",
+        "title": "Python函数式编程",
+        "title_en": "Python Functional Programming",
+        "sections": [
+          "函数式编程的基本概念",
+          "纯函数",
+          "不可变性",
+          "map、filter 与 reduce",
+          "列表推导式",
+          "字典与集合推导式",
+          "函数组合",
+          "偏函数",
+          "functools 模块",
+          "itertools 模块",
+          "operator 模块"
+        ]
+      },
+      {
+        "id": "13",
+        "title": "Python类型系统与类型标注",
+        "title_en": "Python Type System and Type Hints",
+        "sections": [
+          "动态类型",
+          "强类型与弱类型",
+          "鸭子类型",
+          "类型标注",
+          "内置泛型类型",
+          "联合类型与可选类型",
+          "Literal 类型",
+          "TypedDict",
+          "Protocol 协议",
+          "泛型类型",
+          "TypeVar 与 ParamSpec",
+          "Callable 类型",
+          "类型别名",
+          "类型收窄",
+          "静态类型检查：mypy 与 pyright",
+          "运行时类型检查"
+        ]
+      },
+      {
+        "id": "14",
+        "title": "Python内存管理",
+        "title_en": "Python Memory Management",
+        "sections": [
+          "变量与对象引用",
+          "引用计数机制",
+          "垃圾回收机制",
+          "循环垃圾回收",
+          "内存分配机制",
+          "pymalloc 内存分配器",
+          "内存池与内存区域",
+          "对象生命周期",
+          "弱引用",
+          "内存视图（Memory View）",
+          "缓冲区协议（Buffer Protocol）",
+          "内存分析与性能诊断",
+          "内存泄漏问题",
+          "Python 与 C++ 内存管理的比较"
+        ]
+      },
+      {
+        "id": "15",
+        "title": "Python文件与输入输出",
+        "title_en": "Python File and I/O Operations",
+        "sections": [
+          "文件对象",
+          "open 函数与文件打开模式",
+          "文本文件与二进制文件",
+          "字符编码与解码",
+          "缓冲输入输出",
+          "上下文管理器与 with 语句",
+          "pathlib 路径处理",
+          "文件系统操作",
+          "临时文件",
+          "pickle 序列化",
+          "JSON 数据处理",
+          "CSV 数据处理",
+          "内存映射文件"
+        ]
+      },
+      {
+        "id": "16",
+        "title": "Python标准库",
+        "title_en": "Python Standard Library",
+        "sections": [
+          "操作系统接口：os 与 sys",
+          "路径处理：pathlib",
+          "子进程管理：subprocess",
+          "文件操作：shutil",
+          "文件匹配：glob",
+          "正则表达式：re",
+          "日期与时间：datetime 与 time",
+          "容器扩展：collections",
+          "枚举类型：enum",
+          "迭代工具：itertools",
+          "函数工具：functools",
+          "运算符工具：operator",
+          "日志系统：logging",
+          "命令行参数：argparse",
+          "配置文件：configparser",
+          "JSON 数据处理",
+          "SQLite 数据库：sqlite3",
+          "网络通信：socket",
+          "二进制数据处理：struct",
+          "哈希算法：hashlib",
+          "线程编程：threading",
+          "多进程编程：multiprocessing",
+          "并发执行框架：concurrent.futures"
+        ]
+      },
+      {
+        "id": "17",
+        "title": "Python并发与多线程",
+        "title_en": "Python Concurrency and Multithreading",
+        "sections": [
+          "并发与并行",
+          "进程与线程",
+          "线程生命周期",
+          "线程创建与管理",
+          "线程同步机制",
+          "互斥锁（Mutex）",
+          "递归锁（RLock）",
+          "条件变量（Condition Variable）",
+          "信号量（Semaphore）",
+          "事件对象（Event）",
+          "竞态条件（Race Condition）",
+          "死锁（Deadlock）",
+          "线程池（Thread Pool）",
+          "全局解释器锁（GIL）",
+          "GIL 的内部实现机制",
+          "无 GIL Python（Free-Threaded Python）",
+          "Python 与 C++ 内存模型的比较",
+          "原生扩展模块的线程安全"
+        ]
+      },
+      {
+        "id": "18",
+        "title": "Python多进程编程",
+        "title_en": "Python Multiprocessing",
+        "sections": [
+          "进程创建",
+          "multiprocessing 模块",
+          "进程生命周期",
+          "进程间通信",
+          "管道与队列",
+          "共享内存",
+          "进程同步机制",
+          "进程池",
+          "进程启动方式：spawn、fork 与 forkserver",
+          "进程间数据传递",
+          "多进程性能与开销"
+        ]
+      },
+      {
+        "id": "19",
+        "title": "Python异步编程",
+        "title_en": "Python Asynchronous Programming",
+        "sections": [
+          "同步编程与异步编程",
+          "阻塞 I/O 与非阻塞 I/O",
+          "协程的基本概念",
+          "async 与 await",
+          "asyncio 模块",
+          "事件循环（Event Loop）",
+          "任务与 Future",
+          "协程调度机制",
+          "异步上下文管理器",
+          "异步迭代器",
+          "asyncio.gather",
+          "TaskGroup 任务组",
+          "任务取消与超时处理",
+          "异步同步原语",
+          "异步生成器",
+          "异步编程、线程与进程的比较"
+        ]
+      },
+      {
+        "id": "20",
+        "title": "Python网络编程与分布式编程",
+        "title_en": "Python Networking and Distributed Programming",
+        "sections": [
+          "TCP 与 UDP 协议",
+          "Socket 编程",
+          "客户端与服务器架构",
+          "HTTP 与 HTTPS",
+          "REST API",
+          "JSON API",
+          "HTTP 客户端编程",
+          "WebSocket 通信",
+          "网络并发编程",
+          "数据序列化协议",
+          "消息队列",
+          "分布式系统基础"
+        ]
+      },
+      {
+        "id": "21",
+        "title": "Python数据库编程",
+        "title_en": "Python Database Programming",
+        "sections": [
+          "数据库基本概念",
+          "Python DB-API 2.0",
+          "SQLite 数据库",
+          "PostgreSQL 数据库",
+          "MySQL 数据库",
+          "Oracle 数据库",
+          "数据库连接管理",
+          "数据库连接池",
+          "数据库事务",
+          "对象关系映射（ORM）",
+          "SQLAlchemy",
+          "异步数据库访问"
+        ]
+      },
+      {
+        "id": "22",
+        "title": "Python测试与调试",
+        "title_en": "Python Testing and Debugging",
+        "sections": [
+          "软件测试基础",
+          "unittest 测试框架",
+          "pytest 测试框架",
+          "测试夹具（Fixture）",
+          "模拟与打桩（Mocking and Patching）",
+          "参数化测试",
+          "测试覆盖率",
+          "pdb 调试器",
+          "VS Code 调试器",
+          "日志与诊断",
+          "基于属性的测试",
+          "Hypothesis 测试工具",
+          "性能回归测试"
+        ]
+      },
+      {
+        "id": "23",
+        "title": "Python性能优化",
+        "title_en": "Python Performance Optimization",
+        "sections": [
+          "Python 性能特征",
+          "cProfile 性能分析",
+          "timeit 性能测量",
+          "内存性能分析",
+          "算法优化",
+          "数据结构选择与优化",
+          "向量化计算",
+          "NumPy 性能优化",
+          "Cython",
+          "Numba",
+          "PyPy JIT 编译",
+          "CPython 自适应解释器",
+          "Python 字节码",
+          "dis 字节码分析模块",
+          "Python 与 C++ 性能比较"
+        ]
+      },
+      {
+        "id": "24",
+        "title": "Python内部机制与CPython架构",
+        "title_en": "Python Internals and CPython Architecture",
+        "sections": [
+          "Python 语言规范与 CPython 实现的区别",
+          "CPython 源代码架构",
+          "词法分析与词法单元",
+          "语法分析与语法规则",
+          "抽象语法树（AST）",
+          "编译器处理流程",
+          "代码对象（Code Object）",
+          "字节码（Bytecode）",
+          "Python 虚拟机",
+          "解释器执行循环",
+          "PyObject 对象结构",
+          "类型对象与 PyTypeObject",
+          "属性访问的内部实现",
+          "函数调用的内部实现",
+          "栈帧对象（Frame Object）",
+          "引用计数的内部实现",
+          "垃圾回收器的内部实现",
+          "模块导入的内部实现",
+          "自适应解释器",
+          "JIT 编译技术的发展"
+        ]
+      },
+      {
+        "id": "25",
+        "title": "Python C API与扩展开发",
+        "title_en": "Python C API and Extension Development",
+        "sections": [
+          "Python C API 概述",
+          "在 C 和 C++ 程序中嵌入 Python",
+          "使用 C 扩展 Python",
+          "PyObject 与引用所有权",
+          "新引用与借用引用",
+          "引用计数 API",
+          "Python 异常处理 API",
+          "从 C++ 调用 Python",
+          "从 Python 调用 C++",
+          "CPython 扩展模块",
+          "Python 有限 API（Limited API）",
+          "稳定 ABI（Stable ABI）",
+          "pybind11",
+          "Cython 扩展开发",
+          "扩展模块的线程安全",
+          "无 GIL 环境下的扩展兼容性"
+        ]
+      },
+      {
+        "id": "26",
+        "title": "Python元编程",
+        "title_en": "Python Metaprogramming",
+        "sections": [
+          "动态属性访问",
+          "动态类创建",
+          "高级装饰器",
+          "高级描述符",
+          "高级元类",
+          "抽象语法树操作",
+          "代码生成",
+          "exec 与 eval",
+          "反射与内省",
+          "inspect 模块",
+          "动态模块导入",
+          "插件架构设计"
+        ]
+      },
+      {
+        "id": "27",
+        "title": "Python包管理与软件发布",
+        "title_en": "Python Packaging and Distribution",
+        "sections": [
+          "Python 包管理生态系统",
+          "pyproject.toml 配置文件",
+          "PEP 517 与 PEP 518",
+          "构建后端",
+          "setuptools",
+          "Hatchling",
+          "Wheel 与源码分发包",
+          "pip 包管理工具",
+          "uv 包管理工具",
+          "依赖解析机制",
+          "依赖锁定文件",
+          "虚拟环境管理",
+          "发布到 PyPI",
+          "版本管理与语义化版本"
+        ]
+      },
+      {
+        "id": "28",
+        "title": "Python代码质量与软件工程",
+        "title_en": "Python Code Quality and Software Engineering",
+        "sections": [
+          "PEP 8 编码规范",
+          "PEP 20 Python 设计哲学",
+          "代码可读性与可维护性",
+          "代码组织与模块化",
+          "Python 中的 SOLID 原则",
+          "设计模式",
+          "代码重构",
+          "Ruff 代码检查工具",
+          "Black 代码格式化工具",
+          "isort 导入排序工具",
+          "mypy 与 pyright 类型检查",
+          "Pre-Commit 自动检查",
+          "Git 工作流",
+          "持续集成与持续交付（CI/CD）",
+          "Sphinx 技术文档",
+          "Python 项目架构设计"
+        ]
+      },
+      {
+        "id": "29",
+        "title": "Python安全编程",
+        "title_en": "Python Security",
+        "sections": [
+          "Python 安全基础",
+          "输入数据验证",
+          "SQL 注入",
+          "命令注入",
+          "反序列化安全风险",
+          "pickle 安全问题",
+          "第三方依赖安全",
+          "敏感信息管理",
+          "密码学基础",
+          "安全编码实践"
+        ]
+      },
+      {
+        "id": "30",
+        "title": "Python科学计算与数据处理",
+        "title_en": "Python Scientific Computing and Data Processing",
+        "sections": [
+          "NumPy 基础",
+          "数组内存布局",
+          "向量化计算",
+          "Pandas 数据处理",
+          "Matplotlib 数据可视化",
+          "SciPy 科学计算",
+          "Jupyter Notebook",
+          "数据处理流水线",
+          "数值计算",
+          "Python 与 MATLAB 的比较"
+        ]
+      },
+      {
+        "id": "31",
+        "title": "Python应用开发",
+        "title_en": "Python Application Development",
+        "sections": [
+          "命令行应用程序开发",
+          "Flask Web 开发框架",
+          "FastAPI Web 开发框架",
+          "Django Web 开发框架",
+          "RESTful 服务开发",
+          "微服务架构",
+          "后台任务处理",
+          "任务队列",
+          "应用程序配置管理",
+          "应用部署"
+        ]
+      },
+      {
+        "id": "32",
+        "title": "Python语言演进与未来发展",
+        "title_en": "Python Language Evolution",
+        "sections": [
+          "Python 2 到 Python 3 的迁移",
+          "Python 3.5 与 async/await",
+          "Python 3.6 与类型标注",
+          "Python 3.7 与数据类",
+          "Python 3.8 与海象运算符",
+          "Python 3.9 与内置泛型",
+          "Python 3.10 与结构化模式匹配",
+          "Python 3.11 与性能改进",
+          "Python 3.12 与语言特性改进",
+          "Python 3.13 与无 GIL 构建",
+          "Python 3.14 与最新语言发展",
+          "PEP 提案流程",
+          "Python 增强提案（PEP）",
+          "Python 未来发展方向"
+        ]
+      },
+      {
+        "id": "33",
+        "title": "Python高级实战项目",
+        "title_en": "Advanced Python Projects",
+        "sections": [
+          "开发一个命令行工具",
+          "开发一个 Python 软件包",
+          "实现一个线程池",
+          "实现一个异步 HTTP 客户端",
+          "实现一个 TCP 服务器",
+          "实现一个数据库连接池",
+          "开发一个 Python C++ 扩展",
+          "实现一个插件系统",
+          "分析并优化 Python 应用程序性能",
+          "在 C++ 应用程序中嵌入 Python"
+        ]
+      }
+    ]
+  }
+}

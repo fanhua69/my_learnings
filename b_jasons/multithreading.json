@@ -1,0 +1,1237 @@
+
+{
+  "title": "C++ 多线程编程（C++ Multithreaded Programming）",
+  "language": "zh-CN",
+  "description": "系统学习现代 C++ 多线程与并发编程，从操作系统线程模型、CPU 并行执行基础开始，逐步掌握 std::thread、互斥锁、条件变量、原子操作、C++ 内存模型、无锁数据结构、并发设计模式、性能优化及低延迟系统设计。以 C++11 为基础，覆盖 C++14、C++17、C++20、C++23，并跟踪 C++26 的并发特性。",
+  "navigation": {
+    "mode": "depth_first_all_index_pages"
+  },
+  "parts": [
+    {
+      "title": "第一部分：并发编程基础（Fundamentals of Concurrent Programming）",
+      "slug": "01_concurrency_fundamentals",
+      "intro": "介绍并发编程的基本概念、发展历史、线程与进程的区别、并行执行原理，以及 C++ 并发编程的发展历程。",
+      "sections": [
+        {
+          "title": "1.1 并发与并行基础（Concurrency and Parallelism Fundamentals）",
+          "slug": "01_01_concurrency_and_parallelism",
+          "intro": "理解并发、并行、同步、异步等核心概念，以及它们在软件工程中的应用。",
+          "subsections": [
+            {
+              "title": "1.1.1 并发与并行（Concurrency vs Parallelism）",
+              "slug": "01_01_01_concurrency_vs_parallelism",
+              "intro": "区分 Concurrency 和 Parallelism，理解逻辑上的同时推进与物理上的同时执行。"
+            },
+            {
+              "title": "1.1.2 同步与异步（Synchronous vs Asynchronous）",
+              "slug": "01_01_02_synchronous_vs_asynchronous",
+              "intro": "理解同步执行、异步执行、阻塞与非阻塞之间的区别。"
+            },
+            {
+              "title": "1.1.3 串行、并发与并行执行模型（Serial, Concurrent and Parallel Execution Models）",
+              "slug": "01_01_03_execution_models",
+              "intro": "分析不同执行模型的执行流程、资源使用和适用场景。"
+            },
+            {
+              "title": "1.1.4 CPU 核心与硬件线程（CPU Cores and Hardware Threads）",
+              "slug": "01_01_04_cpu_cores_and_hardware_threads",
+              "intro": "介绍物理核心、逻辑核心、SMT 和 Hyper-Threading。"
+            },
+            {
+              "title": "1.1.5 Amdahl 定律与并行加速比（Amdahl's Law and Speedup）",
+              "slug": "01_01_05_amdahls_law",
+              "intro": "使用 Amdahl 定律分析并行程序的理论加速上限。"
+            },
+            {
+              "title": "1.1.6 Gustafson 定律（Gustafson's Law）",
+              "slug": "01_01_06_gustafsons_law",
+              "intro": "理解随着计算规模增长，并行计算能力如何影响加速比。"
+            },
+            {
+              "title": "1.1.7 并发编程的适用场景（Use Cases of Concurrent Programming）",
+              "slug": "01_01_07_concurrency_use_cases",
+              "intro": "分析服务器、数据库、GUI、游戏引擎和低延迟交易系统中的并发应用。"
+            }
+          ]
+        },
+        {
+          "title": "1.2 进程与线程（Processes and Threads）",
+          "slug": "01_02_processes_and_threads",
+          "intro": "介绍操作系统中的进程、线程、线程调度、上下文切换和共享资源。",
+          "subsections": [
+            {
+              "title": "1.2.1 进程模型（Process Model）",
+              "slug": "01_02_01_process_model",
+              "intro": "理解进程的地址空间、资源所有权和进程生命周期。"
+            },
+            {
+              "title": "1.2.2 线程模型（Thread Model）",
+              "slug": "01_02_02_thread_model",
+              "intro": "理解线程的执行状态、线程栈、寄存器和线程局部资源。"
+            },
+            {
+              "title": "1.2.3 进程与线程的区别（Processes vs Threads）",
+              "slug": "01_02_03_processes_vs_threads",
+              "intro": "比较进程与线程在资源隔离、通信、创建成本和调度方面的差异。"
+            },
+            {
+              "title": "1.2.4 用户态线程与内核态线程（User Threads vs Kernel Threads）",
+              "slug": "01_02_04_user_threads_vs_kernel_threads",
+              "intro": "介绍用户级线程、内核级线程及其调度机制。"
+            },
+            {
+              "title": "1.2.5 上下文切换（Context Switching）",
+              "slug": "01_02_05_context_switching",
+              "intro": "分析线程上下文切换的过程、成本和性能影响。"
+            },
+            {
+              "title": "1.2.6 线程调度（Thread Scheduling）",
+              "slug": "01_02_06_thread_scheduling",
+              "intro": "介绍操作系统线程调度、时间片、优先级和抢占式调度。"
+            },
+            {
+              "title": "1.2.7 线程状态与生命周期（Thread States and Lifecycle）",
+              "slug": "01_02_07_thread_states",
+              "intro": "理解线程创建、运行、阻塞、唤醒和终止等状态转换。"
+            }
+          ]
+        },
+        {
+          "title": "1.3 C++ 并发编程的发展历程（Evolution of C++ Concurrency）",
+          "slug": "01_03_cpp_concurrency_evolution",
+          "intro": "了解 C++11 之前的线程编程方式，以及 C++ 标准库并发能力的发展。",
+          "subsections": [
+            {
+              "title": "1.3.1 C++11 之前的多线程编程（Pre-C++11 Multithreading）",
+              "slug": "01_03_01_pre_cpp11_multithreading",
+              "intro": "介绍 POSIX Threads、Windows Threads 和 Boost.Thread。"
+            },
+            {
+              "title": "1.3.2 C++11 并发模型（C++11 Concurrency Model）",
+              "slug": "01_03_02_cpp11_concurrency",
+              "intro": "介绍 std::thread、mutex、condition_variable、atomic 和 future。"
+            },
+            {
+              "title": "1.3.3 C++14 并发增强（C++14 Concurrency Improvements）",
+              "slug": "01_03_03_cpp14_concurrency",
+              "intro": "介绍 C++14 在线程局部存储、泛型 Lambda 和并发编程方面的改进。"
+            },
+            {
+              "title": "1.3.4 C++17 并行算法（C++17 Parallel Algorithms）",
+              "slug": "01_03_04_cpp17_parallel_algorithms",
+              "intro": "介绍 Execution Policies 和标准算法的并行执行能力。"
+            },
+            {
+              "title": "1.3.5 C++20 并发增强（C++20 Concurrency Improvements）",
+              "slug": "01_03_05_cpp20_concurrency",
+              "intro": "介绍 std::jthread、stop_token、semaphore、latch、barrier 和 atomic wait。"
+            },
+            {
+              "title": "1.3.6 C++23 并发增强（C++23 Concurrency Improvements）",
+              "slug": "01_03_06_cpp23_concurrency",
+              "intro": "介绍 C++23 对并发编程、执行控制和相关标准库设施的改进。"
+            },
+            {
+              "title": "1.3.7 C++26 并发发展方向（C++26 Concurrency Roadmap）",
+              "slug": "01_03_07_cpp26_concurrency",
+              "intro": "跟踪 C++26 并发相关标准化进展，包括执行控制和并发设施的演进。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第二部分：std::thread 与线程管理（Thread Management）",
+      "slug": "02_thread_management",
+      "intro": "掌握现代 C++ 线程创建、启动、参数传递、线程生命周期管理以及线程间的数据共享。",
+      "sections": [
+        {
+          "title": "2.1 std::thread 基础（std::thread Fundamentals）",
+          "slug": "02_01_std_thread",
+          "intro": "介绍 std::thread 的类型、构造方式和基本操作。",
+          "subsections": [
+            {
+              "title": "2.1.1 创建线程（Creating Threads）",
+              "slug": "02_01_01_creating_threads",
+              "intro": "使用函数、Lambda 和函数对象创建线程。"
+            },
+            {
+              "title": "2.1.2 线程参数传递（Passing Arguments to Threads）",
+              "slug": "02_01_02_passing_arguments",
+              "intro": "学习线程参数的值传递、引用传递和 std::ref。"
+            },
+            {
+              "title": "2.1.3 Lambda 与线程（Lambda Expressions and Threads）",
+              "slug": "02_01_03_lambda_and_threads",
+              "intro": "使用 Lambda 捕获局部变量并在线程中执行任务。"
+            },
+            {
+              "title": "2.1.4 线程成员函数（Thread Member Functions）",
+              "slug": "02_01_04_thread_member_functions",
+              "intro": "掌握 joinable、join、detach、get_id 和 hardware_concurrency。"
+            },
+            {
+              "title": "2.1.5 join 与 detach（Joining and Detaching Threads）",
+              "slug": "02_01_05_join_and_detach",
+              "intro": "理解等待线程结束与分离线程的区别、使用条件和风险。"
+            },
+            {
+              "title": "2.1.6 线程异常处理（Thread Exception Handling）",
+              "slug": "02_01_06_thread_exception_handling",
+              "intro": "理解线程函数中的异常传播限制和异常传递机制。"
+            },
+            {
+              "title": "2.1.7 线程生命周期管理（Thread Lifecycle Management）",
+              "slug": "02_01_07_thread_lifecycle",
+              "intro": "分析线程对象析构、joinable 状态和 std::terminate。"
+            }
+          ]
+        },
+        {
+          "title": "2.2 线程安全的资源管理（Thread-Safe Resource Management）",
+          "slug": "02_02_thread_safe_resource_management",
+          "intro": "学习通过 RAII 和所有权管理降低线程生命周期管理错误。",
+          "subsections": [
+            {
+              "title": "2.2.1 RAII 与线程管理（RAII and Thread Management）",
+              "slug": "02_02_01_raii_thread_management",
+              "intro": "使用资源获取即初始化原则管理线程资源。"
+            },
+            {
+              "title": "2.2.2 scoped_thread（Scoped Thread）",
+              "slug": "02_02_02_scoped_thread",
+              "intro": "实现作用域绑定的线程管理包装类。"
+            },
+            {
+              "title": "2.2.3 std::jthread（C++20）",
+              "slug": "02_02_03_jthread",
+              "intro": "掌握自动 join 和协作式停止机制。"
+            },
+            {
+              "title": "2.2.4 线程所有权转移（Thread Ownership Transfer）",
+              "slug": "02_02_04_thread_ownership",
+              "intro": "理解 std::thread 的移动语义及线程所有权管理。"
+            },
+            {
+              "title": "2.2.5 线程安全的对象生命周期（Thread-Safe Object Lifetime）",
+              "slug": "02_02_05_object_lifetime",
+              "intro": "分析线程访问对象时的生命周期问题和悬空引用风险。"
+            }
+          ]
+        },
+        {
+          "title": "2.3 线程间通信基础（Inter-Thread Communication）",
+          "slug": "02_03_inter_thread_communication",
+          "intro": "介绍线程间数据传递、共享状态和通信方式。",
+          "subsections": [
+            {
+              "title": "2.3.1 共享变量（Shared Variables）",
+              "slug": "02_03_01_shared_variables",
+              "intro": "理解多个线程访问共享变量时的行为。"
+            },
+            {
+              "title": "2.3.2 按值传递与按引用传递（Pass by Value vs Reference）",
+              "slug": "02_03_02_value_vs_reference",
+              "intro": "分析线程参数传递与对象生命周期之间的关系。"
+            },
+            {
+              "title": "2.3.3 消息传递（Message Passing）",
+              "slug": "02_03_03_message_passing",
+              "intro": "通过消息队列实现线程间解耦通信。"
+            },
+            {
+              "title": "2.3.4 共享内存通信（Shared Memory Communication）",
+              "slug": "02_03_04_shared_memory",
+              "intro": "介绍共享状态、同步保护和数据可见性。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第三部分：互斥与同步机制（Mutexes and Synchronization）",
+      "slug": "03_mutexes_and_synchronization",
+      "intro": "深入学习互斥锁、条件变量、读写锁和其他同步原语，掌握正确保护共享资源的方法。",
+      "sections": [
+        {
+          "title": "3.1 互斥锁（Mutexes）",
+          "slug": "03_01_mutexes",
+          "intro": "理解互斥锁的工作原理、使用方法和性能特点。",
+          "subsections": [
+            {
+              "title": "3.1.1 数据竞争（Data Race）",
+              "slug": "03_01_01_data_race",
+              "intro": "理解 C++ 内存模型中的 Data Race，以及未同步访问共享内存的后果。"
+            },
+            {
+              "title": "3.1.2 竞态条件（Race Condition）",
+              "slug": "03_01_02_race_condition",
+              "intro": "理解程序执行结果依赖执行时序的竞态条件，以及它与 Data Race 的区别。"
+            },
+            {
+              "title": "3.1.3 std::mutex",
+              "slug": "03_01_03_std_mutex",
+              "intro": "掌握 std::mutex 的 lock、unlock 和 try_lock。"
+            },
+            {
+              "title": "3.1.4 std::lock_guard",
+              "slug": "03_01_04_lock_guard",
+              "intro": "使用 RAII 自动管理互斥锁的加锁和解锁。"
+            },
+            {
+              "title": "3.1.5 std::unique_lock",
+              "slug": "03_01_05_unique_lock",
+              "intro": "掌握延迟加锁、手动解锁、移动语义和条件变量配合使用。"
+            },
+            {
+              "title": "3.1.6 std::scoped_lock（C++17）",
+              "slug": "03_01_06_scoped_lock",
+              "intro": "使用 scoped_lock 同时管理多个互斥锁，降低死锁风险。"
+            },
+            {
+              "title": "3.1.7 std::recursive_mutex",
+              "slug": "03_01_07_recursive_mutex",
+              "intro": "理解递归互斥锁及其适用场景和设计局限。"
+            },
+            {
+              "title": "3.1.8 std::timed_mutex",
+              "slug": "03_01_08_timed_mutex",
+              "intro": "掌握带超时控制的互斥锁。"
+            },
+            {
+              "title": "3.1.9 std::shared_mutex（C++17）",
+              "slug": "03_01_09_shared_mutex",
+              "intro": "学习读写锁及共享锁和独占锁的区别。"
+            }
+          ]
+        },
+        {
+          "title": "3.2 条件变量（Condition Variables）",
+          "slug": "03_02_condition_variables",
+          "intro": "学习线程等待、通知、生产者消费者模型以及条件变量的正确使用方法。",
+          "subsections": [
+            {
+              "title": "3.2.1 std::condition_variable",
+              "slug": "03_02_01_condition_variable",
+              "intro": "掌握 wait、notify_one 和 notify_all。"
+            },
+            {
+              "title": "3.2.2 条件谓词（Condition Predicate）",
+              "slug": "03_02_02_condition_predicate",
+              "intro": "使用谓词版本 wait 防止错误唤醒导致的逻辑问题。"
+            },
+            {
+              "title": "3.2.3 虚假唤醒（Spurious Wakeup）",
+              "slug": "03_02_03_spurious_wakeup",
+              "intro": "理解虚假唤醒及循环检查条件的必要性。"
+            },
+            {
+              "title": "3.2.4 std::condition_variable_any",
+              "slug": "03_02_04_condition_variable_any",
+              "intro": "了解 condition_variable_any 支持的通用锁类型。"
+            },
+            {
+              "title": "3.2.5 超时等待（Timed Waiting）",
+              "slug": "03_02_05_timed_waiting",
+              "intro": "学习 wait_for 和 wait_until。"
+            },
+            {
+              "title": "3.2.6 等待与通知的正确设计（Correct Wait and Notify Design）",
+              "slug": "03_02_06_wait_notify_design",
+              "intro": "分析通知丢失、等待条件和互斥锁之间的关系。"
+            }
+          ]
+        },
+        {
+          "title": "3.3 其他同步原语（Other Synchronization Primitives）",
+          "slug": "03_03_other_synchronization_primitives",
+          "intro": "学习信号量、屏障、倒计时门闩和原子等待等同步工具。",
+          "subsections": [
+            {
+              "title": "3.3.1 std::counting_semaphore（C++20）",
+              "slug": "03_03_01_counting_semaphore",
+              "intro": "使用计数信号量控制并发访问数量。"
+            },
+            {
+              "title": "3.3.2 std::binary_semaphore（C++20）",
+              "slug": "03_03_02_binary_semaphore",
+              "intro": "理解二元信号量及其在线程同步中的应用。"
+            },
+            {
+              "title": "3.3.3 std::latch（C++20）",
+              "slug": "03_03_03_latch",
+              "intro": "使用一次性倒计时门闩协调多个线程。"
+            },
+            {
+              "title": "3.3.4 std::barrier（C++20）",
+              "slug": "03_03_04_barrier",
+              "intro": "使用可重复使用的屏障同步多个线程执行阶段。"
+            },
+            {
+              "title": "3.3.5 atomic wait 和 notify（C++20）",
+              "slug": "03_03_05_atomic_wait_notify",
+              "intro": "学习原子对象的等待和通知机制。"
+            }
+          ]
+        },
+        {
+          "title": "3.4 死锁与锁管理（Deadlocks and Lock Management）",
+          "slug": "03_04_deadlocks",
+          "intro": "分析死锁的成因、必要条件及预防和检测方法。",
+          "subsections": [
+            {
+              "title": "3.4.1 死锁的四个必要条件（Four Necessary Conditions of Deadlock）",
+              "slug": "03_04_01_deadlock_conditions",
+              "intro": "理解互斥、占有并等待、不可抢占和循环等待。"
+            },
+            {
+              "title": "3.4.2 锁顺序与层级（Lock Ordering and Hierarchies）",
+              "slug": "03_04_02_lock_ordering",
+              "intro": "通过统一锁顺序消除循环等待。"
+            },
+            {
+              "title": "3.4.3 std::lock（C++11）",
+              "slug": "03_04_03_std_lock",
+              "intro": "理解同时获取多个互斥锁的死锁避免算法。"
+            },
+            {
+              "title": "3.4.4 std::try_lock（C++11）",
+              "slug": "03_04_04_std_try_lock",
+              "intro": "学习多锁尝试获取机制。"
+            },
+            {
+              "title": "3.4.5 死锁检测与诊断（Deadlock Detection and Diagnosis）",
+              "slug": "03_04_05_deadlock_detection",
+              "intro": "使用调试工具、线程堆栈和锁依赖关系定位死锁。"
+            },
+            {
+              "title": "3.4.6 活锁与饥饿（Livelock and Starvation）",
+              "slug": "03_04_06_livelock_and_starvation",
+              "intro": "理解活锁、饥饿和死锁的区别。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第四部分：C++ 内存模型与原子操作（Memory Model and Atomic Operations）",
+      "slug": "04_memory_model_and_atomic_operations",
+      "intro": "深入理解 C++ 内存模型、内存可见性、原子性、内存顺序和 Happens-Before 关系。这是掌握高性能并发与无锁编程的核心部分。",
+      "sections": [
+        {
+          "title": "4.1 C++ 内存模型（C++ Memory Model）",
+          "slug": "04_01_cpp_memory_model",
+          "intro": "理解 C++ 多线程环境下对象访问、内存可见性和执行顺序的正式语义。",
+          "subsections": [
+            {
+              "title": "4.1.1 内存模型基础（Memory Model Fundamentals）",
+              "slug": "04_01_01_memory_model_fundamentals",
+              "intro": "介绍抽象机、对象、内存位置和多线程访问规则。"
+            },
+            {
+              "title": "4.1.2 原子性（Atomicity）",
+              "slug": "04_01_02_atomicity",
+              "intro": "理解操作不可分割执行的概念。"
+            },
+            {
+              "title": "4.1.3 可见性（Visibility）",
+              "slug": "04_01_03_visibility",
+              "intro": "分析一个线程的写入如何被其他线程观察到。"
+            },
+            {
+              "title": "4.1.4 指令重排序（Instruction Reordering）",
+              "slug": "04_01_04_instruction_reordering",
+              "intro": "理解编译器和处理器重排序及其对并发程序的影响。"
+            },
+            {
+              "title": "4.1.5 Sequenced-Before",
+              "slug": "04_01_05_sequenced_before",
+              "intro": "理解单线程求值之间的顺序关系。"
+            },
+            {
+              "title": "4.1.6 Synchronizes-With",
+              "slug": "04_01_06_synchronizes_with",
+              "intro": "理解线程间同步操作建立的顺序关系。"
+            },
+            {
+              "title": "4.1.7 Happens-Before",
+              "slug": "04_01_07_happens_before",
+              "intro": "掌握 C++ 内存模型中最重要的跨线程顺序关系。"
+            },
+            {
+              "title": "4.1.8 Undefined Behavior 与 Data Race",
+              "slug": "04_01_08_undefined_behavior",
+              "intro": "理解数据竞争为何会导致未定义行为。"
+            }
+          ]
+        },
+        {
+          "title": "4.2 std::atomic（Atomic Operations）",
+          "slug": "04_02_atomic_operations",
+          "intro": "掌握原子变量、原子读写、比较交换和原子操作的实际应用。",
+          "subsections": [
+            {
+              "title": "4.2.1 std::atomic 基础（Atomic Fundamentals）",
+              "slug": "04_02_01_atomic_fundamentals",
+              "intro": "理解 std::atomic 的设计目标和基本用法。"
+            },
+            {
+              "title": "4.2.2 原子类型（Atomic Types）",
+              "slug": "04_02_02_atomic_types",
+              "intro": "学习 atomic 整数、布尔值、指针及其他适用类型。"
+            },
+            {
+              "title": "4.2.3 原子读写（Atomic Load and Store）",
+              "slug": "04_02_03_atomic_load_store",
+              "intro": "掌握 load、store 和 exchange。"
+            },
+            {
+              "title": "4.2.4 原子读改写操作（Read-Modify-Write Operations）",
+              "slug": "04_02_04_read_modify_write",
+              "intro": "学习 fetch_add、fetch_sub、fetch_or 等操作。"
+            },
+            {
+              "title": "4.2.5 Compare-And-Swap（CAS）",
+              "slug": "04_02_05_compare_and_swap",
+              "intro": "掌握 compare_exchange_weak 和 compare_exchange_strong。"
+            },
+            {
+              "title": "4.2.6 原子标志（std::atomic_flag）",
+              "slug": "04_02_06_atomic_flag",
+              "intro": "理解 atomic_flag 及其在自旋锁中的应用。"
+            },
+            {
+              "title": "4.2.7 is_lock_free（Lock-Free Properties）",
+              "slug": "04_02_07_is_lock_free",
+              "intro": "判断原子类型是否提供无锁实现。"
+            }
+          ]
+        },
+        {
+          "title": "4.3 内存顺序（Memory Ordering）",
+          "slug": "04_03_memory_ordering",
+          "intro": "系统学习 C++ 原子操作的六种内存顺序，以及它们如何建立线程间同步关系。",
+          "subsections": [
+            {
+              "title": "4.3.1 memory_order_relaxed",
+              "slug": "04_03_01_memory_order_relaxed",
+              "intro": "理解 Relaxed Ordering 的原子性保证及其不提供同步关系的特点。"
+            },
+            {
+              "title": "4.3.2 memory_order_consume",
+              "slug": "04_03_02_memory_order_consume",
+              "intro": "介绍依赖顺序语义及其在标准演进中的特殊状态。"
+            },
+            {
+              "title": "4.3.3 memory_order_acquire",
+              "slug": "04_03_03_memory_order_acquire",
+              "intro": "理解 Acquire 操作及其对后续内存访问的约束。"
+            },
+            {
+              "title": "4.3.4 memory_order_release",
+              "slug": "04_03_04_memory_order_release",
+              "intro": "理解 Release 操作及其对先前内存访问的约束。"
+            },
+            {
+              "title": "4.3.5 memory_order_acq_rel",
+              "slug": "04_03_05_memory_order_acq_rel",
+              "intro": "理解同时具有 Acquire 和 Release 语义的原子操作。"
+            },
+            {
+              "title": "4.3.6 memory_order_seq_cst",
+              "slug": "04_03_06_memory_order_seq_cst",
+              "intro": "理解 Sequentially Consistent Ordering 和全局顺序保证。"
+            },
+            {
+              "title": "4.3.7 Release-Acquire 同步模式（Release-Acquire Synchronization）",
+              "slug": "04_03_07_release_acquire",
+              "intro": "通过生产者消费者示例理解 Release-Acquire 同步。"
+            },
+            {
+              "title": "4.3.8 内存屏障（Memory Barriers and Fences）",
+              "slug": "04_03_08_memory_fences",
+              "intro": "学习 atomic_thread_fence 和 atomic_signal_fence。"
+            },
+            {
+              "title": "4.3.9 内存顺序的性能影响（Memory Ordering Performance）",
+              "slug": "04_03_09_memory_ordering_performance",
+              "intro": "比较不同内存顺序在 x86-64 和 ARM64 上的实现及性能差异。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第五部分：并发编程模式与线程池（Concurrency Patterns and Thread Pools）",
+      "slug": "05_concurrency_patterns_and_thread_pools",
+      "intro": "掌握常见并发设计模式，包括生产者消费者、任务队列、线程池、工作窃取和任务调度。",
+      "sections": [
+        {
+          "title": "5.1 经典并发设计模式（Classic Concurrency Patterns）",
+          "slug": "05_01_classic_concurrency_patterns",
+          "intro": "学习在实际软件系统中广泛使用的并发设计模式。",
+          "subsections": [
+            {
+              "title": "5.1.1 生产者消费者模式（Producer-Consumer Pattern）",
+              "slug": "05_01_01_producer_consumer",
+              "intro": "使用队列和同步机制实现生产者与消费者之间的协作。"
+            },
+            {
+              "title": "5.1.2 读者写者模式（Readers-Writers Pattern）",
+              "slug": "05_01_02_readers_writers",
+              "intro": "分析读多写少场景中的并发访问控制。"
+            },
+            {
+              "title": "5.1.3 Fork-Join 模式（Fork-Join Pattern）",
+              "slug": "05_01_03_fork_join",
+              "intro": "理解任务拆分、并行执行和结果汇总。"
+            },
+            {
+              "title": "5.1.4 Pipeline 模式（Pipeline Pattern）",
+              "slug": "05_01_04_pipeline",
+              "intro": "将复杂任务拆分为多个可并行处理的阶段。"
+            },
+            {
+              "title": "5.1.5 Actor 模型（Actor Model）",
+              "slug": "05_01_05_actor_model",
+              "intro": "通过消息传递和状态隔离设计并发系统。"
+            },
+            {
+              "title": "5.1.6 Active Object 模式（Active Object Pattern）",
+              "slug": "05_01_06_active_object",
+              "intro": "将方法调用与执行过程分离，实现异步对象。"
+            }
+          ]
+        },
+        {
+          "title": "5.2 线程池（Thread Pools）",
+          "slug": "05_02_thread_pools",
+          "intro": "学习线程池的设计、实现、任务调度和资源管理。",
+          "subsections": [
+            {
+              "title": "5.2.1 线程池设计原理（Thread Pool Architecture）",
+              "slug": "05_02_01_thread_pool_architecture",
+              "intro": "理解固定线程池、动态线程池及其基本架构。"
+            },
+            {
+              "title": "5.2.2 任务队列（Task Queue）",
+              "slug": "05_02_02_task_queue",
+              "intro": "设计线程安全的任务队列。"
+            },
+            {
+              "title": "5.2.3 任务封装（Task Abstraction）",
+              "slug": "05_02_03_task_abstraction",
+              "intro": "使用函数对象、Lambda、std::function 和模板封装任务。"
+            },
+            {
+              "title": "5.2.4 线程池的启动与关闭（Thread Pool Startup and Shutdown）",
+              "slug": "05_02_04_thread_pool_lifecycle",
+              "intro": "实现线程池初始化、停止、任务清理和优雅关闭。"
+            },
+            {
+              "title": "5.2.5 任务提交与结果返回（Task Submission and Results）",
+              "slug": "05_02_05_task_submission",
+              "intro": "结合 packaged_task 和 future 实现异步任务提交。"
+            },
+            {
+              "title": "5.2.6 工作窃取（Work Stealing）",
+              "slug": "05_02_06_work_stealing",
+              "intro": "理解工作窃取调度算法和负载均衡。"
+            },
+            {
+              "title": "5.2.7 线程池性能优化（Thread Pool Optimization）",
+              "slug": "05_02_07_thread_pool_optimization",
+              "intro": "优化任务队列、锁竞争、任务粒度和线程数量。"
+            }
+          ]
+        },
+        {
+          "title": "5.3 异步任务与 Future（Asynchronous Tasks and Futures）",
+          "slug": "05_03_async_and_futures",
+          "intro": "掌握 C++ 异步任务执行、结果共享、异常传递和任务组合。",
+          "subsections": [
+            {
+              "title": "5.3.1 std::async",
+              "slug": "05_03_01_std_async",
+              "intro": "使用 std::async 启动异步任务。"
+            },
+            {
+              "title": "5.3.2 std::future",
+              "slug": "05_03_02_std_future",
+              "intro": "通过 future 获取异步任务结果。"
+            },
+            {
+              "title": "5.3.3 std::shared_future",
+              "slug": "05_03_03_shared_future",
+              "intro": "理解多个消费者共享同一个异步结果。"
+            },
+            {
+              "title": "5.3.4 std::promise",
+              "slug": "05_03_04_std_promise",
+              "intro": "使用 promise 主动设置异步结果或异常。"
+            },
+            {
+              "title": "5.3.5 std::packaged_task",
+              "slug": "05_03_05_packaged_task",
+              "intro": "将可调用对象包装为具有 future 结果的任务。"
+            },
+            {
+              "title": "5.3.6 std::launch 策略（Launch Policies）",
+              "slug": "05_03_06_launch_policies",
+              "intro": "比较 async、deferred 和默认启动策略。"
+            },
+            {
+              "title": "5.3.7 异步异常传播（Asynchronous Exception Propagation）",
+              "slug": "05_03_07_async_exception_propagation",
+              "intro": "理解异常如何通过 future 和 promise 在线程之间传递。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第六部分：无锁与高性能并发编程（Lock-Free and High-Performance Concurrency）",
+      "slug": "06_lock_free_and_high_performance_concurrency",
+      "intro": "深入学习无锁算法、原子数据结构、内存回收、CPU 缓存一致性和低延迟并发设计。",
+      "sections": [
+        {
+          "title": "6.1 无锁编程基础（Lock-Free Programming Fundamentals）",
+          "slug": "06_01_lock_free_fundamentals",
+          "intro": "理解无锁编程的基本概念、进展保证和设计难点。",
+          "subsections": [
+            {
+              "title": "6.1.1 Blocking 与 Non-Blocking（阻塞与非阻塞）",
+              "slug": "06_01_01_blocking_vs_non_blocking",
+              "intro": "区分阻塞式和非阻塞式同步机制。"
+            },
+            {
+              "title": "6.1.2 Lock-Free 与 Wait-Free（无锁与无等待）",
+              "slug": "06_01_02_lock_free_vs_wait_free",
+              "intro": "理解 Obstruction-Free、Lock-Free 和 Wait-Free 的进展保证。"
+            },
+            {
+              "title": "6.1.3 自旋锁（Spinlocks）",
+              "slug": "06_01_03_spinlocks",
+              "intro": "使用原子操作实现自旋锁，并分析其适用场景。"
+            },
+            {
+              "title": "6.1.4 CAS 循环（CAS Loops）",
+              "slug": "06_01_04_cas_loops",
+              "intro": "使用 Compare-And-Swap 实现无锁状态更新。"
+            },
+            {
+              "title": "6.1.5 ABA 问题（ABA Problem）",
+              "slug": "06_01_05_aba_problem",
+              "intro": "分析 CAS 操作中的 ABA 问题及其解决方案。"
+            },
+            {
+              "title": "6.1.6 Tagged Pointer（带标记指针）",
+              "slug": "06_01_06_tagged_pointer",
+              "intro": "使用指针版本号降低 ABA 问题的影响。"
+            }
+          ]
+        },
+        {
+          "title": "6.2 无锁数据结构（Lock-Free Data Structures）",
+          "slug": "06_02_lock_free_data_structures",
+          "intro": "设计并实现典型无锁数据结构，理解算法正确性与内存安全之间的关系。",
+          "subsections": [
+            {
+              "title": "6.2.1 无锁栈（Lock-Free Stack）",
+              "slug": "06_02_01_lock_free_stack",
+              "intro": "使用 CAS 实现无锁栈，并分析节点生命周期问题。"
+            },
+            {
+              "title": "6.2.2 无锁队列（Lock-Free Queue）",
+              "slug": "06_02_02_lock_free_queue",
+              "intro": "学习 Michael-Scott 无锁队列算法。"
+            },
+            {
+              "title": "6.2.3 SPSC 队列（Single Producer Single Consumer Queue）",
+              "slug": "06_02_03_spsc_queue",
+              "intro": "实现单生产者单消费者环形队列。"
+            },
+            {
+              "title": "6.2.4 MPSC 队列（Multiple Producers Single Consumer Queue）",
+              "slug": "06_02_04_mpsc_queue",
+              "intro": "实现多生产者单消费者队列。"
+            },
+            {
+              "title": "6.2.5 SPMC 队列（Single Producer Multiple Consumers Queue）",
+              "slug": "06_02_05_spmc_queue",
+              "intro": "研究单生产者多消费者数据分发机制。"
+            },
+            {
+              "title": "6.2.6 MPMC 队列（Multiple Producers Multiple Consumers Queue）",
+              "slug": "06_02_06_mpmc_queue",
+              "intro": "实现多生产者多消费者并发队列。"
+            },
+            {
+              "title": "6.2.7 无锁链表与哈希表（Lock-Free Lists and Hash Tables）",
+              "slug": "06_02_07_lock_free_lists_and_hash_tables",
+              "intro": "研究无锁链表和并发哈希表的实现方法。"
+            }
+          ]
+        },
+        {
+          "title": "6.3 并发内存回收（Concurrent Memory Reclamation）",
+          "slug": "06_03_concurrent_memory_reclamation",
+          "intro": "研究无锁数据结构中的内存回收问题，防止释放后访问和内存复用错误。",
+          "subsections": [
+            {
+              "title": "6.3.1 内存回收问题（Memory Reclamation Problems）",
+              "slug": "06_03_01_memory_reclamation_problems",
+              "intro": "理解并发环境下对象删除、访问和生命周期之间的冲突。"
+            },
+            {
+              "title": "6.3.2 Hazard Pointers",
+              "slug": "06_03_02_hazard_pointers",
+              "intro": "使用危险指针保护正在被其他线程访问的对象。"
+            },
+            {
+              "title": "6.3.3 Epoch-Based Reclamation（EBR）",
+              "slug": "06_03_03_epoch_based_reclamation",
+              "intro": "使用 Epoch 机制延迟回收不再被访问的对象。"
+            },
+            {
+              "title": "6.3.4 Read-Copy-Update（RCU）",
+              "slug": "06_03_04_rcu",
+              "intro": "理解 RCU 的读写机制、宽限期和适用场景。"
+            },
+            {
+              "title": "6.3.5 Reference Counting（引用计数）",
+              "slug": "06_03_05_reference_counting",
+              "intro": "分析引用计数在并发内存管理中的应用和性能成本。"
+            },
+            {
+              "title": "6.3.6 内存池与对象复用（Memory Pools and Object Recycling）",
+              "slug": "06_03_06_memory_pools",
+              "intro": "设计适用于并发系统的内存分配与对象复用机制。"
+            }
+          ]
+        },
+        {
+          "title": "6.4 CPU 缓存与硬件层优化（CPU Cache and Hardware Optimization）",
+          "slug": "06_04_cpu_cache_optimization",
+          "intro": "理解硬件缓存、缓存一致性协议、False Sharing 和 CPU 架构对并发性能的影响。",
+          "subsections": [
+            {
+              "title": "6.4.1 CPU 缓存层次（CPU Cache Hierarchy）",
+              "slug": "06_04_01_cpu_cache_hierarchy",
+              "intro": "介绍 L1、L2、L3 Cache 和主存之间的层次结构。"
+            },
+            {
+              "title": "6.4.2 Cache Coherence（缓存一致性）",
+              "slug": "06_04_02_cache_coherence",
+              "intro": "理解多核处理器之间的缓存一致性问题。"
+            },
+            {
+              "title": "6.4.3 MESI 协议（MESI Protocol）",
+              "slug": "06_04_03_mesi_protocol",
+              "intro": "理解 Modified、Exclusive、Shared 和 Invalid 四种缓存状态。"
+            },
+            {
+              "title": "6.4.4 False Sharing（伪共享）",
+              "slug": "06_04_04_false_sharing",
+              "intro": "分析不同线程访问同一缓存行中不同变量导致的性能问题。"
+            },
+            {
+              "title": "6.4.5 std::hardware_destructive_interference_size",
+              "slug": "06_04_05_hardware_destructive_interference_size",
+              "intro": "使用 C++17 硬件干扰大小常量减少伪共享。"
+            },
+            {
+              "title": "6.4.6 Cache Line Alignment（缓存行对齐）",
+              "slug": "06_04_06_cache_line_alignment",
+              "intro": "通过内存对齐优化数据布局和缓存访问。"
+            },
+            {
+              "title": "6.4.7 NUMA 架构（Non-Uniform Memory Access）",
+              "slug": "06_04_07_numa",
+              "intro": "理解 NUMA 节点、远程内存访问和线程亲和性。"
+            },
+            {
+              "title": "6.4.8 CPU Affinity（CPU 亲和性）",
+              "slug": "06_04_08_cpu_affinity",
+              "intro": "研究线程绑定 CPU 核心对缓存局部性和性能的影响。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第七部分：并发程序调试、测试与性能分析（Debugging, Testing and Performance Analysis）",
+      "slug": "07_debugging_testing_and_performance",
+      "intro": "学习并发程序的正确性验证、动态检测、压力测试、性能基准测试和延迟分析。",
+      "sections": [
+        {
+          "title": "7.1 并发程序调试（Concurrent Program Debugging）",
+          "slug": "07_01_concurrent_debugging",
+          "intro": "掌握多线程程序的调试方法和常见错误诊断技术。",
+          "subsections": [
+            {
+              "title": "7.1.1 GDB 多线程调试（GDB Multithreaded Debugging）",
+              "slug": "07_01_01_gdb_multithreaded_debugging",
+              "intro": "使用 GDB 查看线程、切换线程和分析调用栈。"
+            },
+            {
+              "title": "7.1.2 LLDB 多线程调试（LLDB Multithreaded Debugging）",
+              "slug": "07_01_02_lldb_multithreaded_debugging",
+              "intro": "使用 LLDB 调试 macOS 和其他平台上的 C++ 并发程序。"
+            },
+            {
+              "title": "7.1.3 ThreadSanitizer（TSan）",
+              "slug": "07_01_03_thread_sanitizer",
+              "intro": "使用 ThreadSanitizer 检测数据竞争。"
+            },
+            {
+              "title": "7.1.4 AddressSanitizer（ASan）",
+              "slug": "07_01_04_address_sanitizer",
+              "intro": "检测并发程序中的内存访问错误和生命周期问题。"
+            },
+            {
+              "title": "7.1.5 UndefinedBehaviorSanitizer（UBSan）",
+              "slug": "07_01_05_undefined_behavior_sanitizer",
+              "intro": "使用 UBSan 检测未定义行为。"
+            },
+            {
+              "title": "7.1.6 死锁与线程状态分析（Deadlock and Thread State Analysis）",
+              "slug": "07_01_06_deadlock_analysis",
+              "intro": "通过线程堆栈和锁状态分析定位并发故障。"
+            }
+          ]
+        },
+        {
+          "title": "7.2 并发程序测试（Concurrent Program Testing）",
+          "slug": "07_02_concurrent_testing",
+          "intro": "研究并发程序的正确性测试、压力测试和可重复性测试。",
+          "subsections": [
+            {
+              "title": "7.2.1 并发单元测试（Concurrent Unit Testing）",
+              "slug": "07_02_01_concurrent_unit_testing",
+              "intro": "设计适用于多线程代码的单元测试。"
+            },
+            {
+              "title": "7.2.2 压力测试（Stress Testing）",
+              "slug": "07_02_02_stress_testing",
+              "intro": "通过高并发负载发现偶发性错误。"
+            },
+            {
+              "title": "7.2.3 确定性测试（Deterministic Testing）",
+              "slug": "07_02_03_deterministic_testing",
+              "intro": "研究控制线程执行顺序和重现并发错误的方法。"
+            },
+            {
+              "title": "7.2.4 模型检查（Model Checking）",
+              "slug": "07_02_04_model_checking",
+              "intro": "使用状态空间搜索验证并发算法的正确性。"
+            },
+            {
+              "title": "7.2.5 并发测试中的常见误区（Common Testing Pitfalls）",
+              "slug": "07_02_05_testing_pitfalls",
+              "intro": "分析依赖 sleep、偶然时序和不充分测试的问题。"
+            }
+          ]
+        },
+        {
+          "title": "7.3 性能分析与优化（Performance Profiling and Optimization）",
+          "slug": "07_03_performance_profiling",
+          "intro": "学习多线程程序的吞吐量、延迟、CPU 使用率和扩展性分析。",
+          "subsections": [
+            {
+              "title": "7.3.1 吞吐量与延迟（Throughput and Latency）",
+              "slug": "07_03_01_throughput_and_latency",
+              "intro": "区分吞吐量与延迟，并理解它们之间的关系。"
+            },
+            {
+              "title": "7.3.2 Tail Latency（尾延迟）",
+              "slug": "07_03_02_tail_latency",
+              "intro": "分析 P50、P95、P99 和 P99.9 延迟指标。"
+            },
+            {
+              "title": "7.3.3 锁竞争分析（Lock Contention Analysis）",
+              "slug": "07_03_03_lock_contention",
+              "intro": "定位锁竞争、线程等待和同步开销。"
+            },
+            {
+              "title": "7.3.4 CPU Profiling",
+              "slug": "07_03_04_cpu_profiling",
+              "intro": "使用 perf、Instruments 等工具分析 CPU 热点。"
+            },
+            {
+              "title": "7.3.5 微基准测试（Microbenchmarking）",
+              "slug": "07_03_05_microbenchmarking",
+              "intro": "设计可靠的并发性能基准测试。"
+            },
+            {
+              "title": "7.3.6 扩展性分析（Scalability Analysis）",
+              "slug": "07_03_06_scalability_analysis",
+              "intro": "分析增加线程数量后吞吐量和延迟的变化。"
+            },
+            {
+              "title": "7.3.7 HdrHistogram 与 Coordinated Omission",
+              "slug": "07_03_07_latency_measurement",
+              "intro": "理解高精度延迟统计和 Coordinated Omission 对测试结果的影响。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第八部分：高级并发架构与实战项目（Advanced Concurrency Architecture and Projects）",
+      "slug": "08_advanced_concurrency_architecture",
+      "intro": "将并发编程知识应用于真实软件系统，研究服务器架构、事件驱动、低延迟系统和完整工程实践。",
+      "sections": [
+        {
+          "title": "8.1 高级并发架构（Advanced Concurrency Architecture）",
+          "slug": "08_01_advanced_concurrency_architecture",
+          "intro": "研究大规模并发系统的整体架构和线程组织方式。",
+          "subsections": [
+            {
+              "title": "8.1.1 Reactor 模式（Reactor Pattern）",
+              "slug": "08_01_01_reactor_pattern",
+              "intro": "理解事件驱动的 Reactor 架构和事件分发机制。"
+            },
+            {
+              "title": "8.1.2 Proactor 模式（Proactor Pattern）",
+              "slug": "08_01_02_proactor_pattern",
+              "intro": "理解异步操作完成通知机制及其与 Reactor 的区别。"
+            },
+            {
+              "title": "8.1.3 Event Loop（事件循环）",
+              "slug": "08_01_03_event_loop",
+              "intro": "设计基于事件循环的并发执行模型。"
+            },
+            {
+              "title": "8.1.4 I/O Multiplexing（I/O 多路复用）",
+              "slug": "08_01_04_io_multiplexing",
+              "intro": "学习 select、poll、epoll 和 kqueue。"
+            },
+            {
+              "title": "8.1.5 异步 I/O（Asynchronous I/O）",
+              "slug": "08_01_05_asynchronous_io",
+              "intro": "研究异步 I/O 的基本模型和操作系统支持。"
+            },
+            {
+              "title": "8.1.6 Coroutine 与并发（Coroutines and Concurrency）",
+              "slug": "08_01_06_coroutines_and_concurrency",
+              "intro": "学习 C++20 协程与线程并发之间的关系和区别。"
+            }
+          ]
+        },
+        {
+          "title": "8.2 低延迟并发系统（Low-Latency Concurrent Systems）",
+          "slug": "08_02_low_latency_systems",
+          "intro": "针对金融交易、市场数据和实时服务系统，研究低延迟、高吞吐量的并发设计。",
+          "subsections": [
+            {
+              "title": "8.2.1 低延迟设计原则（Low-Latency Design Principles）",
+              "slug": "08_02_01_low_latency_principles",
+              "intro": "理解减少系统调用、内存分配、锁竞争和上下文切换的设计方法。"
+            },
+            {
+              "title": "8.2.2 Busy Waiting 与 Blocking（忙等待与阻塞）",
+              "slug": "08_02_02_busy_waiting_vs_blocking",
+              "intro": "分析忙等待与阻塞等待的延迟和 CPU 成本。"
+            },
+            {
+              "title": "8.2.3 Thread Pinning（线程绑定）",
+              "slug": "08_02_03_thread_pinning",
+              "intro": "研究线程绑定与 CPU 缓存局部性。"
+            },
+            {
+              "title": "8.2.4 NUMA 感知设计（NUMA-Aware Design）",
+              "slug": "08_02_04_numa_aware_design",
+              "intro": "通过 NUMA 感知的数据布局和线程分配降低内存访问延迟。"
+            },
+            {
+              "title": "8.2.5 SPSC 无锁消息队列（SPSC Lock-Free Message Queue）",
+              "slug": "08_02_05_spsc_message_queue",
+              "intro": "实现适用于低延迟系统的单生产者单消费者消息队列。"
+            },
+            {
+              "title": "8.2.6 MPMC 消息队列（MPMC Message Queue）",
+              "slug": "08_02_06_mpmc_message_queue",
+              "intro": "分析高并发消息队列的吞吐量和延迟。"
+            },
+            {
+              "title": "8.2.7 内存预分配与对象池（Preallocation and Object Pools）",
+              "slug": "08_02_07_preallocation_and_object_pools",
+              "intro": "减少运行时动态内存分配带来的不确定性。"
+            },
+            {
+              "title": "8.2.8 实时与低延迟设计（Real-Time and Low-Latency Design）",
+              "slug": "08_02_08_realtime_and_low_latency",
+              "intro": "分析实时系统的响应时间、抖动和确定性要求。"
+            }
+          ]
+        },
+        {
+          "title": "8.3 实战项目（Hands-On Projects）",
+          "slug": "08_03_hands_on_projects",
+          "intro": "通过逐步增加复杂度的项目，训练独立设计、实现、测试和优化并发程序的能力。",
+          "subsections": [
+            {
+              "title": "8.3.1 多线程文件处理器（Multithreaded File Processor）",
+              "slug": "08_03_01_file_processor",
+              "intro": "实现多个线程并行处理文件和汇总结果。"
+            },
+            {
+              "title": "8.3.2 生产者消费者系统（Producer-Consumer System）",
+              "slug": "08_03_02_producer_consumer_project",
+              "intro": "实现支持多个生产者和消费者的线程安全任务队列。"
+            },
+            {
+              "title": "8.3.3 通用线程池（Generic Thread Pool）",
+              "slug": "08_03_03_generic_thread_pool",
+              "intro": "实现支持模板任务、future、异常传播和优雅关闭的线程池。"
+            },
+            {
+              "title": "8.3.4 SPSC 无锁队列（SPSC Lock-Free Queue）",
+              "slug": "08_03_04_spsc_lock_free_queue",
+              "intro": "实现并测试一个高性能单生产者单消费者无锁队列。"
+            },
+            {
+              "title": "8.3.5 MPMC 无锁队列（MPMC Lock-Free Queue）",
+              "slug": "08_03_05_mpmc_lock_free_queue",
+              "intro": "实现多生产者多消费者无锁队列，并验证其正确性。"
+            },
+            {
+              "title": "8.3.6 并发缓存系统（Concurrent Cache System）",
+              "slug": "08_03_06_concurrent_cache",
+              "intro": "实现线程安全缓存，研究共享锁、原子操作和缓存一致性。"
+            },
+            {
+              "title": "8.3.7 高性能消息分发系统（High-Performance Message Dispatcher）",
+              "slug": "08_03_07_message_dispatcher",
+              "intro": "构建支持多线程消息分发、队列调度和低延迟处理的系统。"
+            },
+            {
+              "title": "8.3.8 并发性能测试平台（Concurrency Benchmark Platform）",
+              "slug": "08_03_08_concurrency_benchmark",
+              "intro": "建立测试平台，对不同锁、原子操作和队列实现进行性能比较。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第九部分：C++ 并发编程最佳实践（C++ Concurrency Best Practices）",
+      "slug": "09_concurrency_best_practices",
+      "intro": "总结现代 C++ 并发编程中的设计原则、代码规范、常见错误和工程实践。",
+      "sections": [
+        {
+          "title": "9.1 并发编程设计原则（Concurrency Design Principles）",
+          "slug": "09_01_concurrency_design_principles",
+          "intro": "建立可维护、可测试、可扩展和可证明正确的并发程序设计方法。",
+          "subsections": [
+            {
+              "title": "9.1.1 最小化共享状态（Minimize Shared State）",
+              "slug": "09_01_01_minimize_shared_state",
+              "intro": "通过减少共享可变状态降低同步复杂度。"
+            },
+            {
+              "title": "9.1.2 优先使用消息传递（Prefer Message Passing）",
+              "slug": "09_01_02_prefer_message_passing",
+              "intro": "通过消息传递减少直接共享内存带来的竞争。"
+            },
+            {
+              "title": "9.1.3 最小化临界区（Minimize Critical Sections）",
+              "slug": "09_01_03_minimize_critical_sections",
+              "intro": "减少持锁时间和锁竞争。"
+            },
+            {
+              "title": "9.1.4 明确线程所有权（Explicit Thread Ownership）",
+              "slug": "09_01_04_explicit_thread_ownership",
+              "intro": "建立清晰的线程生命周期和对象所有权关系。"
+            },
+            {
+              "title": "9.1.5 避免不必要的原子操作（Avoid Unnecessary Atomic Operations）",
+              "slug": "09_01_05_avoid_unnecessary_atomics",
+              "intro": "根据实际同步需求选择互斥锁或原子操作。"
+            },
+            {
+              "title": "9.1.6 并发代码的可维护性（Maintainable Concurrent Code）",
+              "slug": "09_01_06_maintainable_concurrent_code",
+              "intro": "通过明确同步协议、封装和文档降低并发代码的维护成本。"
+            }
+          ]
+        },
+        {
+          "title": "9.2 常见错误与反模式（Common Mistakes and Anti-Patterns）",
+          "slug": "09_02_concurrency_anti_patterns",
+          "intro": "总结并发程序中容易出现的错误及其解决方法。",
+          "subsections": [
+            {
+              "title": "9.2.1 忘记 Join（Missing Join）",
+              "slug": "09_02_01_missing_join",
+              "intro": "分析线程未正确回收导致的程序终止问题。"
+            },
+            {
+              "title": "9.2.2 悬空引用（Dangling References）",
+              "slug": "09_02_02_dangling_references",
+              "intro": "分析线程访问已销毁对象导致的未定义行为。"
+            },
+            {
+              "title": "9.2.3 锁粒度过大（Coarse-Grained Locking）",
+              "slug": "09_02_03_coarse_grained_locking",
+              "intro": "分析过大的临界区对并发性能的影响。"
+            },
+            {
+              "title": "9.2.4 锁粒度过小（Fine-Grained Locking）",
+              "slug": "09_02_04_fine_grained_locking",
+              "intro": "分析过多细粒度锁带来的复杂性和管理成本。"
+            },
+            {
+              "title": "9.2.5 过度使用原子操作（Overusing Atomics）",
+              "slug": "09_02_05_overusing_atomics",
+              "intro": "分析原子操作滥用导致的复杂性和性能问题。"
+            },
+            {
+              "title": "9.2.6 忽略 False Sharing（Ignoring False Sharing）",
+              "slug": "09_02_06_ignoring_false_sharing",
+              "intro": "分析缓存行伪共享对多线程扩展性的影响。"
+            },
+            {
+              "title": "9.2.7 忽略异常安全（Ignoring Exception Safety）",
+              "slug": "09_02_07_ignoring_exception_safety",
+              "intro": "分析线程退出、任务失败和资源释放中的异常安全问题。"
+            }
+          ]
+        },
+        {
+          "title": "9.3 工具链与开发环境（Toolchain and Development Environment）",
+          "slug": "09_03_toolchain_and_development_environment",
+          "intro": "介绍现代 C++ 并发开发所需的编译器、构建系统、调试器和检测工具。",
+          "subsections": [
+            {
+              "title": "9.3.1 GCC 与 Clang 并发支持（GCC and Clang Support）",
+              "slug": "09_03_01_gcc_and_clang",
+              "intro": "了解不同编译器对 C++ 并发标准的支持情况。"
+            },
+            {
+              "title": "9.3.2 CMake 与线程库（CMake and Thread Libraries）",
+              "slug": "09_03_02_cmake_and_threads",
+              "intro": "使用 CMake 和 Threads::Threads 配置多线程项目。"
+            },
+            {
+              "title": "9.3.3 GoogleTest 并发测试（GoogleTest Concurrency Testing）",
+              "slug": "09_03_03_googletest_concurrency",
+              "intro": "使用 GoogleTest 编写并发程序测试。"
+            },
+            {
+              "title": "9.3.4 ThreadSanitizer 集成（ThreadSanitizer Integration）",
+              "slug": "09_03_04_tsan_integration",
+              "intro": "将 TSan 集成到 CMake 和 CI 流程中。"
+            },
+            {
+              "title": "9.3.5 CI 中的并发测试（Concurrency Testing in CI）",
+              "slug": "09_03_05_concurrency_ci",
+              "intro": "建立持续集成环境中的并发测试和质量检查机制。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

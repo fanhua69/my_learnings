@@ -1,0 +1,1426 @@
+
+{
+  "title": "设计模式教程（Design Patterns Tutorial）",
+  "language": "zh-CN",
+  "description": "系统学习面向对象设计、GoF 23 种设计模式、现代 C++ 设计技术、并发设计模式和软件架构模式。以设计问题为驱动，结合 UML、C++11 至 C++23 代码实现、设计权衡和真实工程案例，培养可维护、可扩展、低耦合的软件设计能力。",
+  "parts": [
+    {
+      "title": "第一部分：设计模式基础（Foundations of Design Patterns）",
+      "introduction": "建立设计模式的知识体系，理解设计模式的历史、分类、设计原则、UML 和面向对象设计基础。",
+      "scope": "重点讲解设计模式的产生背景、适用问题、设计原则和模式分析方法，不深入具体 GoF 模式的实现。",
+      "sections": [
+        {
+          "chapter_id": "1",
+          "title": "设计模式概述（Introduction to Design Patterns）",
+          "introduction": "理解设计模式是什么、为什么需要设计模式，以及设计模式在软件工程中的作用。",
+          "scope": "涵盖设计模式的历史、GoF、模式分类、模式描述和设计模式的局限性。",
+          "sections": [
+            {
+              "section_id": "1.1",
+              "title": "什么是设计模式（What Is a Design Pattern）"
+            },
+            {
+              "section_id": "1.2",
+              "title": "设计模式的历史与发展（History and Evolution）"
+            },
+            {
+              "section_id": "1.3",
+              "title": "GoF 设计模式（Gang of Four Patterns）"
+            },
+            {
+              "section_id": "1.4",
+              "title": "设计模式的分类（Pattern Classification）"
+            },
+            {
+              "section_id": "1.5",
+              "title": "模式描述与模式语言（Pattern Description and Pattern Language）"
+            },
+            {
+              "section_id": "1.6",
+              "title": "设计模式的收益与代价（Benefits and Trade-offs）"
+            },
+            {
+              "section_id": "1.7",
+              "title": "设计模式与过度设计（Patterns and Overengineering）"
+            }
+          ]
+        },
+        {
+          "chapter_id": "2",
+          "title": "面向对象设计基础（Object-Oriented Design Fundamentals）",
+          "introduction": "掌握理解和应用设计模式所需要的面向对象设计基础。",
+          "scope": "涵盖封装、抽象、继承、多态、组合、接口、依赖关系和对象协作。",
+          "sections": [
+            {
+              "section_id": "2.1",
+              "title": "封装与信息隐藏（Encapsulation and Information Hiding）"
+            },
+            {
+              "section_id": "2.2",
+              "title": "抽象与接口（Abstraction and Interfaces）"
+            },
+            {
+              "section_id": "2.3",
+              "title": "继承与多态（Inheritance and Polymorphism）"
+            },
+            {
+              "section_id": "2.4",
+              "title": "组合优于继承（Composition over Inheritance）"
+            },
+            {
+              "section_id": "2.5",
+              "title": "对象协作与消息传递（Object Collaboration and Messaging）"
+            },
+            {
+              "section_id": "2.6",
+              "title": "耦合与内聚（Coupling and Cohesion）"
+            },
+            {
+              "section_id": "2.7",
+              "title": "依赖关系与依赖方向（Dependency Relationships）"
+            },
+            {
+              "section_id": "2.8",
+              "title": "多态与运行时分派（Polymorphism and Dynamic Dispatch）"
+            }
+          ]
+        },
+        {
+          "chapter_id": "3",
+          "title": "软件设计原则（Software Design Principles）",
+          "introduction": "学习设计模式背后的设计原则，理解良好软件架构的基本约束。",
+          "scope": "覆盖 SOLID、DRY、KISS、YAGNI、LoD、组合优于继承等重要原则。",
+          "sections": [
+            {
+              "section_id": "3.1",
+              "title": "单一职责原则（Single Responsibility Principle）"
+            },
+            {
+              "section_id": "3.2",
+              "title": "开放封闭原则（Open-Closed Principle）"
+            },
+            {
+              "section_id": "3.3",
+              "title": "里氏替换原则（Liskov Substitution Principle）"
+            },
+            {
+              "section_id": "3.4",
+              "title": "接口隔离原则（Interface Segregation Principle）"
+            },
+            {
+              "section_id": "3.5",
+              "title": "依赖倒置原则（Dependency Inversion Principle）"
+            },
+            {
+              "section_id": "3.6",
+              "title": "DRY 原则（Don't Repeat Yourself）"
+            },
+            {
+              "section_id": "3.7",
+              "title": "KISS 原则（Keep It Simple, Stupid）"
+            },
+            {
+              "section_id": "3.8",
+              "title": "YAGNI 原则（You Aren't Gonna Need It）"
+            },
+            {
+              "section_id": "3.9",
+              "title": "迪米特法则（Law of Demeter）"
+            },
+            {
+              "section_id": "3.10",
+              "title": "组合优于继承（Composition over Inheritance）"
+            }
+          ]
+        },
+        {
+          "chapter_id": "4",
+          "title": "UML 与设计模式建模（UML and Pattern Modeling）",
+          "introduction": "掌握阅读和绘制设计模式结构图的方法。",
+          "scope": "重点介绍类图、对象图、序列图、依赖关系和常见设计模式的 UML 表达。",
+          "sections": [
+            {
+              "section_id": "4.1",
+              "title": "UML 概述（Introduction to UML）"
+            },
+            {
+              "section_id": "4.2",
+              "title": "类图（Class Diagram）"
+            },
+            {
+              "section_id": "4.3",
+              "title": "对象图（Object Diagram）"
+            },
+            {
+              "section_id": "4.4",
+              "title": "序列图（Sequence Diagram）"
+            },
+            {
+              "section_id": "4.5",
+              "title": "继承、组合与聚合关系（Inheritance, Composition and Aggregation）"
+            },
+            {
+              "section_id": "4.6",
+              "title": "设计模式的 UML 表达（UML Representation of Design Patterns）"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第二部分：创建型模式（Creational Design Patterns）",
+      "introduction": "学习如何将对象创建过程与对象使用过程分离，控制对象构造、生命周期和创建策略。",
+      "scope": "完整覆盖 GoF 五种创建型设计模式，重点讨论对象所有权、资源管理、构造过程和现代 C++ 实现。",
+      "sections": [
+        {
+          "chapter_id": "5",
+          "title": "简单工厂与工厂方法模式（Simple Factory and Factory Method）",
+          "introduction": "理解对象创建与具体类型之间的解耦，以及通过工厂封装对象创建过程。",
+          "scope": "介绍简单工厂作为常见惯用法，以及 GoF Factory Method 的标准结构。",
+          "sections": [
+            {
+              "section_id": "5.1",
+              "title": "对象创建问题（Object Creation Problem）"
+            },
+            {
+              "section_id": "5.2",
+              "title": "简单工厂模式（Simple Factory Idiom）"
+            },
+            {
+              "section_id": "5.3",
+              "title": "工厂方法模式（Factory Method Pattern）"
+            },
+            {
+              "section_id": "5.4",
+              "title": "工厂方法与虚函数（Factory Method and Virtual Functions）"
+            },
+            {
+              "section_id": "5.5",
+              "title": "工厂方法与模板方法（Factory Method and Template Method）"
+            },
+            {
+              "section_id": "5.6",
+              "title": "C++ 实现：智能指针与对象所有权（Smart Pointers and Ownership）"
+            },
+            {
+              "section_id": "5.7",
+              "title": "工厂方法的应用场景与局限（Use Cases and Trade-offs）"
+            }
+          ]
+        },
+        {
+          "chapter_id": "6",
+          "title": "抽象工厂模式（Abstract Factory Pattern）",
+          "introduction": "理解如何创建相互关联或相互依赖的对象族。",
+          "scope": "研究产品族、抽象产品、具体工厂以及工厂扩展问题。",
+          "sections": [
+            {
+              "section_id": "6.1",
+              "title": "产品族与产品等级结构（Product Families and Product Hierarchies）"
+            },
+            {
+              "section_id": "6.2",
+              "title": "抽象工厂的结构（Abstract Factory Structure）"
+            },
+            {
+              "section_id": "6.3",
+              "title": "具体工厂与具体产品（Concrete Factories and Products）"
+            },
+            {
+              "section_id": "6.4",
+              "title": "抽象工厂与工厂方法的区别（Abstract Factory vs Factory Method）"
+            },
+            {
+              "section_id": "6.5",
+              "title": "C++ 实现与类型安全（C++ Implementation and Type Safety）"
+            },
+            {
+              "section_id": "6.6",
+              "title": "增加产品与增加产品族的代价（Extension Trade-offs）"
+            }
+          ]
+        },
+        {
+          "chapter_id": "7",
+          "title": "建造者模式（Builder Pattern）",
+          "introduction": "学习将复杂对象的构建过程与最终表示分离。",
+          "scope": "涵盖分步骤构建、可选参数、不可变对象和流式接口。",
+          "sections": [
+            {
+              "section_id": "7.1",
+              "title": "复杂对象构建问题（Complex Object Construction）"
+            },
+            {
+              "section_id": "7.2",
+              "title": "建造者模式的结构（Builder Structure）"
+            },
+            {
+              "section_id": "7.3",
+              "title": "Director 与 Builder（Director and Builder）"
+            },
+            {
+              "section_id": "7.4",
+              "title": "Fluent Interface（流式接口）"
+            },
+            {
+              "section_id": "7.5",
+              "title": "C++ Builder：构造函数与链式调用"
+            },
+            {
+              "section_id": "7.6",
+              "title": "Builder 与 Named Parameters（命名参数）"
+            },
+            {
+              "section_id": "7.7",
+              "title": "Builder 与不可变对象（Immutable Objects）"
+            }
+          ]
+        },
+        {
+          "chapter_id": "8",
+          "title": "原型模式（Prototype Pattern）",
+          "introduction": "理解通过复制已有对象创建新对象的设计方法。",
+          "scope": "重点研究对象复制、深拷贝、浅拷贝、多态复制和对象克隆。",
+          "sections": [
+            {
+              "section_id": "8.1",
+              "title": "原型模式的动机（Motivation）"
+            },
+            {
+              "section_id": "8.2",
+              "title": "Clone 接口与多态复制（Polymorphic Cloning）"
+            },
+            {
+              "section_id": "8.3",
+              "title": "浅拷贝与深拷贝（Shallow Copy and Deep Copy）"
+            },
+            {
+              "section_id": "8.4",
+              "title": "C++ 拷贝构造与复制语义（Copy Construction and Semantics）"
+            },
+            {
+              "section_id": "8.5",
+              "title": "智能指针与克隆接口（Smart Pointers and Clone Interfaces）"
+            },
+            {
+              "section_id": "8.6",
+              "title": "原型注册表（Prototype Registry）"
+            }
+          ]
+        },
+        {
+          "chapter_id": "9",
+          "title": "单例模式（Singleton Pattern）",
+          "introduction": "研究如何限制一个类只能存在一个实例，以及全局访问点所带来的设计问题。",
+          "scope": "涵盖线程安全初始化、静态局部变量、生命周期、依赖注入和单例的替代方案。",
+          "sections": [
+            {
+              "section_id": "9.1",
+              "title": "单例模式的定义与动机（Definition and Motivation）"
+            },
+            {
+              "section_id": "9.2",
+              "title": "经典单例实现（Classic Singleton）"
+            },
+            {
+              "section_id": "9.3",
+              "title": "Meyers Singleton（静态局部变量单例）"
+            },
+            {
+              "section_id": "9.4",
+              "title": "C++11 线程安全初始化（Thread-Safe Initialization）"
+            },
+            {
+              "section_id": "9.5",
+              "title": "单例生命周期与静态析构顺序（Lifetime and Destruction Order）"
+            },
+            {
+              "section_id": "9.6",
+              "title": "单例与全局状态（Singleton and Global State）"
+            },
+            {
+              "section_id": "9.7",
+              "title": "单例的替代方案（Alternatives to Singleton）"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第三部分：结构型模式（Structural Design Patterns）",
+      "introduction": "学习如何通过类和对象的组合形成更大的结构，解决接口不兼容、系统耦合、对象包装和复杂对象组织问题。",
+      "scope": "完整覆盖 GoF 七种结构型模式，结合 C++ 继承、组合、模板、智能指针和类型系统进行分析。",
+      "sections": [
+        {
+          "chapter_id": "10",
+          "title": "适配器模式（Adapter Pattern）",
+          "introduction": "解决两个已有接口不兼容的问题，使它们能够协同工作。",
+          "scope": "涵盖类适配器、对象适配器和接口转换。",
+          "sections": [
+            {
+              "section_id": "10.1",
+              "title": "接口不兼容问题（Interface Incompatibility）"
+            },
+            {
+              "section_id": "10.2",
+              "title": "类适配器（Class Adapter）"
+            },
+            {
+              "section_id": "10.3",
+              "title": "对象适配器（Object Adapter）"
+            },
+            {
+              "section_id": "10.4",
+              "title": "继承与组合实现适配器（Inheritance vs Composition）"
+            },
+            {
+              "section_id": "10.5",
+              "title": "C++ 模板适配器（Template Adapter）"
+            },
+            {
+              "section_id": "10.6",
+              "title": "适配器与 Facade 的区别（Adapter vs Facade）"
+            }
+          ]
+        },
+        {
+          "chapter_id": "11",
+          "title": "桥接模式（Bridge Pattern）",
+          "introduction": "将抽象部分与实现部分分离，使二者可以独立变化。",
+          "scope": "重点讨论两个独立变化维度的解耦、组合关系和运行时实现替换。",
+          "sections": [
+            {
+              "section_id": "11.1",
+              "title": "多维度变化与类爆炸（Multiple Dimensions of Variation）"
+            },
+            {
+              "section_id": "11.2",
+              "title": "Bridge 的结构（Bridge Structure）"
+            },
+            {
+              "section_id": "11.3",
+              "title": "Abstraction 与 Implementor"
+            },
+            {
+              "section_id": "11.4",
+              "title": "继承与组合的分离（Decoupling Inheritance and Composition）"
+            },
+            {
+              "section_id": "11.5",
+              "title": "C++ 实现与 PImpl（Bridge and PImpl）"
+            },
+            {
+              "section_id": "11.6",
+              "title": "Bridge 与 Adapter 的区别"
+            }
+          ]
+        },
+        {
+          "chapter_id": "12",
+          "title": "组合模式（Composite Pattern）",
+          "introduction": "将对象组织成树形结构，使单个对象与对象组合能够使用统一接口。",
+          "scope": "研究树形对象结构、递归操作和统一接口设计。",
+          "sections": [
+            {
+              "section_id": "12.1",
+              "title": "树形对象结构（Tree Structures）"
+            },
+            {
+              "section_id": "12.2",
+              "title": "Leaf 与 Composite"
+            },
+            {
+              "section_id": "12.3",
+              "title": "统一接口设计（Uniform Interface）"
+            },
+            {
+              "section_id": "12.4",
+              "title": "递归遍历与操作（Recursive Operations）"
+            },
+            {
+              "section_id": "12.5",
+              "title": "C++ 实现：所有权与对象树（Ownership and Object Trees）"
+            },
+            {
+              "section_id": "12.6",
+              "title": "安全组合与透明组合（Safe and Transparent Composite）"
+            }
+          ]
+        },
+        {
+          "chapter_id": "13",
+          "title": "装饰器模式（Decorator Pattern）",
+          "introduction": "在不修改原始对象的情况下，动态增加对象的功能。",
+          "scope": "涵盖对象包装、装饰链、组合式功能扩展以及与继承的比较。",
+          "sections": [
+            {
+              "section_id": "13.1",
+              "title": "动态功能扩展问题（Dynamic Behavior Extension）"
+            },
+            {
+              "section_id": "13.2",
+              "title": "Decorator 的结构"
+            },
+            {
+              "section_id": "13.3",
+              "title": "Concrete Component 与 Concrete Decorator"
+            },
+            {
+              "section_id": "13.4",
+              "title": "装饰链（Decorator Chains）"
+            },
+            {
+              "section_id": "13.5",
+              "title": "C++ 实现：继承与组合"
+            },
+            {
+              "section_id": "13.6",
+              "title": "装饰器与继承的比较"
+            },
+            {
+              "section_id": "13.7",
+              "title": "装饰器与 Middleware（中间件）"
+            }
+          ]
+        },
+        {
+          "chapter_id": "14",
+          "title": "外观模式（Facade Pattern）",
+          "introduction": "通过统一的高层接口隐藏复杂子系统的内部结构。",
+          "scope": "研究子系统封装、接口简化和模块边界设计。",
+          "sections": [
+            {
+              "section_id": "14.1",
+              "title": "复杂子系统与接口复杂性"
+            },
+            {
+              "section_id": "14.2",
+              "title": "Facade 的结构"
+            },
+            {
+              "section_id": "14.3",
+              "title": "子系统封装与依赖控制"
+            },
+            {
+              "section_id": "14.4",
+              "title": "C++ 实现与模块接口"
+            },
+            {
+              "section_id": "14.5",
+              "title": "Facade 与 Adapter 的区别"
+            },
+            {
+              "section_id": "14.6",
+              "title": "Facade 与 Service Layer"
+            }
+          ]
+        },
+        {
+          "chapter_id": "15",
+          "title": "享元模式（Flyweight Pattern）",
+          "introduction": "通过共享大量相似对象的内部状态，减少内存占用。",
+          "scope": "研究对象共享、内部状态、外部状态、对象池和内存优化。",
+          "sections": [
+            {
+              "section_id": "15.1",
+              "title": "大量细粒度对象问题（Fine-Grained Objects）"
+            },
+            {
+              "section_id": "15.2",
+              "title": "内部状态与外部状态（Intrinsic and Extrinsic State）"
+            },
+            {
+              "section_id": "15.3",
+              "title": "Flyweight Factory"
+            },
+            {
+              "section_id": "15.4",
+              "title": "对象共享与内存优化"
+            },
+            {
+              "section_id": "15.5",
+              "title": "C++ 实现：共享对象与智能指针"
+            },
+            {
+              "section_id": "15.6",
+              "title": "Flyweight、对象池与缓存的区别"
+            }
+          ]
+        },
+        {
+          "chapter_id": "16",
+          "title": "代理模式（Proxy Pattern）",
+          "introduction": "通过代理对象控制对真实对象的访问。",
+          "scope": "覆盖虚拟代理、保护代理、远程代理、缓存代理和智能指针代理。",
+          "sections": [
+            {
+              "section_id": "16.1",
+              "title": "代理模式的基本结构"
+            },
+            {
+              "section_id": "16.2",
+              "title": "虚拟代理（Virtual Proxy）"
+            },
+            {
+              "section_id": "16.3",
+              "title": "保护代理（Protection Proxy）"
+            },
+            {
+              "section_id": "16.4",
+              "title": "远程代理（Remote Proxy）"
+            },
+            {
+              "section_id": "16.5",
+              "title": "缓存代理（Caching Proxy）"
+            },
+            {
+              "section_id": "16.6",
+              "title": "C++ 智能指针与代理（Smart Pointer Proxy）"
+            },
+            {
+              "section_id": "16.7",
+              "title": "Proxy 与 Decorator 的区别"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第四部分：行为型模式（Behavioral Design Patterns）",
+      "introduction": "研究对象之间的职责划分、通信方式、算法封装和控制流组织。",
+      "scope": "完整覆盖 GoF 十一种行为型模式，特别关注运行时多态、回调、函数对象、事件驱动和现代 C++ 泛型编程。",
+      "sections": [
+        {
+          "chapter_id": "17",
+          "title": "责任链模式（Chain of Responsibility Pattern）",
+          "introduction": "将请求沿处理链传递，由链中的对象决定是否处理请求。",
+          "scope": "研究处理链、请求传递、职责解耦和链式中间件。",
+          "sections": [
+            {
+              "section_id": "17.1",
+              "title": "请求处理与职责分离"
+            },
+            {
+              "section_id": "17.2",
+              "title": "Handler 与 Concrete Handler"
+            },
+            {
+              "section_id": "17.3",
+              "title": "请求传递与处理终止"
+            },
+            {
+              "section_id": "17.4",
+              "title": "C++ 实现：虚函数与函数对象"
+            },
+            {
+              "section_id": "17.5",
+              "title": "责任链与 Middleware"
+            }
+          ]
+        },
+        {
+          "chapter_id": "18",
+          "title": "命令模式（Command Pattern）",
+          "introduction": "将请求封装成对象，使请求能够被存储、传递、排队和执行。",
+          "scope": "涵盖命令对象、任务队列、撤销重做、异步执行和现代 C++ Callable。",
+          "sections": [
+            {
+              "section_id": "18.1",
+              "title": "请求与执行逻辑解耦"
+            },
+            {
+              "section_id": "18.2",
+              "title": "Command 与 Concrete Command"
+            },
+            {
+              "section_id": "18.3",
+              "title": "Invoker 与 Receiver"
+            },
+            {
+              "section_id": "18.4",
+              "title": "Undo 与 Redo（撤销与重做）"
+            },
+            {
+              "section_id": "18.5",
+              "title": "宏命令（Macro Command）"
+            },
+            {
+              "section_id": "18.6",
+              "title": "C++ 实现：std::function 与 Lambda"
+            },
+            {
+              "section_id": "18.7",
+              "title": "Command 与 Task Queue"
+            },
+            {
+              "section_id": "18.8",
+              "title": "Command 与 std::packaged_task"
+            }
+          ]
+        },
+        {
+          "chapter_id": "19",
+          "title": "解释器模式（Interpreter Pattern）",
+          "introduction": "将语言的语法表示为对象结构，并通过解释器执行语法规则。",
+          "scope": "介绍文法、抽象语法树、表达式求值和解释器的适用边界。",
+          "sections": [
+            {
+              "section_id": "19.1",
+              "title": "领域语言与解释执行（Domain-Specific Languages）"
+            },
+            {
+              "section_id": "19.2",
+              "title": "文法与语法规则（Grammar and Syntax Rules）"
+            },
+            {
+              "section_id": "19.3",
+              "title": "Abstract Syntax Tree（抽象语法树）"
+            },
+            {
+              "section_id": "19.4",
+              "title": "Terminal 与 Nonterminal Expression"
+            },
+            {
+              "section_id": "19.5",
+              "title": "C++ 表达式解释器实现"
+            },
+            {
+              "section_id": "19.6",
+              "title": "Interpreter 与 Compiler 的区别"
+            }
+          ]
+        },
+        {
+          "chapter_id": "20",
+          "title": "迭代器模式（Iterator Pattern）",
+          "introduction": "在不暴露集合内部表示的情况下，提供统一的元素遍历方式。",
+          "scope": "从 GoF Iterator 延伸到 C++ Iterator、STL、Ranges 和迭代器类别。",
+          "sections": [
+            {
+              "section_id": "20.1",
+              "title": "集合遍历与内部表示解耦"
+            },
+            {
+              "section_id": "20.2",
+              "title": "Iterator 与 Aggregate"
+            },
+            {
+              "section_id": "20.3",
+              "title": "外部迭代器与内部迭代器"
+            },
+            {
+              "section_id": "20.4",
+              "title": "C++ Iterator 基础"
+            },
+            {
+              "section_id": "20.5",
+              "title": "STL Iterator Categories"
+            },
+            {
+              "section_id": "20.6",
+              "title": "Iterator Invalidation（迭代器失效）"
+            },
+            {
+              "section_id": "20.7",
+              "title": "C++20 Ranges 与 Views"
+            },
+            {
+              "section_id": "20.8",
+              "title": "自定义迭代器实现"
+            }
+          ]
+        },
+        {
+          "chapter_id": "21",
+          "title": "中介者模式（Mediator Pattern）",
+          "introduction": "通过中介者封装多个对象之间的交互，减少对象之间的直接依赖。",
+          "scope": "研究对象协作、通信中心、事件路由和复杂交互关系。",
+          "sections": [
+            {
+              "section_id": "21.1",
+              "title": "多对象交互与网状依赖"
+            },
+            {
+              "section_id": "21.2",
+              "title": "Mediator 的结构"
+            },
+            {
+              "section_id": "21.3",
+              "title": "Colleague 与 Mediator"
+            },
+            {
+              "section_id": "21.4",
+              "title": "集中式通信与事件路由"
+            },
+            {
+              "section_id": "21.5",
+              "title": "C++ 实现：事件总线"
+            },
+            {
+              "section_id": "21.6",
+              "title": "Mediator 与 Observer 的区别"
+            }
+          ]
+        },
+        {
+          "chapter_id": "22",
+          "title": "备忘录模式（Memento Pattern）",
+          "introduction": "在不暴露对象内部实现细节的情况下，保存和恢复对象状态。",
+          "scope": "涵盖状态快照、封装、历史记录和撤销操作。",
+          "sections": [
+            {
+              "section_id": "22.1",
+              "title": "状态保存与恢复问题"
+            },
+            {
+              "section_id": "22.2",
+              "title": "Originator、Memento 与 Caretaker"
+            },
+            {
+              "section_id": "22.3",
+              "title": "状态快照（State Snapshot）"
+            },
+            {
+              "section_id": "22.4",
+              "title": "C++ 实现：复制与序列化"
+            },
+            {
+              "section_id": "22.5",
+              "title": "Memento 与 Undo/Redo"
+            },
+            {
+              "section_id": "22.6",
+              "title": "增量快照与内存成本"
+            }
+          ]
+        },
+        {
+          "chapter_id": "23",
+          "title": "观察者模式（Observer Pattern）",
+          "introduction": "建立对象之间的一对多依赖关系，使一个对象的状态变化能够通知多个观察者。",
+          "scope": "覆盖推送模型、拉取模型、事件通知、订阅管理和线程安全。",
+          "sections": [
+            {
+              "section_id": "23.1",
+              "title": "状态变化与事件通知"
+            },
+            {
+              "section_id": "23.2",
+              "title": "Subject 与 Observer"
+            },
+            {
+              "section_id": "23.3",
+              "title": "Push Model 与 Pull Model"
+            },
+            {
+              "section_id": "23.4",
+              "title": "订阅与取消订阅（Subscribe and Unsubscribe）"
+            },
+            {
+              "section_id": "23.5",
+              "title": "C++ 实现：回调与 Lambda"
+            },
+            {
+              "section_id": "23.6",
+              "title": "std::function 与 std::weak_ptr"
+            },
+            {
+              "section_id": "23.7",
+              "title": "生命周期与悬空回调（Dangling Callbacks）"
+            },
+            {
+              "section_id": "23.8",
+              "title": "线程安全与事件通知"
+            },
+            {
+              "section_id": "23.9",
+              "title": "Observer 与 Event Bus"
+            }
+          ]
+        },
+        {
+          "chapter_id": "24",
+          "title": "状态模式（State Pattern）",
+          "introduction": "将对象内部状态封装为独立对象，使对象能够根据状态改变行为。",
+          "scope": "研究状态转换、状态对象、状态机和显式状态建模。",
+          "sections": [
+            {
+              "section_id": "24.1",
+              "title": "状态驱动行为（State-Dependent Behavior）"
+            },
+            {
+              "section_id": "24.2",
+              "title": "State 与 Concrete State"
+            },
+            {
+              "section_id": "24.3",
+              "title": "状态转换（State Transitions）"
+            },
+            {
+              "section_id": "24.4",
+              "title": "条件分支与状态模式的比较"
+            },
+            {
+              "section_id": "24.5",
+              "title": "C++ 实现：多态状态对象"
+            },
+            {
+              "section_id": "24.6",
+              "title": "std::variant 实现状态机"
+            },
+            {
+              "section_id": "24.7",
+              "title": "有限状态机（Finite State Machine）"
+            },
+            {
+              "section_id": "24.8",
+              "title": "State 与 Strategy 的区别"
+            }
+          ]
+        },
+        {
+          "chapter_id": "25",
+          "title": "策略模式（Strategy Pattern）",
+          "introduction": "定义一组可互换的算法，将算法实现与使用算法的客户端分离。",
+          "scope": "覆盖运行时策略替换、静态策略、多态、函数对象和模板技术。",
+          "sections": [
+            {
+              "section_id": "25.1",
+              "title": "算法变化与条件分支问题"
+            },
+            {
+              "section_id": "25.2",
+              "title": "Strategy 与 Concrete Strategy"
+            },
+            {
+              "section_id": "25.3",
+              "title": "运行时策略替换"
+            },
+            {
+              "section_id": "25.4",
+              "title": "C++ 实现：虚函数与多态"
+            },
+            {
+              "section_id": "25.5",
+              "title": "Lambda 与 std::function"
+            },
+            {
+              "section_id": "25.6",
+              "title": "模板策略（Policy-Based Design）"
+            },
+            {
+              "section_id": "25.7",
+              "title": "静态多态与运行时多态"
+            },
+            {
+              "section_id": "25.8",
+              "title": "Strategy 与 State 的区别"
+            }
+          ]
+        },
+        {
+          "chapter_id": "26",
+          "title": "模板方法模式（Template Method Pattern）",
+          "introduction": "定义算法的整体执行框架，将部分步骤延迟到子类实现。",
+          "scope": "研究算法骨架、继承扩展点、Hook 方法以及模板方法的替代实现。",
+          "sections": [
+            {
+              "section_id": "26.1",
+              "title": "算法骨架与步骤变化"
+            },
+            {
+              "section_id": "26.2",
+              "title": "Template Method 的结构"
+            },
+            {
+              "section_id": "26.3",
+              "title": "Primitive Operations 与 Hook"
+            },
+            {
+              "section_id": "26.4",
+              "title": "C++ 实现：虚函数"
+            },
+            {
+              "section_id": "26.5",
+              "title": "NVI Idiom（非虚接口惯用法）"
+            },
+            {
+              "section_id": "26.6",
+              "title": "Template Method 与 Strategy 的区别"
+            },
+            {
+              "section_id": "26.7",
+              "title": "继承式扩展与组合式扩展"
+            }
+          ]
+        },
+        {
+          "chapter_id": "27",
+          "title": "访问者模式（Visitor Pattern）",
+          "introduction": "在不修改对象结构的情况下，为对象结构中的元素添加新的操作。",
+          "scope": "重点研究双重分派、元素类型分派、操作扩展和现代 C++ 替代方案。",
+          "sections": [
+            {
+              "section_id": "27.1",
+              "title": "对象结构与操作分离"
+            },
+            {
+              "section_id": "27.2",
+              "title": "Visitor 与 Element"
+            },
+            {
+              "section_id": "27.3",
+              "title": "双重分派（Double Dispatch）"
+            },
+            {
+              "section_id": "27.4",
+              "title": "经典 Visitor 实现"
+            },
+            {
+              "section_id": "27.5",
+              "title": "C++ 实现：虚函数与重载"
+            },
+            {
+              "section_id": "27.6",
+              "title": "std::variant 与 std::visit"
+            },
+            {
+              "section_id": "27.7",
+              "title": "Visitor 的优缺点与适用场景"
+            },
+            {
+              "section_id": "27.8",
+              "title": "Visitor 与 Pattern Matching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第五部分：现代 C++ 与并发设计模式（Modern C++ and Concurrent Design Patterns）",
+      "introduction": "研究现代 C++ 语言特性如何改变传统设计模式的实现方式，并将设计模式应用于多线程和高性能系统。",
+      "scope": "不将这些技术全部称为 GoF 模式，而是研究现代 C++ 中常见的设计惯用法、并发模式和资源管理技术。",
+      "sections": [
+        {
+          "chapter_id": "28",
+          "title": "现代 C++ 与设计模式（Modern C++ and Design Patterns）",
+          "introduction": "分析 C++11 至 C++23 的语言特性对经典设计模式的影响。",
+          "scope": "重点研究 RAII、智能指针、移动语义、Lambda、模板和现代标准库。",
+          "sections": [
+            {
+              "section_id": "28.1",
+              "title": "RAII 与资源管理（Resource Acquisition Is Initialization）"
+            },
+            {
+              "section_id": "28.2",
+              "title": "智能指针与对象所有权（Smart Pointers and Ownership）"
+            },
+            {
+              "section_id": "28.3",
+              "title": "移动语义与对象转移（Move Semantics）"
+            },
+            {
+              "section_id": "28.4",
+              "title": "Lambda 与 Callable Objects"
+            },
+            {
+              "section_id": "28.5",
+              "title": "std::function 与类型擦除（Type Erasure）"
+            },
+            {
+              "section_id": "28.6",
+              "title": "std::variant 与静态多态"
+            },
+            {
+              "section_id": "28.7",
+              "title": "Concepts 与约束泛型编程（C++20 Concepts）"
+            },
+            {
+              "section_id": "28.8",
+              "title": "std::expected 与错误处理（C++23）"
+            },
+            {
+              "section_id": "28.9",
+              "title": "std::move_only_function（C++23）"
+            },
+            {
+              "section_id": "28.10",
+              "title": "传统设计模式与现代 C++ 实现的比较"
+            }
+          ]
+        },
+        {
+          "chapter_id": "29",
+          "title": "泛型设计与静态多态（Generic Design and Static Polymorphism）",
+          "introduction": "研究如何通过模板和编译期机制实现灵活的组件组合。",
+          "scope": "涵盖 CRTP、Policy-Based Design、Traits、类型擦除和编译期分派。",
+          "sections": [
+            {
+              "section_id": "29.1",
+              "title": "静态多态与动态多态"
+            },
+            {
+              "section_id": "29.2",
+              "title": "CRTP（Curiously Recurring Template Pattern）"
+            },
+            {
+              "section_id": "29.3",
+              "title": "Policy-Based Design（基于策略的设计）"
+            },
+            {
+              "section_id": "29.4",
+              "title": "Traits 与编译期选择"
+            },
+            {
+              "section_id": "29.5",
+              "title": "Type Erasure（类型擦除）"
+            },
+            {
+              "section_id": "29.6",
+              "title": "C++20 Concepts 与接口约束"
+            },
+            {
+              "section_id": "29.7",
+              "title": "编译期分派与运行时分派"
+            },
+            {
+              "section_id": "29.8",
+              "title": "零成本抽象（Zero-Cost Abstraction）"
+            }
+          ]
+        },
+        {
+          "chapter_id": "30",
+          "title": "并发设计模式（Concurrent Design Patterns）",
+          "introduction": "研究多线程程序中的任务分配、消息传递、同步和并发控制。",
+          "scope": "重点覆盖线程池、生产者消费者、Actor、Monitor、Active Object 和并发数据结构。",
+          "sections": [
+            {
+              "section_id": "30.1",
+              "title": "并发设计基础（Concurrency Fundamentals）"
+            },
+            {
+              "section_id": "30.2",
+              "title": "Producer-Consumer Pattern（生产者消费者模式）"
+            },
+            {
+              "section_id": "30.3",
+              "title": "Thread Pool Pattern（线程池模式）"
+            },
+            {
+              "section_id": "30.4",
+              "title": "Active Object Pattern（主动对象模式）"
+            },
+            {
+              "section_id": "30.5",
+              "title": "Monitor Object Pattern（监视器对象模式）"
+            },
+            {
+              "section_id": "30.6",
+              "title": "Reactor Pattern（反应器模式）"
+            },
+            {
+              "section_id": "30.7",
+              "title": "Proactor Pattern（前摄器模式）"
+            },
+            {
+              "section_id": "30.8",
+              "title": "Actor Model（Actor 模型）"
+            },
+            {
+              "section_id": "30.9",
+              "title": "Message Passing Pattern（消息传递模式）"
+            },
+            {
+              "section_id": "30.10",
+              "title": "Pipeline Pattern（流水线模式）"
+            },
+            {
+              "section_id": "30.11",
+              "title": "Fork-Join Pattern（分叉合并模式）"
+            },
+            {
+              "section_id": "30.12",
+              "title": "Lock-Free Design（无锁设计）"
+            },
+            {
+              "section_id": "30.13",
+              "title": "Read-Copy-Update（RCU）"
+            },
+            {
+              "section_id": "30.14",
+              "title": "C++20 jthread 与 stop_token"
+            }
+          ]
+        },
+        {
+          "chapter_id": "31",
+          "title": "事件驱动设计（Event-Driven Design）",
+          "introduction": "理解通过事件进行组件解耦和系统协作的设计方法。",
+          "scope": "涵盖事件总线、发布订阅、回调、事件循环和异步事件处理。",
+          "sections": [
+            {
+              "section_id": "31.1",
+              "title": "事件驱动架构基础（Event-Driven Architecture）"
+            },
+            {
+              "section_id": "31.2",
+              "title": "Publish-Subscribe Pattern（发布订阅模式）"
+            },
+            {
+              "section_id": "31.3",
+              "title": "Event Bus（事件总线）"
+            },
+            {
+              "section_id": "31.4",
+              "title": "Event Loop（事件循环）"
+            },
+            {
+              "section_id": "31.5",
+              "title": "Callbacks 与 Asynchronous Events"
+            },
+            {
+              "section_id": "31.6",
+              "title": "事件顺序与事件交付保证"
+            },
+            {
+              "section_id": "31.7",
+              "title": "事件驱动与消息队列"
+            },
+            {
+              "section_id": "31.8",
+              "title": "事件驱动系统的性能与可观测性"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第六部分：架构模式与工程实践（Architectural Patterns and Engineering Practices）",
+      "introduction": "从对象和类的设计上升到模块、服务和整个系统的架构设计。",
+      "scope": "学习经典架构模式、企业应用模式、分层设计、依赖注入、领域驱动设计以及设计模式的工程实践。",
+      "sections": [
+        {
+          "chapter_id": "32",
+          "title": "软件架构模式（Software Architectural Patterns）",
+          "introduction": "理解常见的软件架构模式及其适用场景。",
+          "scope": "涵盖分层架构、MVC、MVP、MVVM、Hexagonal Architecture、Clean Architecture 和微服务。",
+          "sections": [
+            {
+              "section_id": "32.1",
+              "title": "架构模式与设计模式的区别"
+            },
+            {
+              "section_id": "32.2",
+              "title": "Layered Architecture（分层架构）"
+            },
+            {
+              "section_id": "32.3",
+              "title": "MVC（Model-View-Controller）"
+            },
+            {
+              "section_id": "32.4",
+              "title": "MVP（Model-View-Presenter）"
+            },
+            {
+              "section_id": "32.5",
+              "title": "MVVM（Model-View-ViewModel）"
+            },
+            {
+              "section_id": "32.6",
+              "title": "Hexagonal Architecture（六边形架构）"
+            },
+            {
+              "section_id": "32.7",
+              "title": "Clean Architecture（整洁架构）"
+            },
+            {
+              "section_id": "32.8",
+              "title": "Microservices Architecture（微服务架构）"
+            },
+            {
+              "section_id": "32.9",
+              "title": "Event-Driven Architecture（事件驱动架构）"
+            }
+          ]
+        },
+        {
+          "chapter_id": "33",
+          "title": "企业应用设计模式（Enterprise Application Patterns）",
+          "introduction": "研究大型业务系统中的常见设计模式和应用架构技术。",
+          "scope": "重点介绍 Martin Fowler 的企业应用架构模式及其在实际系统中的应用。",
+          "sections": [
+            {
+              "section_id": "33.1",
+              "title": "Repository Pattern（仓储模式）"
+            },
+            {
+              "section_id": "33.2",
+              "title": "Unit of Work（工作单元）"
+            },
+            {
+              "section_id": "33.3",
+              "title": "Data Mapper（数据映射器）"
+            },
+            {
+              "section_id": "33.4",
+              "title": "Identity Map（身份映射）"
+            },
+            {
+              "section_id": "33.5",
+              "title": "Service Layer（服务层）"
+            },
+            {
+              "section_id": "33.6",
+              "title": "Dependency Injection（依赖注入）"
+            },
+            {
+              "section_id": "33.7",
+              "title": "Domain Model（领域模型）"
+            },
+            {
+              "section_id": "33.8",
+              "title": "CQRS（命令查询职责分离）"
+            },
+            {
+              "section_id": "33.9",
+              "title": "Saga Pattern（Saga 模式）"
+            },
+            {
+              "section_id": "33.10",
+              "title": "Outbox Pattern（Outbox 模式）"
+            }
+          ]
+        },
+        {
+          "chapter_id": "34",
+          "title": "设计模式的识别与选择（Pattern Recognition and Selection）",
+          "introduction": "学习从实际软件问题出发识别设计模式，而不是为了使用模式而使用模式。",
+          "scope": "研究问题分析、模式选择、模式组合、替代方案和设计权衡。",
+          "sections": [
+            {
+              "section_id": "34.1",
+              "title": "从问题识别模式（Problem-Driven Pattern Selection）"
+            },
+            {
+              "section_id": "34.2",
+              "title": "相似模式的比较与选择"
+            },
+            {
+              "section_id": "34.3",
+              "title": "多个模式的组合使用（Pattern Composition）"
+            },
+            {
+              "section_id": "34.4",
+              "title": "模式的适用条件与限制"
+            },
+            {
+              "section_id": "34.5",
+              "title": "反模式（Anti-Patterns）"
+            },
+            {
+              "section_id": "34.6",
+              "title": "过度设计与不必要的抽象"
+            },
+            {
+              "section_id": "34.7",
+              "title": "设计模式与代码可维护性"
+            },
+            {
+              "section_id": "34.8",
+              "title": "设计决策与架构权衡（Architecture Trade-offs）"
+            }
+          ]
+        },
+        {
+          "chapter_id": "35",
+          "title": "重构与设计模式（Refactoring and Design Patterns）",
+          "introduction": "研究如何通过重构逐步改善软件结构，以及如何在重构过程中引入合适的设计模式。",
+          "scope": "结合 Fowler 重构方法，研究代码异味、重构技术、测试保护和模式演化。",
+          "sections": [
+            {
+              "section_id": "35.1",
+              "title": "代码异味（Code Smells）"
+            },
+            {
+              "section_id": "35.2",
+              "title": "重构基础（Refactoring Fundamentals）"
+            },
+            {
+              "section_id": "35.3",
+              "title": "Extract Class 与职责拆分"
+            },
+            {
+              "section_id": "35.4",
+              "title": "Replace Conditional with Polymorphism"
+            },
+            {
+              "section_id": "35.5",
+              "title": "Extract Method 与职责提取"
+            },
+            {
+              "section_id": "35.6",
+              "title": "重构为 Strategy Pattern"
+            },
+            {
+              "section_id": "35.7",
+              "title": "重构为 Factory Pattern"
+            },
+            {
+              "section_id": "35.8",
+              "title": "重构为 Observer Pattern"
+            },
+            {
+              "section_id": "35.9",
+              "title": "测试驱动重构（Test-Driven Refactoring）"
+            },
+            {
+              "section_id": "35.10",
+              "title": "从简单实现演化为合理抽象"
+            }
+          ]
+        },
+        {
+          "chapter_id": "36",
+          "title": "设计模式综合项目（Design Patterns Capstone Projects）",
+          "introduction": "通过完整的软件工程项目综合运用设计原则、GoF 模式和现代 C++ 技术。",
+          "scope": "强调需求分析、架构设计、模式选择、C++ 实现、测试、性能和可维护性。",
+          "sections": [
+            {
+              "section_id": "36.1",
+              "title": "项目一：可扩展日志系统（Extensible Logging System）"
+            },
+            {
+              "section_id": "36.2",
+              "title": "项目二：插件化架构（Plugin Architecture）"
+            },
+            {
+              "section_id": "36.3",
+              "title": "项目三：任务调度与线程池（Task Scheduler and Thread Pool）"
+            },
+            {
+              "section_id": "36.4",
+              "title": "项目四：事件驱动系统（Event-Driven System）"
+            },
+            {
+              "section_id": "36.5",
+              "title": "项目五：可扩展数据处理框架（Extensible Data Processing Framework）"
+            },
+            {
+              "section_id": "36.6",
+              "title": "项目六：微服务通信与消息处理（Microservice Messaging）"
+            },
+            {
+              "section_id": "36.7",
+              "title": "项目七：低延迟内存服务（Low-Latency In-Memory Service）"
+            },
+            {
+              "section_id": "36.8",
+              "title": "项目代码评审与架构分析（Code Review and Architecture Analysis）"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

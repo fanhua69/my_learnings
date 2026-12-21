@@ -1,0 +1,26 @@
+
+
+BEGIN
+{
+    total_c = 0;
+    total_f = 0;
+    total_records=0;
+    total_temp=0
+}
+
+($2 == "C"){
+    total_records+=1;
+    total_c+=1;
+    total_temp+=$1
+}
+
+($2 == "F")
+{
+    total_f+=1;
+    total_records+=1;
+    total_temp+=$1
+}
+
+END{
+    printf("Average Temperature: %.2f\n", total_temp/total_records)
+}
