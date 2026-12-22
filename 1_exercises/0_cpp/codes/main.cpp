@@ -8,7 +8,7 @@
 #include "headers.h"
 
 // === scp declarations start
-void dynamic_casting_main();
+void object_adapter_pattern_main();
 // === scp declarations end
 
 int main(int argc, const char * argv[])
@@ -18,7 +18,7 @@ int main(int argc, const char * argv[])
     cout << "Start Time: " << timer.start_time_str();
     print_thin_line();
 
-    dynamic_casting_main();
+    object_adapter_pattern_main();
 
     cout << endl;
     print_thin_line();

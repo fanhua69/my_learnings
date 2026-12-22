@@ -1,0 +1,174 @@
+{
+  "name": "textbook-split",
+  "displayName": "Textbook Split",
+  "description": "右键菜单：拆分该文件(sc) / 添加新节(ic) / 删除该节(dc) / 移动这一组小节(mc)",
+  "version": "0.0.1",
+  "publisher": "huafan",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "textbook.splitFile",
+        "title": "拆分该节"
+      },
+      {
+        "command": "textbook.deleteChapter",
+        "title": "删除选中节"
+      },
+      {
+        "command": "textbook.markMove",
+        "title": "移动选中节"
+      },
+      {
+        "command": "textbook.moveHere",
+        "title": "移动到这里"
+      },
+      {
+        "command": "textbook.insertBefore",
+        "title": "在该节前插入新节"
+      },
+      {
+        "command": "textbook.insertAfter",
+        "title": "在该节后插入新节"
+      },
+      {
+        "command": "textbook.addToRecitation",
+        "title": "加入记忆本"
+      },
+      {
+        "command": "textbook.makeTip",
+        "title": "把选中内容改为Tip"
+      },
+      {
+        "command": "textbookSplit.copySectionLink",
+        "title": "拷贝该节链接"
+      },
+      {
+        "command": "textbookSplit.copySectionLinkLine",
+        "title": "抓取锚点"
+      },
+      {
+        "command": "textbookSplit.insertTextbookLink",
+        "title": "粘贴并回链锚点"
+      },
+      {
+        "command": "textbookSplit.copyCppLink",
+        "title": "抓取锚点"
+      },
+      {
+        "command": "textbookSplit.insertCppLink",
+        "title": "粘贴并回链锚点"
+      },
+      {
+        "command": "textbookSplit.pickAnchor",
+        "title": "选择锚点"
+      },
+      {
+        "command": "textbookSplit.insertTextbookLinkOnly",
+        "title": "粘贴锚点"
+      },
+      {
+        "command": "textbookSplit.insertCppLinkOnly",
+        "title": "粘贴锚点"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "textbook.splitFile",
+          "when": "textbook.isTextbookWorkspace && (resourceExtname == .md)",
+          "group": "0_textbook@1"
+        },
+        {
+          "command": "textbook.insertBefore",
+          "group": "0_textbook@2",
+          "when": "textbook.isTextbookWorkspace"
+        },
+        {
+          "command": "textbook.insertAfter",
+          "group": "0_textbook@3",
+          "when": "textbook.isTextbookWorkspace"
+        },
+        {
+          "command": "textbook.deleteChapter",
+          "group": "0_textbook@4",
+          "when": "textbook.isTextbookWorkspace"
+        },
+        {
+          "command": "textbook.markMove",
+          "group": "0_textbook@5",
+          "when": "textbook.isTextbookWorkspace"
+        },
+        {
+          "command": "textbook.moveHere",
+          "group": "0_textbook@6",
+          "when": "textbook.isTextbookWorkspace && (textbook.hasPendingMove)"
+        },
+        {
+          "command": "textbookSplit.copySectionLink",
+          "when": "textbook.isTextbookWorkspace && (resourceExtname == .md)",
+          "group": "0_textbook@7"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "textbook.makeTip",
+          "when": "editorHasSelection && resourceExtname == .md",
+          "group": "0_textbook@0"
+        },
+        {
+          "command": "textbook.addToRecitation",
+          "when": "resourceExtname == .md",
+          "group": "0_textbook@1"
+        },
+        {
+          "command": "textbookSplit.copySectionLinkLine",
+          "when": "editorLangId == markdown",
+          "group": "0_textbook@1"
+        },
+        {
+          "command": "textbookSplit.insertTextbookLink",
+          "when": "editorLangId == cpp",
+          "group": "0_textbook@3"
+        },
+        {
+          "command": "textbookSplit.copyCppLink",
+          "when": "editorLangId == cpp",
+          "group": "0_textbook@1"
+        },
+        {
+          "command": "textbookSplit.insertCppLink",
+          "when": "editorLangId == markdown",
+          "group": "0_textbook@3"
+        },
+        {
+          "command": "textbookSplit.pickAnchor",
+          "when": "editorLangId == cpp",
+          "group": "0_textbook@4"
+        },
+        {
+          "command": "textbookSplit.pickAnchor",
+          "when": "editorLangId == markdown",
+          "group": "0_textbook@4"
+        },
+        {
+          "command": "textbookSplit.insertTextbookLinkOnly",
+          "when": "editorLangId == cpp",
+          "group": "0_textbook@2"
+        },
+        {
+          "command": "textbookSplit.insertCppLinkOnly",
+          "when": "editorLangId == markdown",
+          "group": "0_textbook@2"
+        }
+      ]
+    },
+    "markdown.markdownItPlugins": true
+  }
+}
