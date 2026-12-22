@@ -5,7 +5,23 @@
 namespace // === compiling unit namespace start
 {
 
+    class PaymentProcessor {
+        public:
+        virtual void pay(double amount) = 0;
+        virtual ~PaymentProcessor() = default;
+    };
+
+    class LegacyPayment
+    {
+        public:
+        void makePayment(double amount) {
+            cout << "Legacy payment " << amount << endl;
+        }
+    };
+
     class PaymentAdapter : public PaymentProcessor {
+        private:
+        std::shared_ptr<LegacyPayment> adaptee_;
 
     };
 
