@@ -1,0 +1,8 @@
+#!/bin/sh
+# Refresh c_dashboards/file_times.json so the cloud dashboard can
+# sort by real local file modification times (git does not store
+# mtimes). Enable once with:
+#   git -C ~/Learning config core.hooksPath .githooks
+root=$(git rev-parse --show-toplevel) || exit 1
+python3 "$root/a_scripts/dashboard/dash_file_times.py" || exit 1
+git add "$root/c_dashboards/file_times.json"
