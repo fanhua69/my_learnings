@@ -7,12 +7,12 @@ GitHub: c_dashboards/file_times.json.
 Sorted locally so the cloud dashboard just takes the data:
 - "books": textbooks (dirs under 0_textbooks containing
   00_大纲.md / 0_大纲.md), sorted by latest file change, newest
-  first. Each book keeps only its 100 most recently changed files,
+  first. Each book keeps only its 10 most recently changed files,
   sorted newest first; "path" is relative to the book dir.
 - "recitation": the recitation book, same shape, or null.
 - "exercises": one entry per top-level dir under 1_exercises,
-  sorted by latest change, each with its top 100 files.
-- "other": textbook files outside any book, top 100.
+  sorted by latest change, each with its top 10 files.
+- "other": textbook files outside any book, top 10.
 
 Run by .githooks/pre-commit before every commit; can also be run
 by hand:
@@ -37,7 +37,7 @@ from pathlib import Path
 LEARNING = Path(os.environ.get("DASH_LEARNING_ROOT",
                                Path.home() / "Learning"))
 OUT = LEARNING / "c_dashboards" / "file_times.json"
-TOP_N = 100
+TOP_N = 10
 SKIP_DIRS = {".git", ".removed", ".original", "build", "node_modules",
              "__pycache__", "venv", ".venv", ".idea", ".vscode",
              "target", "bin", "obj"}
@@ -67,7 +67,7 @@ def walk_files(root: Path, exts: set):
 
 
 def group_entry(key: str, base: Path, items: list) -> dict:
-    """items: [(path, mtime)] -> sorted top-100 entry."""
+    """items: [(path, mtime)] -> sorted top-10 entry."""
     items.sort(key=lambda it: it[1], reverse=True)
     return {
         key: str(base.relative_to(LEARNING)),
@@ -144,13 +144,14 @@ def main() -> int:
                   if other_items else None),
     }
 
-    if OUT.exists():
+    if OUT.exists() and OUT.stat().st_size > 0:
         try:
             old = json.loads(OUT.read_text(encoding="utf-8"))
         except (ValueError, OSError):
-            old = {}
-        old.pop("generated_at", None)
-        if old == data:
+            old = None
+        if isinstance(old, dict):
+            old.pop("generated_at", None)
+        if isinstance(old, dict) and old and old == data:
             print("file times unchanged")
             print(f"-> {OUT}")
             return 0
@@ -158,9 +159,11 @@ def main() -> int:
     data = {"generated_at": datetime.now().astimezone().isoformat(
         timespec="seconds"), **data}
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(data, ensure_ascii=False,
+    tmp = OUT.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False,
                               separators=(",", ":")) + "\n",
                    encoding="utf-8")
+    tmp.replace(OUT)
     kept = sum(len(e["files"]) for e in book_entries) \
         + sum(len(e["files"]) for e in exercise_entries)
     print(f"file times: {len(book_entries)} books, "

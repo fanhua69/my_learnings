@@ -22,7 +22,10 @@ namespace // === compiling unit namespace start
     class PaymentAdapter : public PaymentProcessor {
         private:
         std::shared_ptr<LegacyPayment> adaptee_;
-
+        virtual void pay(double amount) override
+        {
+            adaptee_->makePayment(amount);
+        }
     };
 
 } // === compiling unit namespace end
