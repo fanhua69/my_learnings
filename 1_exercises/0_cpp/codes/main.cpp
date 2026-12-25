@@ -8,7 +8,7 @@
 #include "headers.h"
 
 // === scp declarations start
-void object_adapter_pattern_main();
+void exception_not_caught_main();
 // === scp declarations end
 
 int main(int argc, const char * argv[])
@@ -18,7 +18,7 @@ int main(int argc, const char * argv[])
     cout << "Start Time: " << timer.start_time_str();
     print_thin_line();
 
-    object_adapter_pattern_main();
+    exception_not_caught_main();
 
     cout << endl;
     print_thin_line();

@@ -288,6 +288,118 @@ def strip_trailing_navigation_section(content: str) -> str:
     return content
 
 
+_CN_NUM = {"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9,"十":10,
+           "十一":11,"十二":12,"十三":13,"十四":14,"十五":15,"十六":16,"十七":17,
+           "十八":18,"十九":19,"二十":20}
+_NUMBERED_HEADING = re.compile(
+    r"^(?:(?P<ar>\d{1,2})|(?P<cn>[一二三四五六七八九十]{1,3}))"
+    r"\s*[.。、)）:：]\s*(?P<title>\S.{0,79})$"
+)
+
+
+def numbered_heading_spans(lines: list[str]) -> list[SectionSpan]:
+    """Bare numbered headings: 1. / 2、 / 一、 / 二. / 三。 (sequential, >=2)."""
+    # A numbered heading swallowed by a fence whose closing ``` sits right
+    # after it: move the fence before the heading.
+    lines = list(lines)
+    in_code = False
+    for i, line in enumerate(lines):
+        if line.lstrip().startswith("```"):
+            in_code = not in_code
+            continue
+        if (in_code and _NUMBERED_HEADING.match(line.strip())
+                and i + 1 < len(lines)
+                and lines[i + 1].strip() == "```"):
+            lines[i], lines[i + 1] = lines[i + 1], lines[i]
+            in_code = False
+    found: list[tuple[int, int, str, str]] = []  # idx, number, family, title
+    in_code = False
+    for idx, line in enumerate(lines):
+        stripped = line.rstrip("\r\n")
+        if stripped.lstrip().startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code or stripped[:1] in (" ", "\t", ">", "|", "-", "*", "#"):
+            continue
+        m = _NUMBERED_HEADING.match(stripped.strip())
+        if not m:
+            continue
+        title = m.group("title").strip()
+        if title.endswith(("。", "，", ",", "；", ";")) and len(title) > 30:
+            continue  # long sentence, not a heading
+        if m.group("ar"):
+            found.append((idx, int(m.group("ar")), "ar", title))
+        elif m.group("cn") in _CN_NUM:
+            found.append((idx, _CN_NUM[m.group("cn")], "cn", title))
+    # longest sequential run starting at 1, same family
+    best: list[tuple[int, int, str, str]] = []
+    for start in range(len(found)):
+        if found[start][1] != 1:
+            continue
+        run = [found[start]]
+        for item in found[start + 1:]:
+            if item[2] == run[0][2] and item[1] == run[-1][1] + 1:
+                run.append(item)
+        if len(run) > len(best):
+            best = run
+    if len(best) < 2:
+        return []
+    spans = []
+    for i, (idx, _num, _fam, title) in enumerate(best):
+        end = best[i + 1][0] if i + 1 < len(best) else len(lines)
+        for j in range(idx + 1, end):  # cut generated 目录/导航 tail
+            m = re.match(r"^\s*#{1,6}\s+(.+)$", lines[j].rstrip("\r\n"))
+            if m and is_excluded_section_title(m.group(1).strip()):
+                end = j
+                break
+        body_lines = [f"## {title}\n"] + lines[idx + 1:end]
+        spans.append(SectionSpan(raw_title=title, start_line=idx, end_line=end,
+                                 body="".join(body_lines).strip(), heading_level=2))
+    return spans
+
+
+_FILENAME_LINE = re.compile(
+    r"^\s*(?:[-*]\s*)?(?:\[[^\]]*\]\()?"
+    r"(?P<stem>[\w.\-\u3400-\u9fff]+)\.md\)?\s*$"
+)
+
+
+def filename_list_spans(lines: list[str]) -> list[SectionSpan]:
+    """Plain filename list, e.g. 5.5.1_内存池.md ... 5.5.6_写时复制.md."""
+    found = []  # idx, prefix, number, title
+    in_code = False
+    for idx, line in enumerate(lines):
+        stripped = line.rstrip("\r\n")
+        if stripped.lstrip().startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code:
+            continue
+        m = _FILENAME_LINE.match(stripped)
+        if not m:
+            continue
+        stem = m.group("stem")
+        nm = re.match(r"^(?P<prefix>\d+(?:\.\d+)*)\.(?P<num>\d+)[_\s]+(?P<title>.+)$", stem)
+        if nm:
+            found.append((idx, nm.group("prefix"), int(nm.group("num")),
+                          nm.group("title").replace("_", " ")))
+    best = []
+    for start in range(len(found)):
+        run = [found[start]]
+        for item in found[start + 1:]:
+            if item[1] == run[0][1] and item[2] == run[-1][2] + 1:
+                run.append(item)
+        if len(run) > len(best):
+            best = run
+    if len(best) < 2:
+        return []
+    return [
+        SectionSpan(raw_title=title, start_line=idx, end_line=idx + 1,
+                    body=f"## {title}\n\n**介绍**: {title}", heading_level=2)
+        for idx, _prefix, _num, title in best
+    ]
+
+
 def split_sections_with_spans(content: str) -> list[SectionSpan]:
     """Split at the most appropriate heading level; keep the leading title/preamble."""
     lines = content.splitlines(keepends=True)
@@ -391,6 +503,14 @@ def split_sections_with_spans(content: str) -> list[SectionSpan]:
     ]
     if section_spans:
         return ensure_unique_span_titles(section_spans)
+
+    file_list = filename_list_spans(lines)
+    if file_list:
+        return ensure_unique_span_titles(file_list)
+
+    numbered = numbered_heading_spans(lines)
+    if numbered:
+        return ensure_unique_span_titles(numbered)
 
     fallback_end = raw_spans[0].start_line if raw_spans else len(lines)
     if first_h1 is None:
@@ -530,6 +650,7 @@ def renumber_sub_headings(text: str) -> str:
         out_lines.append(line)
 
     return "\n".join(out_lines).strip()
+
 
 
 INTRODUCTION_LINE_RE = re.compile(
@@ -713,8 +834,8 @@ def split_directory_chapter(
         sub_id = f"{chapter_id}.{idx:0{sub_width}d}"
         display_title = clean_title(span.raw_title)
         safe_title = sanitize_dirname(span.raw_title)
-        raw_body = normalize_sec_body(span.body, span.heading_level)
-        clean_body = renumber_sub_headings(raw_body)
+        # sc 只按最高层拆分；子节内部标题编号等整理交给 cc。
+        clean_body = normalize_sec_body(span.body, span.heading_level)
         introduction, clean_body = extract_introduction(
             display_title, clean_body
         )

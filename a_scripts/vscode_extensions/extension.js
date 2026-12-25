@@ -210,26 +210,25 @@ function activate(context) {
     }
   };
 
-  const runCc = (root) => {
-    if (ccRunning) { ccQueuedRoot = root; return; }
+  const runCc = (root, file) => {
+    if (ccRunning) { ccQueuedRoot = [root, file]; return; }
     ccRunning = true;
     const stamp = new Date().toTimeString().slice(0, 8);
-    getCcOutput().appendLine(`[${stamp}] running cc : ${root}`);
-    execFile('python3',
-      [path.join(SCRIPTS, 'textbook/tb_check_links.py'), root],
+    getCcOutput().appendLine(
+      `[${stamp}] running cc : ${file || root}`);
+    const ccArgs = [path.join(SCRIPTS, 'textbook/tb_check_links.py'), root];
+    if (file) ccArgs.push('--file', file);
+    execFile('python3', ccArgs,
       (error, stdout, stderr) => {
         if (stdout) getCcOutput().append(stdout);
         if (stderr) getCcOutput().append(stderr);
         if (error) getCcOutput().appendLine(`错误: ${error.message}`);
         ccRunning = false;
-        // Ignore saves caused by cc's own writes for a few seconds.
-        ccCooldownUntil = Date.now() + 3000;
-        if (ccQueuedRoot && ccQueuedRoot !== root) {
-          const next = ccQueuedRoot;
+        ccCooldownUntil = Date.now() + 500;
+        if (ccQueuedRoot) {
+          const [nextRoot, nextFile] = ccQueuedRoot;
           ccQueuedRoot = null;
-          runCc(next);
-        } else {
-          ccQueuedRoot = null;
+          runCc(nextRoot, nextFile);
         }
       });
   };
@@ -242,9 +241,10 @@ function activate(context) {
       if (Date.now() < ccCooldownUntil) return;
       const root = findBookRoot(doc.fileName);
       if (!root) return;
-      // Debounce: save several files in a row, run cc once.
+      // Only the just-saved file, not the whole book.
       clearTimeout(ccTimer);
-      ccTimer = setTimeout(() => runCc(root), 200);
+      const savedFile = doc.fileName;
+      ccTimer = setTimeout(() => runCc(root, savedFile), 200);
     })
   );
 
@@ -882,7 +882,22 @@ function activate(context) {
     } catch { return []; }
   };
   const grabAnchor = async (file, line, title, link) => {
-    await vscode.env.clipboard.writeText(link);
+    // Clipboard: VS Code API first, macOS pbcopy fallback, then
+    // read back to verify (2026-12-24: grab seemed not to copy).
+    let copied = false;
+    try {
+      await vscode.env.clipboard.writeText(link);
+      copied = (await vscode.env.clipboard.readText()) === link;
+    } catch { copied = false; }
+    if (!copied) {
+      try {
+        require('child_process').execFileSync('/usr/bin/pbcopy', [], { input: link });
+        copied = (await vscode.env.clipboard.readText()) === link;
+      } catch { copied = false; }
+    }
+    if (!copied) {
+      vscode.window.showWarningMessage(`锚点已存文件，但剪贴板写入失败: ${link}`);
+    }
     try {
       const fs = require('fs');
       const clean = (v) => String(v == null ? '' : v).replace(/[\t\n]/g, ' ');

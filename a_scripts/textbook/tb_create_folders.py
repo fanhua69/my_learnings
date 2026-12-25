@@ -46,7 +46,8 @@ def jsons_directory() -> Path:
         if textbook_path
         else Path(__file__).resolve().parent.parent
     )
-    return (textbook_root / "jsons").resolve()
+    # ~/Learning/a_scripts/textbook/ -> ~/Learning/b_jsons
+    return (textbook_root.parent / "b_jsons").resolve()
 
 
 def resolve_json_file(raw_path: Path) -> Path:

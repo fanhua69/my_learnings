@@ -254,14 +254,147 @@ def title_of(section: Section, text: str | None = None) -> str:
     return raw_title or section.clean_name
 
 
+# C++ identifiers whose underscores are part of the name.  Titles are
+# usually derived from file names, where "_" separates words, so
+# markdown_title_text turns "_" into a space; these terms must survive
+# that (unique_ptr, not "unique ptr").  The spaced form is also
+# restored, because an existing heading may already have lost its
+# underscores on an earlier cc run.
+_CPP_UNDERSCORE_TERMS = frozenset("""
+unique_ptr shared_ptr weak_ptr auto_ptr make_unique make_shared
+make_unique_for_overwrite allocate_shared enable_shared_from_this
+shared_from_this weak_from_this bad_weak_ptr owner_less pointer_traits
+allocator_traits default_delete destroy_at construct_at addressof
+static_cast dynamic_cast const_cast reinterpret_cast bit_cast
+size_t ptrdiff_t ssize_t int8_t int16_t int32_t int64_t
+uint8_t uint16_t uint32_t uint64_t intptr_t uintptr_t intmax_t
+uintmax_t char16_t char32_t wchar_t nullptr_t max_align_t
+string_view u8string_view wstring_view u16string_view u32string_view
+basic_string basic_string_view unordered_map unordered_set
+unordered_multimap unordered_multiset priority_queue forward_list
+to_string starts_with ends_with
+for_each find_if find_if_not count_if any_of all_of none_of copy_if
+remove_if replace_if stable_sort partial_sort nth_element lower_bound
+upper_bound equal_range binary_search min_element max_element
+minmax_element lexicographical_compare next_permutation prev_permutation
+is_sorted is_heap make_heap push_heap pop_heap sort_heap
+iterator_traits value_type key_type mapped_type difference_type
+const_reference const_pointer const_iterator reverse_iterator
+const_reverse_iterator cbegin cend rbegin rend crbegin crend
+back_inserter front_inserter make_reverse_iterator
+push_back pop_back emplace_back push_front pop_front emplace_front
+emplace_hint try_emplace insert_or_assign max_size shrink_to_fit
+lock_guard unique_lock scoped_lock shared_lock shared_mutex
+recursive_mutex recursive_timed_mutex timed_mutex condition_variable
+condition_variable_any notify_one notify_all wait_for wait_until
+this_thread get_id sleep_for sleep_until atomic_flag atomic_ref
+memory_order memory_order_relaxed memory_order_acquire
+memory_order_release memory_order_acq_rel memory_order_seq_cst
+memory_order_consume thread_local call_once once_flag packaged_task
+shared_future future_status
+type_traits enable_if enable_if_t conditional_t decay_t
+remove_reference remove_cv add_const add_lvalue_reference
+add_rvalue_reference is_same is_base_of is_convertible is_invocable
+is_constructible is_copy_constructible is_move_constructible
+is_nothrow_move_constructible is_default_constructible is_arithmetic
+is_integral is_floating_point is_pointer is_reference is_class
+is_enum is_union is_function is_array is_const is_volatile
+is_trivially_copyable is_standard_layout is_polymorphic is_abstract
+is_final is_empty is_signed is_unsigned is_literal_type
+is_null_pointer integral_constant true_type false_type void_t
+invoke_result common_type underlying_type aligned_storage aligned_union
+static_assert as_const reference_wrapper bad_function_call mem_fn
+runtime_error logic_error invalid_argument out_of_range length_error
+domain_error range_error overflow_error underflow_error bad_alloc
+bad_cast bad_typeid bad_variant_access bad_optional_access bad_any_cast
+exception_ptr current_exception rethrow_exception make_exception_ptr
+nested_exception throw_with_nested holds_alternative get_if
+make_optional in_place in_place_type in_place_index make_pair make_tuple
+tuple_size tuple_element structured_binding
+sync_with_stdio numeric_limits transform_reduce exclusive_scan
+inclusive_scan inner_product partial_sum adjacent_difference
+regex_match regex_search regex_replace
+steady_clock system_clock high_resolution_clock time_point duration_cast
+time_point_cast current_path create_directory create_directories
+remove_all directory_iterator recursive_directory_iterator file_size
+is_directory is_regular_file
+filter_view transform_view take_view drop_view reverse_view join_view
+split_view common_view single_view empty_view iota_view ref_view
+owning_view as_rvalue cartesian_product lazy_split
+same_as derived_from convertible_to signed_integral unsigned_integral
+floating_point assignable_from swappable_with equality_comparable
+totally_ordered strict_weak_order input_iterator output_iterator
+forward_iterator bidirectional_iterator random_access_iterator
+contiguous_iterator sized_sentinel_for
+coroutine_handle coroutine_traits suspend_always suspend_never
+pthread_create pthread_join
+""".split())
+
+# Identifier shapes that are C++ names even when not listed above:
+# *_t types, *_ptr, *_cast, *_type, *_traits, *_iterator, *_view,
+# *_lock, *_mutex, *_error, *_exception, *_clock, make_*, is_*,
+# has_*, std::* (handled separately, any number of them).
+_CPP_UNDERSCORE_PATTERN = re.compile(
+    r"(?<![A-Za-z0-9])"
+    r"(?:[a-z][a-z0-9]*(?:_[a-z0-9]+)*"
+    r"_(?:t|ptr|cast|type|traits|iterator|view|lock|mutex|error"
+    r"|exception|clock|handle|category|policy)"
+    r"|(?:make|is|has|enable|disable|remove|add)_[a-z][a-z0-9]*"
+    r"(?:_[a-z0-9]+)*)"
+    r"(?![A-Za-z0-9]|_[A-Za-z0-9])"
+)
+_STD_IDENTIFIER = re.compile(
+    r"(?<![A-Za-z0-9])std::\s*[A-Za-z_][A-Za-z0-9_]*(?:::[A-Za-z_][A-Za-z0-9_]*)*"
+)
+
+
+_CPP_TERM_SPACED = {
+    term.replace("_", " "): term for term in _CPP_UNDERSCORE_TERMS}
+_CPP_SPACED_PATTERN = re.compile(
+    r"(?<![A-Za-z0-9_])(?:"
+    + "|".join(re.escape(s) for s in sorted(
+        _CPP_TERM_SPACED, key=len, reverse=True))
+    + r")(?![A-Za-z0-9_])")
+_CPP_TERM_PATTERN = re.compile(
+    r"(?<![A-Za-z0-9])(?:"
+    + "|".join(re.escape(t) for t in sorted(
+        _CPP_UNDERSCORE_TERMS, key=len, reverse=True))
+    + r")(?![A-Za-z0-9]|_[A-Za-z0-9])")
+
+
+def restore_cpp_underscore_terms(title: str) -> str:
+    """unique ptr -> unique_ptr for known C++ terms in a title."""
+    if " " not in title:
+        return title
+    return _CPP_SPACED_PATTERN.sub(
+        lambda m: _CPP_TERM_SPACED[m.group()], title)
+
+
 def display_title_text(title: str) -> str:
     title = keep_chinese_slash_component(title)
+    title = restore_cpp_underscore_terms(title)
     words = title.split("-")
     if len(words) > 1 and all(word.strip() for word in words) and not any(
         char.isspace() for char in title
     ):
         title = " ".join(words)
-    return markdown_title_text(title)
+    # Protect C++ identifiers from markdown_title_text's "_" -> " ".
+    protected: list[str] = []
+
+    def protect(match: re.Match[str]) -> str:
+        term = match.group()
+        trailing = term[len(term.rstrip("_")) :]
+        protected.append(term.rstrip("_"))
+        return f"\ue000{len(protected) - 1}\ue001{trailing}"
+
+    title = _STD_IDENTIFIER.sub(protect, title)
+    if "_" in title:
+        title = _CPP_TERM_PATTERN.sub(protect, title)
+    title = _CPP_UNDERSCORE_PATTERN.sub(protect, title)
+    title = markdown_title_text(title)
+    for index, term in enumerate(protected):
+        title = title.replace(f"\ue000{index}\ue001", term)
+    return title
 
 
 def normalized_title(section: Section, text: str | None = None) -> str:
@@ -1297,6 +1430,52 @@ def _mermaid_block(labels: list[str], prefix: str) -> list[str]:
     return out
 
 
+_CLASS_BLOCK = re.compile(
+    r"([A-Z][A-Za-z0-9]*)"
+    r"((?:[+\-#~][A-Za-z_][A-Za-z0-9_]*\([^)]*\))+)"
+)
+
+
+def _mermaid_class_diagram(tail: str, prefix: str) -> list[str] | None:
+    """Class blocks glued in the tail -> classDiagram, else None.
+
+    A rendered classDiagram pastes its labels as e.g.
+    'Abstraction+powerOn()+powerOff()'
+    'RefinedAbstraction+mute()+setVolume()': a PascalCase class name
+    followed by one or more visibility-marked methods, repeated.
+    Only when the whole tail is such blocks (nothing left over) is
+    this a class diagram; anything else falls through to the label
+    segmentation, so interface/flowchart tails are untouched.
+    'RefinedX' inherits from 'X' when both are present (the GoF
+    RefinedAbstraction role); no other relation is invented.
+    """
+    compact = re.sub(r"\s+", "", tail)
+    blocks = _CLASS_BLOCK.findall(compact)
+    if not blocks or "".join(name + members for name, members in blocks) \
+            != compact:
+        return None
+    names = [name for name, _members in blocks]
+    if len(set(names)) != len(names):
+        return None
+
+    def line(text: str) -> str:
+        return f"{prefix}{text}"
+
+    out = [line("```mermaid"), line("classDiagram")]
+    for name, members in blocks:
+        out.append(line(f"    class {name} {{"))
+        for member in re.findall(r"[+\-#~][A-Za-z_][A-Za-z0-9_]*\([^)]*\)",
+                                 members):
+            out.append(line(f"        {member}"))
+        out.append(line("    }"))
+    for name in names:
+        if name.startswith("Refined") and name[len("Refined"):] in names:
+            out.append(line(
+                f"    {name[len('Refined'):]} <|-- {name}"))
+    out.append(line("```"))
+    return out
+
+
 def convert_chatgpt_mermaid_garbage(text: str) -> tuple[str, int]:
     """Replace ChatGPT mermaid CSS garbage lines with a flowchart.
 
@@ -1333,8 +1512,12 @@ def convert_chatgpt_mermaid_garbage(text: str) -> tuple[str, int]:
             garbage += lines[index]
             index += 1
         tail = garbage.rsplit("}", 1)[-1] if "}" in garbage else ""
-        labels = _mermaid_labels(tail)
         converted += 1
+        class_diagram = _mermaid_class_diagram(tail, prefix)
+        if class_diagram is not None:
+            out.extend(class_diagram)
+            continue
+        labels = _mermaid_labels(tail)
         if not labels:
             continue
         out.extend(_mermaid_block(labels, prefix))
@@ -1342,6 +1525,158 @@ def convert_chatgpt_mermaid_garbage(text: str) -> tuple[str, int]:
     if text.endswith("\n"):
         result += "\n"
     return result, converted
+
+
+_BARE_PREFIX = re.compile(r"^(\s*(?:>\s*)+|\s*)(.*)$")
+_BARE_CLASS = re.compile(
+    r"^(?:template\s*<[^>]*>\s*)?"
+    r"(?:(?:public|private|protected|internal|final|abstract|static)\s+)*"
+    r"(?:class|struct|union|interface|record)\s+[A-Za-z_]\w*(?:\s+final)?"
+    r"(?:\s+(?:extends|implements)\s+[^{;]+)?"
+    r"(?:\s*:\s*[^{;]+)?\s*(?:\{\s*)?(?://.*)?$")
+_BARE_ENUM = re.compile(
+    r"^enum(?:\s+class|\s+struct)?\s+[A-Za-z_]\w*"
+    r"(?:\s*:\s*[\w:]+)?\s*(?:\{\s*)?(?://.*)?$")
+_BARE_NAMESPACE = re.compile(
+    r"^namespace(?:\s+[A-Za-z_][\w:]*)?\s*(?:\{\s*)?(?://.*)?$")
+_BARE_TEMPLATE = re.compile(r"^template\s*<.*>\s*(?://.*)?$")
+# Function definition: name(...) [qualifiers] {  -- control statements
+# (if/for/while/switch/catch) are excluded by the negative lookahead
+# on the final name, and a trailing { is required (here or next line)
+# so declarations and prose mentioning a function never match.
+_BARE_FUNCTION = re.compile(
+    r"^(?:template\s*<[^>]*>\s*)?"
+    r"(?:[\w:<>,*&~]+\s+)*?"
+    r"(?!(?:if|for|while|switch|catch|return|sizeof)\b)"
+    r"~?[A-Za-z_][\w:]*(?:\s*<[^>]*>)?\s*\([^;{}]*\)\s*"
+    r"(?:const\s*)?(?:noexcept(?:\s*\([^)]*\))?\s*)?"
+    r"(?:override\s*)?(?:final\s*)?"
+    r"(?:->\s*[\w:<>,*&]+\s*)?"
+    r"(?:\{\s*)?(?://.*)?$")
+
+
+# Lambda assignment: auto f = [capture](params) { -- the [] capture
+# is C++-only syntax here (JS/C# arrows have no capture brackets),
+# so a pasted JS/C# lambda never matches.
+_BARE_LAMBDA = re.compile(
+    r"^(?:[\w:]+(?:<[^;{}]*>)?\s*[&*]?\s+)?[A-Za-z_]\w*\s*=\s*"
+    r"\[[^\]]*\]\s*(?:\([^;{}]*\))?\s*"
+    r"(?:mutable\s*)?(?:->\s*[\w:<>,*&]+\s*)?"
+    r"(?:\{\s*)?(?://.*)?$")
+
+
+def _bare_cpp_start(content: str) -> bool:
+    """True for a bare C++ definition opening line (no cpp marker).
+
+    Only class/struct/union/enum/namespace/template/function lines
+    whose opening brace is on this line or alone on the next; prose
+    mentioning class, inline code, tables and declarations (ending
+    in ;) do not match.
+    """
+    stripped = content.strip()
+    if not stripped or stripped[0] in "`|#-*>" or stripped.endswith(";"):
+        return False
+    if re.search(r"[一-鿿]", stripped.split("//", 1)[0]):
+        return False
+    return bool(_BARE_CLASS.match(stripped) or _BARE_ENUM.match(stripped)
+                or _BARE_NAMESPACE.match(stripped)
+                or _BARE_TEMPLATE.match(stripped)
+                or _BARE_FUNCTION.match(stripped)
+                or _BARE_LAMBDA.match(stripped))
+
+
+def _code_brace_delta(content: str) -> int:
+    """Net { } on a line, ignoring strings, chars and // comments."""
+    code = re.sub(r'"(?:\\.|[^"\\])*"', '""', content)
+    code = re.sub(r"'(?:\\.|[^'\\])'", "''", code)
+    code = code.split("//", 1)[0]
+    return code.count("{") - code.count("}")
+
+
+def _bare_cpp_block(lines: list[str], index: int):
+    """(prefix, end_index) if lines[index:] opens a bare C++ block.
+
+    Brace depth is tracked until it balances (``};`` / ``}``); an
+    unbalanced block, a fence line, or long Chinese prose before the
+    balance means this was not a code block after all -> None.
+    """
+    match = _BARE_PREFIX.match(lines[index])
+    prefix, content = match.group(1), match.group(2)
+    if not _bare_cpp_start(content):
+        return None
+    in_blockquote = ">" in prefix
+    depth = 0
+    opened = False
+    prev_stripped = ""
+    probe = index
+    while probe < len(lines) and probe - index <= 300:
+        raw = lines[probe]
+        if _FENCE_LINE.match(raw):
+            return None
+        if in_blockquote:
+            quote = re.match(r"^\s*(?:>\s*)+(.*)$", raw)
+            if quote is None:
+                if not raw.strip():
+                    probe += 1
+                    continue
+                return None
+            line_content = quote.group(1)
+        else:
+            line_content = raw
+        stripped = line_content.strip()
+        if not stripped:
+            probe += 1
+            continue
+        if probe > index:
+            # A template line must be followed by a definition, and
+            # the opening brace may sit alone on the next line.
+            if not opened and stripped != "{" \
+                    and not _bare_cpp_start(line_content) \
+                    and not stripped.startswith((":", ",")) \
+                    and not prev_stripped.endswith((":", ",")):
+                return None
+            if _is_prose_line(line_content) and \
+                    len(re.findall(r"[一-鿿]", line_content)) >= 8:
+                return None
+            if stripped.startswith(("# ", "##", "|", "- ", "* ")):
+                return None
+        prev_stripped = stripped
+        delta = _code_brace_delta(line_content)
+        if delta > 0:
+            opened = True
+        depth += delta
+        probe += 1
+        if opened and depth <= 0:
+            return prefix, probe
+        if not opened and probe - index > 2:
+            return None
+    return None
+
+
+_NON_CPP_MARKERS = re.compile(
+    r"(?m)^\s*(?:>\s*)*"
+    r"(?:(?:public|private|protected|internal)\s+"
+    r"(?:class|interface|enum|record)\b"
+    r"|(?:func|fn|fun)\s+[A-Za-z_]\w*\s*\("
+    r"|function\s+[A-Za-z_]\w*\s*\()"
+    r"|\bSystem\.out\.|\bConsole\.|\bconsole\.log\s*\("
+    r"|\bString\[\]|\bprintln!\s*\(|\bfmt\.[A-Z]"
+    r"|\bextends\s+[A-Z]|\bimplements\s+[A-Z]"
+    r"|\bthis\.[A-Za-z_]\w*\s*="
+    r"|\busing\s+System\s*;|\bimport\s+java\.|\bpackage\s+[\w.]+\s*;")
+
+
+def _non_cpp_block(lines: list[str]) -> bool:
+    """True when a bare block is clearly another language.
+
+    A pasted Java/C#/JS/Go/Rust example also opens with class /
+    namespace / a function brace, so the bare-C++ fence would label
+    it ```cpp -- and a Java 'public class' was not even recognised
+    as the block start, so its inner method got fenced inside the
+    class, splitting it. Such blocks are left exactly as pasted;
+    only the explicit '> cpp' marker path still fences them.
+    """
+    return bool(_NON_CPP_MARKERS.search("\n".join(lines)))
 
 
 def fence_cpp_blocks(text: str) -> tuple[str, int]:
@@ -1354,30 +1689,72 @@ def fence_cpp_blocks(text: str) -> tuple[str, int]:
         > prose          > prose
 
     The block ends at the first prose line, the end of the blockquote,
-    or EOF. Already-fenced code is left alone; running twice is a no-op.
+    or EOF. Bare C++ definitions with no marker (class/struct/
+    namespace/template/function opening with {) are fenced too, by
+    brace depth until the balancing }; / }. Already-fenced code is
+    left alone; running twice is a no-op.
     """
     lines = text.splitlines()
     out: list[str] = []
     fenced = 0
     index = 0
-    in_fence = False
+    fence_state = None
     fence_start = -1          # index in out of the opening fence
     fence_is_cpp = False
     fence_prefix = ""
     while index < len(lines):
         line = lines[index]
         if _FENCE_LINE.match(line):
-            if not in_fence:
+            # Stray bare fence directly before a bare C++ block whose
+            # balancing }; is followed by prose and then another bare
+            # block / a labelled fence before any bare closing fence
+            # (3.2.2.00_介绍.md: one ``` swallowed both classes, the
+            # prose between them and the mermaid block). Close it
+            # around just that block as ```cpp.
+            stray = re.match(r"^(\s*(?:>\s*)*)(`{3,}|~{3,})\s*$", line)
+            if fence_state is None and stray and index + 1 < len(lines):
+                bare = _bare_cpp_block(lines, index + 1)
+                if bare is not None and _non_cpp_block(
+                        lines[index + 1:bare[1]]):
+                    bare = None
+                if bare is not None:
+                    _bp, bare_end = bare
+                    probe = bare_end
+                    swallowed = False
+                    while probe < len(lines):
+                        probe_line = lines[probe]
+                        if re.match(r"^\s*(?:>\s*)*(`{3,}|~{3,})\s*$",
+                                    probe_line):
+                            break
+                        if re.match(r"^\s*(?:>\s*)*(`{3,}|~{3,})\s*\S",
+                                    probe_line) or \
+                                _bare_cpp_block(lines, probe) is not None:
+                            swallowed = True
+                            break
+                        probe += 1
+                    if swallowed:
+                        out.append(f"{stray.group(1)}```cpp")
+                        out.extend(lines[index + 1:bare_end])
+                        out.append(f"{stray.group(1)}```")
+                        fenced += 1
+                        index = bare_end
+                        continue
+            new_state, boundary = _fence_transition(fence_state, line)
+            if not boundary:
+                # Nested/shorter fence inside a longer one: content.
+                out.append(line)
+                index += 1
+                continue
+            fence_state = new_state
+            if new_state is not None:
                 opening = re.match(
                     r"^(\s*(?:>\s*)*)(`{3,}|~{3,})\s*(\S*)\s*$", line)
                 fence_start = len(out)
                 fence_prefix = opening.group(1) if opening else ""
                 fence_is_cpp = bool(opening) and opening.group(3).lower() in (
                     "cpp", "c++")
-                in_fence = True
                 out.append(line)
             else:
-                in_fence = False
                 # Auto-repair: trailing long prose lines swallowed into
                 # a ```cpp fence (earlier cc misjudged the end point)
                 # move outside, closing fence goes before them. Only
@@ -1417,8 +1794,27 @@ def fence_cpp_blocks(text: str) -> tuple[str, int]:
                 fence_is_cpp = False
             index += 1
             continue
-        marker = None if in_fence else _CPP_MARKER.match(line)
+        marker = None if fence_state is not None else _CPP_MARKER.match(line)
         if marker is None:
+            # Bare C++ definition with no marker at all, e.g. a pasted
+            # class RemoteControl { ... }; between Chinese prose.
+            bare = None if fence_state is not None else _bare_cpp_block(lines, index)
+            if bare is not None and _non_cpp_block(
+                    lines[index:bare[1]]):
+                # Another language's example: copy it whole and
+                # skip past it, so an inner method is not fenced
+                # inside its class either.
+                out.extend(lines[index:bare[1]])
+                index = bare[1]
+                continue
+            if bare is not None:
+                bare_prefix, bare_end = bare
+                out.append(f"{bare_prefix}```cpp")
+                out.extend(lines[index:bare_end])
+                out.append(f"{bare_prefix}```")
+                fenced += 1
+                index = bare_end
+                continue
             out.append(line)
             index += 1
             continue
@@ -1486,6 +1882,206 @@ def fence_cpp_blocks(text: str) -> tuple[str, int]:
     return result, fenced
 
 
+def normalize_code_fence_blank_lines(text: str) -> tuple[str, int]:
+    """Exactly one blank line before and after each code fence.
+
+    Multiple blank lines around a fenced block collapse to one, a
+    missing one is added; no blank is left at the start or end of
+    the file. Blank lines inside a fence are untouched. A fence
+    inside a blockquote/callout keeps a ``>`` blank line when the
+    neighbouring content is in the same quote, so the callout is
+    not broken; next to plain prose the blank is plain.
+    """
+    lines = text.splitlines()
+    # Parse into outside segments and whole fence blocks (opening
+    # through closing inclusive; nested shorter fences are content).
+    segments: list[tuple[str, list[str], str]] = []
+    outside: list[str] = []
+    state = None
+    block: list[str] | None = None
+    block_prefix = ""
+    for line in lines:
+        new_state, boundary = _fence_transition(state, line)
+        if boundary and state is None:
+            if outside:
+                segments.append(("outside", outside, ""))
+                outside = []
+            opening = re.match(r"^(\s*(?:>\s*)*)(`{3,}|~{3,})", line)
+            block_prefix = opening.group(1) if opening else ""
+            block = [line]
+            state = new_state
+        elif boundary:
+            block.append(line)
+            segments.append(("fence", block, block_prefix))
+            block = None
+            block_prefix = ""
+            state = None
+        elif block is not None:
+            block.append(line)
+        else:
+            outside.append(line)
+    if block is not None:
+        segments.append(("fence", block, block_prefix))
+    if outside:
+        segments.append(("outside", outside, ""))
+    if not any(kind == "fence" for kind, _, _ in segments):
+        return text, 0
+
+    def is_blank(line: str) -> bool:
+        return not re.sub(r"^\s*(?:>\s*)+", "", line).strip()
+
+    def blank_form(fence_prefix: str, adjacent: str | None,
+                   other_prefix: str = "") -> str:
+        if ">" in fence_prefix:
+            if adjacent is not None and re.match(
+                    r"^\s*(?:>\s*)+", adjacent):
+                return fence_prefix.rstrip()
+            if adjacent is None and ">" in other_prefix:
+                return fence_prefix.rstrip()
+        return ""
+
+    out: list[str] = []
+    for pos, (kind, seg, prefix) in enumerate(segments):
+        if kind == "fence":
+            out.extend(seg)
+            continue
+        prev = segments[pos - 1] if pos > 0 else None
+        nxt = segments[pos + 1] if pos + 1 < len(segments) else None
+        prev_fence = prev if prev and prev[0] == "fence" else None
+        next_fence = nxt if nxt and nxt[0] == "fence" else None
+        if prev_fence is None and next_fence is None:
+            out.extend(seg)
+            continue
+        first = next((i for i, l in enumerate(seg)
+                      if not is_blank(l)), None)
+        if first is None:
+            # Only blanks: one between two fences, none at the
+            # start or end of the file.
+            if prev_fence is not None and next_fence is not None:
+                out.append(blank_form(prev_fence[2], None,
+                                      next_fence[2]))
+            continue
+        last = max(i for i, l in enumerate(seg) if not is_blank(l))
+        if prev_fence is not None:
+            out.append(blank_form(prev_fence[2], seg[first]))
+        out.extend(seg[first:last + 1])
+        if next_fence is not None:
+            out.append(blank_form(next_fence[2], seg[last]))
+    # A fence directly at the file start/end needs no outside
+    # segment; a fence right after another fence gets one blank.
+    fixed: list[str] = []
+    state = None
+    prev_was_closing = False
+    prev_prefix = ""
+    for line in out:
+        new_state, boundary = _fence_transition(state, line)
+        if boundary and state is None and prev_was_closing:
+            opening = re.match(r"^(\s*(?:>\s*)*)(`{3,}|~{3,})", line)
+            prefix = opening.group(1) if opening else ""
+            fixed.append(blank_form(prev_prefix, None, prefix))
+        fixed.append(line)
+        if boundary:
+            prev_was_closing = state is not None
+            if prev_was_closing:
+                closing = re.match(r"^(\s*(?:>\s*)*)(`{3,}|~{3,})",
+                                   line)
+                prev_prefix = closing.group(1) if closing else ""
+            state = new_state
+        elif state is None:
+            # A blank (already collapsed to one above) or prose
+            # after a closing fence means no extra blank is due.
+            prev_was_closing = False
+    result = "\n".join(fixed)
+    if text.endswith("\n") and result:
+        result += "\n"
+    return result, 0 if result == text else 1
+
+
+
+def normalize_table_blank_lines(text: str) -> tuple[str, int]:
+    """Exactly one blank line before and after each table.
+
+    A table is a run of pipe rows whose second row is a separator
+    (``| --- |``); callout tables (``> | ... |``) keep a ``>``
+    blank when the neighbouring content is in the same quote.
+    Multiple blanks collapse to one, a missing one is added; no
+    blank is left at the start or end of the file. Tables inside
+    code fences are untouched.
+    """
+    lines = text.splitlines()
+
+    def split_prefix(line: str) -> tuple[str, str]:
+        m = re.match(r"^(\s*(?:>\s*)*)(.*)$", line)
+        return m.group(1), m.group(2)
+
+    def is_pipe_row(line: str) -> bool:
+        _, body = split_prefix(line)
+        body = body.strip()
+        return len(body) >= 2 and body.startswith("|") and body.endswith("|")
+
+    def is_separator(line: str) -> bool:
+        if not is_pipe_row(line):
+            return False
+        _, body = split_prefix(line)
+        cells = [c.strip() for c in body.strip().strip("|").split("|")]
+        return bool(cells) and all(re.fullmatch(r":?-{1,}:?", c) for c in cells)
+
+    def is_blank(line: str) -> bool:
+        return not split_prefix(line)[1].strip()
+
+    # Mark table row ranges (outside fences).
+    table_ranges: list[tuple[int, int, str]] = []
+    state = None
+    i = 0
+    while i < len(lines):
+        new_state, boundary = _fence_transition(state, lines[i])
+        if boundary or state is not None:
+            state = new_state
+            i += 1
+            continue
+        if (is_pipe_row(lines[i]) and i + 1 < len(lines)
+                and is_separator(lines[i + 1])):
+            j = i + 2
+            while j < len(lines) and is_pipe_row(lines[j]):
+                j += 1
+            table_ranges.append((i, j, split_prefix(lines[i])[0]))
+            i = j
+            continue
+        i += 1
+    if not table_ranges:
+        return text, 0
+
+    def blank_form(prefix: str, adjacent: str | None) -> str:
+        if ">" in prefix and adjacent is not None and ">" in split_prefix(adjacent)[0]:
+            return prefix.rstrip()
+        return ""
+
+    out: list[str] = []
+    pos = 0
+    for start, end, prefix in table_ranges:
+        before = lines[pos:start]
+        # Trim blanks at the end of the preceding segment, then
+        # leave exactly one (unless table is at file start).
+        while before and is_blank(before[-1]):
+            before.pop()
+        out.extend(before)
+        if out:
+            adjacent = before[-1] if before else (out[-1] if out else None)
+            out.append(blank_form(prefix, adjacent))
+        out.extend(lines[start:end])
+        # Look ahead: skip blanks after the table; add one back
+        # only if real content follows.
+        k = end
+        while k < len(lines) and is_blank(lines[k]):
+            k += 1
+        if k < len(lines):
+            out.append(blank_form(prefix, lines[k]))
+        pos = k
+    out.extend(lines[pos:])
+    result = "\n".join(out)
+    if text.endswith("\n") and result:
+        result += "\n"
+    return result, 0 if result == text else 1
 
 _CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 _LATIN_RE = re.compile(r"[A-Za-z]")
@@ -1787,6 +2383,121 @@ def restore_numbered_headings(text: str) -> tuple[str, int]:
     return result, len(candidates)
 
 
+def renumber_numbered_headings(text: str) -> tuple[str, int]:
+    """Renumber already-numbered headings: ## 1, ## 2; ### 1.1, 1.2.
+
+    First layer is a single number, never 1.1 (2026-12-24). Only
+    headings that already carry a number are touched; unnumbered
+    headings and code fences are left alone. Idempotent.
+    """
+    lines = text.splitlines()
+    counters = [0, 0, 0, 0, 0]
+    changed = 0
+    # The shallowest numbered heading present is the first layer, even
+    # when it is ### with no ## above it (2026-12-24 screenshot:
+    # ### 1.1 / ### 1.2 must become ### 1 / ### 2).
+    base_depth = None
+    fence_state = None
+    for line in lines:
+        fence_state, is_boundary = _fence_transition(fence_state, line)
+        if is_boundary or fence_state is not None:
+            continue
+        m = re.match(r"^\s*(#{2,6})\s+\d+(?:\.\d+)*[.、]?\s+\S", line)
+        if m:
+            depth = len(m.group(1))
+            base_depth = depth if base_depth is None else min(base_depth, depth)
+    if base_depth is None:
+        return text, 0
+    fence_state = None
+    for index, line in enumerate(lines):
+        fence_state, is_boundary = _fence_transition(fence_state, line)
+        if is_boundary or fence_state is not None:
+            continue
+        m = re.match(
+            r"^(\s*)(#{2,6})\s+\d+(?:\.\d+)*[.、]?\s+(\S.*)$", line)
+        if not m:
+            continue
+        indent, hashes, title = m.groups()
+        idx = len(hashes) - base_depth
+        if idx < 0:
+            continue
+        counters[idx] += 1
+        for j in range(idx + 1, len(counters)):
+            counters[j] = 0
+        if idx and counters[idx - 1] == 0:
+            counters[idx - 1] = 1
+        number = ".".join(str(c) for c in counters[:idx + 1])
+        new_hashes = "#" * (idx + 2)
+        new_line = f"{indent}{new_hashes} {number} {title.strip()}"
+        if new_line != line:
+            lines[index] = new_line
+            changed += 1
+    result = "\n".join(lines)
+    if text.endswith("\n"):
+        result += "\n"
+    return result, changed
+
+
+_VALID_UUID_VALUE = re.compile(
+    r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+_FAKE_UUID_COMMENT = re.compile(
+    r"^\s*(?:>\s*)*(?:-\s*)?"
+    r"(?:<!--\s*uuid:\s*(\S*?)\s*-->|//\s*uuid:\s*(\S*))\s*$")
+# A heading that is only "uuid: <value>" is never real content: the
+# real uuid lives in the first-line comment. ChatGPT sometimes emits
+# it as a ## heading duplicating that value (2026-12-23 screenshot).
+_UUID_HEADING = re.compile(
+    r"^\s*(?:>\s*)*(?:#{1,6}\s+)?uuid:\s*\S+\s*$", re.IGNORECASE)
+
+
+def remove_fake_uuid_comments(text: str) -> tuple[str, int]:
+    """Drop whole-line uuid comments whose value is not a real uuid.
+
+    ChatGPT-pasted sections carry slug placeholders such as
+    ``<!-- uuid: 3.2.2-bridge-shape-platform-example -->`` below the
+    real first-line uuid. extract_uuid only strips the real comment,
+    so the slug survived every rebuild. A line counts as fake only
+    when the whole line is the comment and its value is not in
+    canonical uuid form (the lowercase form util_uuid recognises);
+    other comments, prose mentioning uuid, and anything inside a
+    code fence are untouched. Idempotent.
+    """
+    lines = text.splitlines()
+    out: list[str] = []
+    removed = 0
+    fence_state = None
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        fence_state, is_boundary = _fence_transition(fence_state, line)
+        if is_boundary or fence_state is not None:
+            out.append(line)
+            index += 1
+            continue
+        match = _FAKE_UUID_COMMENT.match(line)
+        value = ""
+        if match:
+            value = match.group(1) if match.group(1) is not None \
+                else match.group(2)
+        if _UUID_HEADING.match(line) or (
+                match and not _VALID_UUID_VALUE.fullmatch(value)):
+            removed += 1
+            index += 1
+            # Do not leave a double blank where the comment sat
+            # between two blank lines.
+            if out and not out[-1].strip().strip(">").strip():
+                while (index < len(lines)
+                       and not lines[index].strip().strip(">").strip()):
+                    index += 1
+            continue
+        out.append(line)
+        index += 1
+    result = "\n".join(out)
+    if text.endswith("\n") and result:
+        result += "\n"
+    return result, removed
+
+
 def rebuild_markdown(
     section: Section,
     root: Section,
@@ -1805,6 +2516,8 @@ def rebuild_markdown(
         original = state.original
         title = state.title
     file_uuid, original_without_uuid = extract_uuid(original)
+    original_without_uuid, _fake_uuid = remove_fake_uuid_comments(
+        original_without_uuid)
     base, _ = convert_tab_tables(
         strip_generated_sections(
             original_without_uuid,
@@ -1816,7 +2529,10 @@ def rebuild_markdown(
     base, _mermaid = convert_chatgpt_mermaid_garbage(base)
     base, _fenced = fence_cpp_blocks(base)
     base, _headings = restore_numbered_headings(base)
+    base, _renumbered = renumber_numbered_headings(base)
     base, _tables = normalize_tables(base)
+    base, _table_blanks = normalize_table_blank_lines(base)
+    base, _fence_blanks = normalize_code_fence_blank_lines(base)
     base_lines = base.splitlines()
 
     has_existing_intro = False
@@ -1838,10 +2554,18 @@ def rebuild_markdown(
                 r"^(\s*\*\*介绍\*\*\s*[:：]\s*)"
                 r"\d+(?:\.\d+)*[\s.、:：-]+",
                 r"\1", line)
+            line = restore_cpp_underscore_terms(line)
         content_lines.append(line)
 
     while content_lines and not content_lines[0].strip():
         content_lines.pop(0)
+    # Drop horizontal rules sitting between the title and the intro
+    # (often a pair left where a fake uuid line was removed).
+    while content_lines and re.fullmatch(
+            r"\s*(?:-{3,}|\*{3,}|_{3,})\s*", content_lines[0]):
+        content_lines.pop(0)
+        while content_lines and not content_lines[0].strip():
+            content_lines.pop(0)
     while content_lines and not content_lines[-1].strip():
         content_lines.pop()
 
@@ -1933,6 +2657,9 @@ def rebuild_markdown(
     lines.append("🆗 你写一下这一节，重要内容以及词汇加英语，写成md，如果有图就写mermaid格式")
 
     rebuilt = "\n".join(lines).rstrip() + "\n"
+    # Generated sections (目录/导航) after a closing fence must
+    # also sit exactly one blank line away from it.
+    rebuilt, _ = normalize_code_fence_blank_lines(rebuilt)
     return rebuilt, rebuilt != original
 
 
@@ -1953,6 +2680,10 @@ def main() -> int:
         "root",
         nargs="?",
         help="教材根目录；省略时从当前目录向上查找教材目录标记文件",
+    )
+    parser.add_argument(
+        "--file",
+        help="只重建这一个 Markdown 文件（扩展保存时用）",
     )
     args = parser.parse_args()
 
@@ -1977,6 +2708,31 @@ def main() -> int:
         print(f"已将 {renamed} 个旧索引文件名改为 *_介绍.md")
 
     root = discover(root_path)
+    if args.file:
+        target = Path(args.file).expanduser().resolve()
+        section = next(
+            (s for s in iter_sections(root)
+             if s.index_path.resolve() == target), None)
+        if section is None:
+            print(f"错误: 文件不在教材目录内: {target}", file=sys.stderr)
+            return 1
+        if section.directory == section.book_root:
+            titles = {id(n): normalized_title(n)
+                      for n in iter_sections(root)}
+        else:
+            needed = [section, root, section.parent,
+                      section.parent.parent if section.parent else None,
+                      sibling_section(section, -1),
+                      sibling_section(section, 1),
+                      *section.children]
+            titles = {id(n): normalized_title(n)
+                      for n in needed if n is not None}
+        rebuilt, changed = rebuild_markdown(section, root, titles)
+        if changed:
+            write_text_atomically(section.index_path, rebuilt)
+        print(f"cc 单文件: {target.name} "
+              f"{'已重建' if changed else '无变化'}")
+        return 0
     sections = list(all_markdown_sections(root))
     progress_interval = max(1, (len(sections) + 19) // 20)
     print(f"正在读取并分析 {len(sections)} 个 Markdown 文件...", flush=True)

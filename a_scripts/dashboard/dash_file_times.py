@@ -46,9 +46,10 @@ EXERCISE_EXTS = {".cpp", ".h", ".hpp", ".c", ".py", ".md", ".txt",
                  ".sh", ".rs", ".java", ".cs", ".sql", ".cmake",
                  ".json", ".toml", ".yaml", ".yml"}
 OUTLINE_NAMES = {"00_大纲.md", "0_大纲.md"}
+EXERCISE_SKIP_FILES = {"main.cpp"}  # scp-generated entry, not an exercise
 
 
-def walk_files(root: Path, exts: set):
+def walk_files(root: Path, exts: set, skip_files=frozenset()):
     """Yield (path, mtime_iso) under root, skipping junk dirs."""
     if not root.exists():
         return
@@ -56,7 +57,7 @@ def walk_files(root: Path, exts: set):
         dirnames[:] = [d for d in dirnames
                        if d not in SKIP_DIRS and not d.startswith(".")]
         for name in filenames:
-            if name.startswith("."):
+            if name.startswith(".") or name in skip_files:
                 continue
             p = Path(dirpath) / name
             if p.suffix.lower() not in exts:
@@ -127,7 +128,8 @@ def main() -> int:
             if not sub.is_dir() or sub.name in SKIP_DIRS \
                     or sub.name.startswith("."):
                 continue
-            items = list(walk_files(sub, EXERCISE_EXTS))
+            items = list(walk_files(sub, EXERCISE_EXTS,
+                                    EXERCISE_SKIP_FILES))
             if items:
                 exercise_entries.append(
                     group_entry("dir", sub, items))

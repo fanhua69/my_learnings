@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Users</title>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script></head>
+<body><div id="root">loading...</div>
+<script type="text/javascript">
+const h = React.createElement;
+
+// ===== Model: RESTful API, one function per HTTP method =====
+const api = {
+  // GET /users        read list (no body)
+  list: async () => {
+    const r = await fetch("/users", {method: "GET"});
+    return r.json();                       // {instance, users:[...]}
+  },
+  // GET /users/{id}   read one
+  get: async (id) => {
+    const r = await fetch("/users/" + id, {method: "GET"});
+    return r.json();
+  },
+  // POST /users       create, data in JSON body -> 201
+  create: async (name, email) => {
+    const r = await fetch("/users", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({name: name, email: email})});
+    return r.json();
+  },
+  // PUT /users/{id}   replace/update whole record -> 200
+  update: async (id, name, email) => {
+    const r = await fetch("/users/" + id, {
+      method: "PUT",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({name: name, email: email})});
+    return r.json();
+  },
+  // DELETE /users/{id}  remove (no body)
+  remove: async (id) => {
+    const r = await fetch("/users/" + id, {method: "DELETE"});
+    return r.json();
+  },
+};
+
+// ===== ViewModel: state + commands, no DOM =====
+function useUsersViewModel() {
+  const [users, setUsers] = React.useState([]);
+  const [instance, setInstance] = React.useState("");
+  const refresh = async () => {
+    const d = await api.list();            // GET
+    setUsers(d.users); setInstance(d.instance);
+  };
+  React.useEffect(() => { refresh(); }, []);
+  return {users, instance, refresh,
+    add:    async (n, e) => { await api.create(n, e); refresh(); },        // POST then GET
+    edit:   async (id, n, e) => { await api.update(id, n, e); refresh(); },// PUT then GET
+    remove: async (id) => { await api.remove(id); refresh(); }};           // DELETE then GET
+}
+
+// ===== View: display + input only =====
+function App() {
+  const vm = useUsersViewModel();
+  const [name, setName] = React.useState("");
+  const [email, setEmail] = React.useState("");
+  const [editId, setEditId] = React.useState(null);
+  return h("div", null,
+    h("h1", null, "Users"),
+    h("p", null, "backend: " + vm.instance),
+    h("input", {placeholder: "name", value: name,
+                onChange: e => setName(e.target.value)}),
+    h("input", {placeholder: "email", value: email,
+                onChange: e => setEmail(e.target.value)}),
+    editId === null
+      ? h("button", {onClick: () => vm.add(name, email)}, "Add (POST)")
+      : h("button", {onClick: () => { vm.edit(editId, name, email); setEditId(null); }},
+          "Save (PUT)"),
+    h("button", {onClick: vm.refresh}, "Refresh (GET)"),
+    h("ul", null, vm.users.map(u =>
+      h("li", {key: u.id}, u.id + " " + u.name + " " + u.email + " ",
+        h("button", {onClick: () => { setEditId(u.id); setName(u.name); setEmail(u.email); }},
+          "Edit"),
+        h("button", {onClick: () => vm.remove(u.id)}, "Delete (DELETE)")))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script></body></html>

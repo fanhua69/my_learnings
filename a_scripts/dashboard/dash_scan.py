@@ -27,6 +27,7 @@ EXERCISE_EXTS = {".cpp", ".h", ".hpp", ".c", ".py", ".md", ".txt",
                  ".sh", ".rs", ".java", ".cs", ".sql", ".cmake",
                  ".json", ".toml", ".yaml", ".yml"}
 MAX_PER_GROUP = 100
+EXERCISE_SKIP_FILES = {"main.cpp"}  # scp-generated entry, not an exercise
 
 
 def scan(root: Path, exts: set) -> list:
@@ -42,6 +43,8 @@ def scan(root: Path, exts: set) -> list:
             dirnames[:] = [d for d in dirnames
                            if d not in SKIP_DIRS and not d.startswith(".")]
             for name in filenames:
+                if name in EXERCISE_SKIP_FILES:
+                    continue
                 p = Path(dirpath) / name
                 if p.suffix.lower() in exts:
                     files.append((p.stat().st_mtime, p))

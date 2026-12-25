@@ -20,7 +20,6 @@ void view_quoted_main()
 	cout << quoted("Lorem ipsum.", '%') << '\n';
 	cout << quoted("100% Lorem ipsum.", '%') << '\n';
 	cout << quoted("100% Lorem ipsum.", '%', '+') << '\n';
-	cout << '\n';
 
 	// Note that this will give a compilation error
 	// because the `quoted` function doesn't return a string.
