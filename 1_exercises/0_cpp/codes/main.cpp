@@ -8,7 +8,7 @@
 #include "headers.h"
 
 // === scp declarations start
-void exception_not_caught_main();
+void enable_shared_from_this_main();
 // === scp declarations end
 
 int main(int argc, const char * argv[])
@@ -18,7 +18,7 @@ int main(int argc, const char * argv[])
     cout << "Start Time: " << timer.start_time_str();
     print_thin_line();
 
-    exception_not_caught_main();
+    enable_shared_from_this_main();
 
     cout << endl;
     print_thin_line();

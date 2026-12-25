@@ -46,9 +46,9 @@ void exception_not_caught_main()
         throw std::logic_error("dsafdsaf");
         std::cout << e.what() << '\n';
     }
-}
-catch (...)
-{}
+    }
+    catch (...)
+    {}
 
 // [5.1.1.4 RAII 与异常安全](@tb:7a966a75-f635-4b43-9927-01aea0f33353:82)
 

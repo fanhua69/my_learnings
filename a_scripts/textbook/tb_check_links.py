@@ -659,12 +659,12 @@ def is_space_separator(line: str) -> int:
     return 0
 
 
-# Measured in David's editor font (2026-12-19 screenshot): one Chinese
-# character is 1.6 Latin letters wide, not 2 (regression on the
-# 2026-12-19 screenshots: right border vs. hanzi count). PAD_BIAS
-# centers the unavoidable integer-space rounding error.
+# David's rule (2026-12-25): one Chinese character counts as 1.66
+# Latin letters. A column is as wide as its widest row, title row
+# included. Pad shorter cells to that width: ideographic spaces
+# U+3000 first (each 1.66 wide, as many as fit), then plain spaces
+# for the remainder.
 HANZI_WIDTH = 1.66
-PAD_BIAS = 0.2
 
 
 def display_width(text: str) -> float:
@@ -673,19 +673,12 @@ def display_width(text: str) -> float:
 
 
 def pad_cell(text: str, width: float) -> str:
-    # Mix regular spaces (width 1) and ideographic spaces U+3000
-    # (width HANZI_WIDTH=1.6) to hit 0.2-wide steps.
     need = width - display_width(text)
     if need <= 0:
         return text
-    best = None
-    for full in range(int(need / HANZI_WIDTH) + 2):
-        for half in range(int(need) + 2):
-            err = abs(full * HANZI_WIDTH + half - need)
-            if best is None or err < best[0]:
-                best = (err, full, half)
-    _, full, half = best
-    return text + "\u3000" * full + " " * half
+    full = int(need // HANZI_WIDTH)
+    rest = need - full * HANZI_WIDTH
+    return text + "\u3000" * full + " " * round(rest)
 
 
 def format_table(rows: list[list[str]], columns: int,
@@ -2654,8 +2647,6 @@ def rebuild_markdown(
     lines.append(
         f"↕️ 教材名称：[{titles[id(root)]}]({root_link})"
     )
-    lines.append("🆗 你写一下这一节，重要内容以及词汇加英语，写成md，如果有图就写mermaid格式")
-
     rebuilt = "\n".join(lines).rstrip() + "\n"
     # Generated sections (目录/导航) after a closing fence must
     # also sit exactly one blank line away from it.
