@@ -260,7 +260,6 @@ function activate(context) {
   let scpTimer = null;
   let scpRunning = false;
   const scpPending = new Set();
-  let scpCooldownUntil = 0;
 
   const findCppProject = (filePath) => {
     let dir = path.dirname(filePath);
@@ -290,7 +289,6 @@ function activate(context) {
         if (stderr) getScpOutput().append(stderr);
         if (error) getScpOutput().appendLine(`错误: ${error.message}`);
         scpRunning = false;
-        scpCooldownUntil = Date.now() + 2000;
         // C++ dashboard: one incremental record per saved file.
         for (const f of files) {
           execFile('python3',
@@ -303,10 +301,10 @@ function activate(context) {
 
   const queueScp = (filePath, delay) => {
     if (!filePath.endsWith('.cpp')) return;
-    if (Date.now() < scpCooldownUntil) return;
     const root = findCppProject(filePath);
     if (!root) return;
     if (!filePath.startsWith(path.join(root, 'codes') + path.sep)) return;
+    scpPending.delete(filePath);
     scpPending.add(filePath);
     clearTimeout(scpTimer);
     scpTimer = setTimeout(runScp, delay);
@@ -329,8 +327,7 @@ function activate(context) {
             if (stdout) getScpOutput().append(stdout);
             if (stderr) getScpOutput().append(stderr);
             if (error) getScpOutput().appendLine(`错误: ${error.message}`);
-            scpCooldownUntil = Date.now() + 2000;
-          });
+              });
       }
     })
   );

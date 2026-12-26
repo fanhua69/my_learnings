@@ -659,11 +659,11 @@ def is_space_separator(line: str) -> int:
     return 0
 
 
-# David's rule (2026-12-25): one Chinese character counts as 1.66
-# Latin letters. A column is as wide as its widest row, title row
-# included. Pad shorter cells to that width: ideographic spaces
-# U+3000 first (each 1.66 wide, as many as fit), then plain spaces
-# for the remainder.
+# David's rule (2026-12-25, measured in his editor): one Chinese
+# character counts as 1.66 Latin letters. A column is as wide as
+# its widest row, title row included. Pad shorter cells to that
+# width: ideographic spaces U+3000 first (each 1.66 wide, as many
+# as fit), then plain spaces for the remainder.
 HANZI_WIDTH = 1.66
 
 
@@ -676,7 +676,17 @@ def pad_cell(text: str, width: float) -> str:
     need = width - display_width(text)
     if need <= 0:
         return text
-    full = int(need // HANZI_WIDTH)
+    # Round first: (13-4)*1.66 is 14.939999... in float, so the
+    # floor dropped a whole ideographic space and plain spaces
+    # made up the difference at the wrong width.
+    need = round(need, 2)
+    # Pure Latin/code cells pad with plain spaces: ideographic
+    # spaces render narrower than 1.66 letters after English text
+    # and the pipe falls short (2026-12-25). Chinese cells keep
+    # ideographic-space-first padding.
+    if not any(unicodedata.east_asian_width(ch) in "WF" for ch in text):
+        return text + " " * round(need)
+    full = int((need + 1e-6) // HANZI_WIDTH)
     rest = need - full * HANZI_WIDTH
     return text + "\u3000" * full + " " * round(rest)
 
@@ -693,14 +703,33 @@ def format_table(rows: list[list[str]], columns: int,
         max(3.0, *(display_width(row[col]) for row in normalized))
         for col in range(columns)
     ]
+    # A column of pure hanzi needs no 1.66 arithmetic at all: pad
+    # each cell with (longest - own) ideographic spaces, counted
+    # in characters (2026-12-25).
+    hanzi_columns = []
+    for col in range(columns):
+        cells = [row[col] for row in normalized if row[col]]
+        if cells and all(
+                all(unicodedata.east_asian_width(ch) in "WF"
+                    for ch in cell)
+                for cell in cells):
+            hanzi_columns.append(max(len(cell) for cell in cells))
+        else:
+            hanzi_columns.append(None)
+
+    def pad(cell: str, col: int) -> str:
+        if hanzi_columns[col] is not None:
+            return cell + "\u3000" * (hanzi_columns[col] - len(cell))
+        return pad_cell(cell, widths[col])
+
     lines = [
-        prefix + "| " + " | ".join(pad_cell(cell, widths[col])
+        prefix + "| " + " | ".join(pad(cell, col)
                            for col, cell in enumerate(normalized[0])) + " |",
         prefix + "| " + " | ".join("-" * round(widths[col]) for col in range(columns)) + " |",
     ]
     for row in normalized[1:]:
         lines.append(
-            prefix + "| " + " | ".join(pad_cell(cell, widths[col])
+            prefix + "| " + " | ".join(pad(cell, col)
                                for col, cell in enumerate(row)) + " |"
         )
     return lines
@@ -892,6 +921,13 @@ def _is_prose_line(content: str) -> bool:
             and re.search(r"[。，]", before_comment)
             and not before_comment.endswith((";", "{", "}"))):
         return True
+    # Numbered prose heading, e.g. "2. static_cast 按直接初始化来解释"
+    # or "3. 编译器的查找过程": ends a cpp marker block, so the
+    # closing fence goes before it, not after it.
+    if re.match(r"\d+(?:\.\d+)*[.、)）]\s", stripped) and \
+            len(re.findall(r"[一-鿿]", stripped)) >= 2 and \
+            not stripped.endswith((";", "{", "}")):
+        return True
     if _CODE_START.match(stripped):
         return False
     if stripped.startswith(("[!", "# ", "##", "- ", "* ", "|")):
@@ -1016,11 +1052,33 @@ def repair_inverted_fences(text: str) -> tuple[str, int]:
         # inverted-pairing signature.
         if _code_outside_fences(lines) < 3:
             break
+        # Never delete the closing fence of a labelled block
+        # (```text ... ```): bare cpp marker blocks later on the
+        # page score as "code outside fences", and deleting that
+        # closing fence flips them inside, which looks like a score
+        # win but swallows the page (5.1.04.16.03 line 90).
+        labelled_closes = set()
+        scan_state = None
+        scan_info = ""
+        for scan_index, scan_line in enumerate(lines):
+            new_state, boundary = _fence_transition(scan_state, scan_line)
+            if boundary:
+                if new_state is not None:
+                    scan_match = _FENCE_LINE.match(scan_line)
+                    scan_info = (scan_line[scan_match.end():].strip()
+                                 if scan_match else "")
+                else:
+                    if scan_info:
+                        labelled_closes.add(scan_index)
+                    scan_info = ""
+                scan_state = new_state
         best = None
         for index, line in enumerate(lines):
             match = _FENCE_LINE.match(line)
             if not match or line[match.end():].strip():
                 continue  # only bare fences are deletion candidates
+            if index in labelled_closes:
+                continue
             trial = lines[:index] + lines[index + 1:]
             score = _fence_inversion_score(trial)
             if best is None or score < best[0]:
@@ -1672,6 +1730,76 @@ def _non_cpp_block(lines: list[str]) -> bool:
     return bool(_NON_CPP_MARKERS.search("\n".join(lines)))
 
 
+def close_swallowed_fence(text: str) -> tuple[str, int]:
+    """Close a fence whose closing line is missing, so it swallows
+    the rest of the page (5.1.04.16.03: a ```text diagram block had
+    no closing fence, so every later cpp marker sat inside it and
+    nothing got fenced). When a text/plain/bare fence has no closing
+    fence but contains a markdown heading or a bare cpp marker, the
+    close was lost: insert it before the first prose/heading line
+    after the block's own content. Markdown-example fences and
+    fences that close normally are untouched. Idempotent."""
+    lines = text.splitlines()
+    closed = 0
+    index = 0
+    state = None
+    while index < len(lines):
+        line = lines[index]
+        match = _FENCE_LINE.match(line)
+        if state is not None or not match:
+            state, _ = _fence_transition(state, line)
+            index += 1
+            continue
+        info = line[match.end():].strip().lower()
+        if info not in ("", "text", "plain", "txt"):
+            state, _ = _fence_transition(state, line)
+            index += 1
+            continue
+        fence = match.group(1)
+        # Find a real closing fence; none means the rest is swallowed.
+        has_close = False
+        for probe in range(index + 1, len(lines)):
+            probe_match = _FENCE_LINE.match(lines[probe])
+            if (probe_match and probe_match.group(1)[0] == fence[0]
+                    and len(probe_match.group(1)) >= len(fence)
+                    and not lines[probe][probe_match.end():].strip()):
+                has_close = True
+                break
+        if has_close:
+            state, _ = _fence_transition(state, line)
+            index += 1
+            continue
+        # Swallowed page: only repair when a heading or cpp marker
+        # proves prose follows inside the fence.
+        if not any(re.match(r"#{1,6}\s", lines[probe])
+                   or _CPP_MARKER.match(lines[probe])
+                   for probe in range(index + 1, len(lines))):
+            state, _ = _fence_transition(state, line)
+            index += 1
+            continue
+        cut = None
+        for probe in range(index + 1, len(lines)):
+            content = lines[probe]
+            if re.match(r"#{1,6}\s", content) or _CPP_MARKER.match(content) \
+                    or _is_prose_line(content):
+                cut = probe
+                break
+        if cut is None or cut == index + 1:
+            state, _ = _fence_transition(state, line)
+            index += 1
+            continue
+        while cut > index + 1 and not lines[cut - 1].strip():
+            cut -= 1
+        lines.insert(cut, fence)
+        closed += 1
+        state = None
+        index = cut + 1
+    result = "\n".join(lines)
+    if text.endswith("\n") and result:
+        result += "\n"
+    return result, closed
+
+
 def fence_cpp_blocks(text: str) -> tuple[str, int]:
     """Fence bare ``cpp`` marker blocks, e.g. inside a [!note] callout:
 
@@ -1763,8 +1891,11 @@ def fence_cpp_blocks(text: str) -> tuple[str, int]:
                         if not content.strip():
                             cut -= 1
                             continue
-                        if _is_prose_line(content) and \
-                                len(re.findall(r"[一-鿿]", content)) >= 8:
+                        if _is_prose_line(content) and (
+                                len(re.findall(r"[一-鿿]", content)) >= 8
+                                or re.match(
+                                    r"\d+(?:\.\d+)*[.、)）]\s",
+                                    content.strip())):
                             prose_start = cut - 1
                             cut -= 1
                             continue
@@ -2377,11 +2508,13 @@ def restore_numbered_headings(text: str) -> tuple[str, int]:
 
 
 def renumber_numbered_headings(text: str) -> tuple[str, int]:
-    """Renumber already-numbered headings: ## 1, ## 2; ### 1.1, 1.2.
+    """Renumber headings: ## 1, ## 2; ### 1.1, 1.2.
 
-    First layer is a single number, never 1.1 (2026-12-24). Only
-    headings that already carry a number are touched; unnumbered
-    headings and code fences are left alone. Idempotent.
+    First layer is a single number, never 1.1 (2026-12-24).
+    Unnumbered headings get a number too and later ones shift
+    (2026-12-25: '## 演示如何…' between ## 1 and ## 2 becomes
+    ## 2, 完整代码 becomes ## 3). Code fences are left alone.
+    Idempotent.
     """
     lines = text.splitlines()
     counters = [0, 0, 0, 0, 0]
@@ -2395,7 +2528,7 @@ def renumber_numbered_headings(text: str) -> tuple[str, int]:
         fence_state, is_boundary = _fence_transition(fence_state, line)
         if is_boundary or fence_state is not None:
             continue
-        m = re.match(r"^\s*(#{2,6})\s+\d+(?:\.\d+)*[.、]?\s+\S", line)
+        m = re.match(r"^\s*(#{2,6})\s+\S", line)
         if m:
             depth = len(m.group(1))
             base_depth = depth if base_depth is None else min(base_depth, depth)
@@ -2407,7 +2540,7 @@ def renumber_numbered_headings(text: str) -> tuple[str, int]:
         if is_boundary or fence_state is not None:
             continue
         m = re.match(
-            r"^(\s*)(#{2,6})\s+\d+(?:\.\d+)*[.、]?\s+(\S.*)$", line)
+            r"^(\s*)(#{2,6})\s+(?:\d+(?:\.\d+)*[.、]?\s+)?(\S.*)$", line)
         if not m:
             continue
         indent, hashes, title = m.groups()
@@ -2517,6 +2650,7 @@ def rebuild_markdown(
             is_book_root=section.is_book_root,
         )
     )
+    base, _swallowed = close_swallowed_fence(base)
     base, _orphan = remove_orphan_fences(base)
     base, _inverted = repair_inverted_fences(base)
     base, _mermaid = convert_chatgpt_mermaid_garbage(base)
@@ -2612,6 +2746,7 @@ def rebuild_markdown(
             lines.extend(content_lines)
 
     lines.extend(["", "---", "", "## 导航", ""])
+    nav_start = len(lines)
     if previous is not None:
         lines.append(
             f"⬅️ 上一节：[{titles[id(previous)]}]"
@@ -2647,6 +2782,10 @@ def rebuild_markdown(
     lines.append(
         f"↕️ 教材名称：[{titles[id(root)]}]({root_link})"
     )
+    # Hard breaks: single newlines collapse into one paragraph in
+    # preview, so each navigation line ends with two spaces.
+    for i in range(nav_start, len(lines) - 1):
+        lines[i] += "  "
     rebuilt = "\n".join(lines).rstrip() + "\n"
     # Generated sections (目录/导航) after a closing fence must
     # also sit exactly one blank line away from it.

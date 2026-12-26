@@ -1,0 +1,778 @@
+{
+  "title": "C++98 核心语言与标准库",
+  "title_en": "C++98 Core Language and Standard Library",
+  "standard": "ISO/IEC 14882:1998",
+  "description": "系统学习 C++98 核心语言、面向对象、内存管理、泛型编程、异常处理、标准模板库及工程实践，并为后续 C++ 标准演进建立基础。",
+  "chapters": [
+    {
+      "id": "1",
+      "title": "C++98 标准与语言基础",
+      "title_en": "C++98 Standard and Language Fundamentals",
+      "topics": [
+        "C++ 的历史与发展",
+        "C++98 标准的诞生",
+        "C++98 与 C++03 的关系",
+        "C++98 的设计目标",
+        "C++98 与 C 语言的关系",
+        "C++98 编译模型",
+        "C++98 程序的构建过程",
+        "C++98 标准库概述"
+      ]
+    },
+    {
+      "id": "2",
+      "title": "基本类型与类型系统",
+      "title_en": "Fundamental Types and Type System",
+      "topics": [
+        "基本数据类型",
+        "整数类型",
+        "浮点类型",
+        "字符类型",
+        "布尔类型",
+        "void 类型",
+        "类型修饰符",
+        "const 限定符",
+        "volatile 限定符",
+        "类型转换",
+        "隐式类型转换",
+        "显式类型转换",
+        "typedef 类型别名",
+        "sizeof 运算符",
+        "类型兼容性与类型安全"
+      ]
+    },
+    {
+      "id": "3",
+      "title": "运算符与表达式",
+      "title_en": "Operators and Expressions",
+      "topics": [
+        "运算符分类",
+        "算术运算符",
+        "关系运算符",
+        "逻辑运算符",
+        "位运算符",
+        "赋值运算符",
+        "自增与自减",
+        "运算符优先级与结合性",
+        "左值与右值",
+        "表达式求值顺序",
+        "短路求值",
+        "条件运算符",
+        "逗号运算符"
+      ]
+    },
+    {
+      "id": "4",
+      "title": "程序结构与作用域",
+      "title_en": "Program Structure and Scope",
+      "topics": [
+        "声明与定义",
+        "变量声明与定义",
+        "函数声明与定义",
+        "作用域",
+        "名字查找",
+        "名字隐藏",
+        "命名空间",
+        "using 声明与 using 指令",
+        "全局作用域",
+        "局部作用域",
+        "静态存储期",
+        "外部链接与内部链接",
+        "extern 关键字",
+        "static 关键字"
+      ]
+    },
+    {
+      "id": "5",
+      "title": "流程控制与函数",
+      "title_en": "Control Flow and Functions",
+      "topics": [
+        "条件语句",
+        "循环语句",
+        "break 与 continue",
+        "goto 语句",
+        "函数参数传递",
+        "值传递",
+        "指针传递",
+        "引用传递",
+        "默认参数",
+        "函数重载",
+        "内联函数",
+        "函数指针",
+        "递归函数",
+        "函数调用约定与调用栈基础"
+      ]
+    },
+    {
+      "id": "6",
+      "title": "指针",
+      "title_en": "Pointers",
+      "topics": [
+        "指针的基本概念",
+        "指针变量的声明",
+        "取地址运算符",
+        "解引用运算符",
+        "空指针",
+        "指针与数组",
+        "指针算术运算",
+        "多级指针",
+        "常量指针与指针常量",
+        "void 指针",
+        "函数指针",
+        "指针与 const",
+        "野指针",
+        "悬空指针",
+        "指针别名与类型别名问题"
+      ]
+    },
+    {
+      "id": "7",
+      "title": "引用",
+      "title_en": "References",
+      "topics": [
+        "引用的基本概念",
+        "引用的声明与初始化",
+        "左值引用",
+        "引用与指针的区别",
+        "引用作为函数参数",
+        "引用作为返回值",
+        "const 引用",
+        "引用折叠与 C++98 的限制",
+        "引用的生命周期",
+        "临时对象与引用绑定"
+      ]
+    },
+    {
+      "id": "8",
+      "title": "数组与字符串",
+      "title_en": "Arrays and Strings",
+      "topics": [
+        "一维数组",
+        "多维数组",
+        "数组与指针的关系",
+        "数组作为函数参数",
+        "数组长度与 sizeof",
+        "C 风格字符串",
+        "字符数组",
+        "字符串操作函数",
+        "字符串字面量",
+        "std::string",
+        "std::string 的内存管理"
+      ]
+    },
+    {
+      "id": "9",
+      "title": "C++98 内存模型与动态内存管理",
+      "title_en": "Memory Model and Dynamic Memory Management",
+      "topics": [
+        "程序内存布局",
+        "自动存储期",
+        "静态存储期",
+        "动态存储期",
+        "栈与堆",
+        "new 运算符",
+        "delete 运算符",
+        "new[] 与 delete[]",
+        "operator new 与 operator delete",
+        "内存分配与对象构造",
+        "内存释放与对象析构",
+        "内存泄漏",
+        "重复释放",
+        "内存越界",
+        "Placement New",
+        "自定义内存分配"
+      ]
+    },
+    {
+      "id": "10",
+      "title": "类与对象",
+      "title_en": "Classes and Objects",
+      "topics": [
+        "类的定义",
+        "对象的创建",
+        "成员变量",
+        "成员函数",
+        "public、private 与 protected",
+        "访问控制",
+        "封装",
+        "信息隐藏",
+        "抽象",
+        "this 指针",
+        "const 成员函数",
+        "静态成员变量",
+        "静态成员函数",
+        "类内声明与类外定义",
+        "友元函数",
+        "友元类"
+      ]
+    },
+    {
+      "id": "11",
+      "title": "构造函数与析构函数",
+      "title_en": "Constructors and Destructors",
+      "topics": [
+        "构造函数",
+        "默认构造函数",
+        "带参数的构造函数",
+        "构造函数重载",
+        "初始化列表",
+        "成员初始化顺序",
+        "const 成员初始化",
+        "引用成员初始化",
+        "析构函数",
+        "构造与析构的调用顺序",
+        "对象生命周期",
+        "构造函数与异常"
+      ]
+    },
+    {
+      "id": "12",
+      "title": "拷贝语义",
+      "title_en": "Copy Semantics",
+      "topics": [
+        "拷贝构造函数",
+        "拷贝赋值运算符",
+        "编译器生成的拷贝操作",
+        "浅拷贝",
+        "深拷贝",
+        "自赋值问题",
+        "拷贝与资源管理",
+        "Rule of Three",
+        "临时对象与拷贝",
+        "返回值优化"
+      ]
+    },
+    {
+      "id": "13",
+      "title": "继承",
+      "title_en": "Inheritance",
+      "topics": [
+        "继承的基本概念",
+        "public 继承",
+        "protected 继承",
+        "private 继承",
+        "基类与派生类",
+        "基类构造与析构",
+        "派生类构造函数",
+        "成员名字隐藏",
+        "多重继承",
+        "菱形继承问题",
+        "虚继承",
+        "基类指针与派生类对象",
+        "对象切片"
+      ]
+    },
+    {
+      "id": "14",
+      "title": "多态与虚函数",
+      "title_en": "Polymorphism and Virtual Functions",
+      "topics": [
+        "多态",
+        "静态多态与动态多态",
+        "虚函数",
+        "函数覆盖",
+        "函数重载与覆盖的区别",
+        "动态绑定",
+        "静态绑定",
+        "虚函数表",
+        "虚函数指针",
+        "纯虚函数",
+        "抽象类",
+        "虚析构函数",
+        "虚函数与构造析构阶段",
+        "接口类",
+        "C++98 多态的实现机制"
+      ]
+    },
+    {
+      "id": "15",
+      "title": "RAII 与资源管理",
+      "title_en": "RAII and Resource Management",
+      "topics": [
+        "资源管理问题",
+        "RAII",
+        "对象生命周期与资源生命周期",
+        "构造函数获取资源",
+        "析构函数释放资源",
+        "资源所有权",
+        "独占所有权",
+        "共享资源管理",
+        "资源句柄",
+        "文件资源管理",
+        "锁资源管理",
+        "RAII 与异常安全"
+      ]
+    },
+    {
+      "id": "16",
+      "title": "C++98 智能指针与所有权管理",
+      "title_en": "C++98 Smart Pointers and Ownership Management",
+      "topics": [
+        "裸指针的资源管理问题",
+        "std::auto_ptr",
+        "auto_ptr 的所有权转移",
+        "auto_ptr 的复制语义",
+        "auto_ptr 的使用限制",
+        "auto_ptr 与容器",
+        "自定义智能指针",
+        "智能指针的设计原理",
+        "C++98 与 C++11 智能指针的区别"
+      ]
+    },
+    {
+      "id": "17",
+      "title": "运算符重载",
+      "title_en": "Operator Overloading",
+      "topics": [
+        "运算符重载基础",
+        "成员运算符重载",
+        "非成员运算符重载",
+        "友元运算符重载",
+        "算术运算符",
+        "关系运算符",
+        "赋值运算符",
+        "下标运算符",
+        "函数调用运算符",
+        "自增与自减运算符",
+        "输入输出运算符",
+        "类型转换运算符",
+        "隐式类型转换构造函数",
+        "explicit 关键字",
+        "运算符重载的设计原则"
+      ]
+    },
+    {
+      "id": "18",
+      "title": "类型转换与类型识别",
+      "title_en": "Type Conversion and Type Identification",
+      "topics": [
+        "隐式转换",
+        "显式转换",
+        "static_cast",
+        "dynamic_cast",
+        "const_cast",
+        "reinterpret_cast",
+        "C 风格类型转换",
+        "RTTI",
+        "typeid 运算符",
+        "dynamic_cast 的实现原理"
+      ]
+    },
+    {
+      "id": "19",
+      "title": "函数模板",
+      "title_en": "Function Templates",
+      "topics": [
+        "泛型编程",
+        "函数模板定义",
+        "模板参数",
+        "模板参数推导",
+        "显式模板参数",
+        "模板函数重载",
+        "函数模板特化",
+        "重载解析",
+        "模板实例化",
+        "隐式实例化与显式实例化"
+      ]
+    },
+    {
+      "id": "20",
+      "title": "类模板",
+      "title_en": "Class Templates",
+      "topics": [
+        "类模板定义",
+        "类型模板参数",
+        "非类型模板参数",
+        "多模板参数",
+        "默认模板参数",
+        "类模板实例化",
+        "类模板成员函数",
+        "类模板特化",
+        "全特化",
+        "偏特化",
+        "模板友元",
+        "模板嵌套"
+      ]
+    },
+    {
+      "id": "21",
+      "title": "模板高级机制",
+      "title_en": "Advanced Template Mechanisms",
+      "topics": [
+        "模板参数推导机制",
+        "模板实例化机制",
+        "模板特化与重载的区别",
+        "模板名字查找",
+        "依赖名字",
+        "依赖类型",
+        "typename 关键字",
+        "模板中的作用域解析",
+        "两阶段名字查找",
+        "模板编译错误分析",
+        "模板代码膨胀",
+        "模板与编译时间"
+      ]
+    },
+    {
+      "id": "22",
+      "title": "异常处理",
+      "title_en": "Exception Handling",
+      "topics": [
+        "异常处理的基本概念",
+        "throw 表达式",
+        "try-catch 语句",
+        "异常对象",
+        "异常类型匹配",
+        "多重 catch",
+        "catch (...)",
+        "异常传播",
+        "栈展开",
+        "构造函数中的异常",
+        "析构函数与异常",
+        "异常安全保证",
+        "No-Throw Guarantee",
+        "Basic Guarantee",
+        "Strong Guarantee",
+        "Exception Neutrality",
+        "异常规范",
+        "unexpected 与 terminate"
+      ]
+    },
+    {
+      "id": "23",
+      "title": "程序安全与未定义行为",
+      "title_en": "Program Safety and Undefined Behavior",
+      "topics": [
+        "未定义行为",
+        "未指定行为",
+        "实现定义行为",
+        "空指针解引用",
+        "越界访问",
+        "未初始化变量",
+        "悬空引用",
+        "悬空指针",
+        "Strict Aliasing",
+        "Sequence Point",
+        "整数溢出",
+        "未定义行为与编译器优化"
+      ]
+    },
+    {
+      "id": "24",
+      "title": "STL 总体架构",
+      "title_en": "STL Architecture",
+      "topics": [
+        "STL 的设计思想",
+        "容器",
+        "迭代器",
+        "算法",
+        "函数对象",
+        "分配器",
+        "容器、迭代器与算法的关系",
+        "STL 的泛型设计"
+      ]
+    },
+    {
+      "id": "25",
+      "title": "序列容器",
+      "title_en": "Sequence Containers",
+      "topics": [
+        "std::vector",
+        "std::list",
+        "std::deque",
+        "std::string",
+        "vector 的内存布局",
+        "vector 扩容机制",
+        "vector 的迭代器失效",
+        "list 的节点结构",
+        "deque 的内存结构",
+        "不同序列容器的复杂度比较"
+      ]
+    },
+    {
+      "id": "26",
+      "title": "关联容器",
+      "title_en": "Associative Containers",
+      "topics": [
+        "std::set",
+        "std::multiset",
+        "std::map",
+        "std::multimap",
+        "关联容器的排序机制",
+        "Compare 比较器",
+        "红黑树",
+        "map 的键值结构",
+        "关联容器的复杂度"
+      ]
+    },
+    {
+      "id": "27",
+      "title": "容器适配器",
+      "title_en": "Container Adapters",
+      "topics": [
+        "std::stack",
+        "std::queue",
+        "std::priority_queue",
+        "容器适配器的设计模式",
+        "底层容器选择"
+      ]
+    },
+    {
+      "id": "28",
+      "title": "迭代器",
+      "title_en": "Iterators",
+      "topics": [
+        "迭代器的基本概念",
+        "Input Iterator",
+        "Output Iterator",
+        "Forward Iterator",
+        "Bidirectional Iterator",
+        "Random Access Iterator",
+        "迭代器与指针的关系",
+        "迭代器失效",
+        "迭代器与容器",
+        "迭代器与算法",
+        "迭代器适配器"
+      ]
+    },
+    {
+      "id": "29",
+      "title": "STL 算法",
+      "title_en": "STL Algorithms",
+      "topics": [
+        "非修改序列算法",
+        "修改序列算法",
+        "排序算法",
+        "二分查找算法",
+        "数值算法",
+        "集合算法",
+        "堆算法",
+        "排列算法",
+        "std::sort",
+        "std::find",
+        "std::transform",
+        "std::for_each",
+        "std::accumulate",
+        "算法复杂度"
+      ]
+    },
+    {
+      "id": "30",
+      "title": "函数对象与谓词",
+      "title_en": "Function Objects and Predicates",
+      "topics": [
+        "函数对象",
+        "仿函数",
+        "一元函数对象",
+        "二元函数对象",
+        "谓词",
+        "一元谓词",
+        "二元谓词",
+        "标准函数对象",
+        "std::less",
+        "std::greater",
+        "函数指针与函数对象",
+        "函数对象与 Lambda 的区别"
+      ]
+    },
+    {
+      "id": "31",
+      "title": "STL 其他重要组件",
+      "title_en": "Other Important STL Components",
+      "topics": [
+        "std::pair",
+        "std::make_pair",
+        "std::allocator",
+        "std::iterator_traits",
+        "std::numeric_limits",
+        "std::bitset",
+        "std::valarray",
+        "std::complex",
+        "std::locale",
+        "std::type_info"
+      ]
+    },
+    {
+      "id": "32",
+      "title": "C++ 输入输出流",
+      "title_en": "C++ I/O Streams",
+      "topics": [
+        "iostream 架构",
+        "std::istream",
+        "std::ostream",
+        "std::iostream",
+        "std::cin",
+        "std::cout",
+        "std::cerr",
+        "std::clog",
+        "输入输出运算符重载",
+        "格式化输出",
+        "流状态",
+        "流错误处理",
+        "缓冲机制",
+        "flush 与 endl"
+      ]
+    },
+    {
+      "id": "33",
+      "title": "文件输入输出",
+      "title_en": "File Input and Output",
+      "topics": [
+        "std::ifstream",
+        "std::ofstream",
+        "std::fstream",
+        "文件打开模式",
+        "文件读取",
+        "文件写入",
+        "二进制文件",
+        "文本文件",
+        "文件定位与偏移",
+        "文件流异常处理"
+      ]
+    },
+    {
+      "id": "34",
+      "title": "字符串流与格式化",
+      "title_en": "String Streams and Formatting",
+      "topics": [
+        "std::stringstream",
+        "std::istringstream",
+        "std::ostringstream",
+        "字符串与数字转换",
+        "流格式化标志",
+        "std::ios_base",
+        "std::setw",
+        "std::setprecision",
+        "std::fixed",
+        "std::hex 与 std::dec"
+      ]
+    },
+    {
+      "id": "35",
+      "title": "C++98 与操作系统接口",
+      "title_en": "C++98 and Operating System Interfaces",
+      "topics": [
+        "C++98 与 POSIX",
+        "C++98 与 Windows API",
+        "文件描述符",
+        "文件句柄",
+        "进程与进程间通信",
+        "动态链接库",
+        "共享库与静态库",
+        "C++ ABI",
+        "Name Mangling",
+        "C 与 C++ 接口互操作"
+      ]
+    },
+    {
+      "id": "36",
+      "title": "C++98 多线程编程实践",
+      "title_en": "C++98 Multithreading Practices",
+      "topics": [
+        "C++98 缺少标准线程支持",
+        "POSIX Threads",
+        "Windows Threads",
+        "Boost.Thread",
+        "Mutex",
+        "Condition Variable",
+        "Semaphore",
+        "Atomic Operations",
+        "Race Condition",
+        "Deadlock",
+        "Memory Visibility",
+        "Thread Synchronization",
+        "C++98 并发编程的限制"
+      ]
+    },
+    {
+      "id": "37",
+      "title": "编译、链接与构建",
+      "title_en": "Compilation, Linking and Build Systems",
+      "topics": [
+        "预处理器",
+        "宏定义",
+        "头文件",
+        "头文件保护",
+        "头文件依赖",
+        "编译单元",
+        "ODR",
+        "编译与链接",
+        "静态链接",
+        "动态链接",
+        "符号解析",
+        "模板与头文件"
+      ]
+    },
+    {
+      "id": "38",
+      "title": "C++98 常见设计惯用法",
+      "title_en": "C++98 Programming Idioms",
+      "topics": [
+        "RAII",
+        "Pimpl Idiom",
+        "Copy-and-Swap Idiom",
+        "Non-Copyable Idiom",
+        "Resource Handle Idiom",
+        "NVI",
+        "Factory Method",
+        "Singleton",
+        "Observer",
+        "Strategy",
+        "Template Method",
+        "Type Erasure",
+        "CRTP",
+        "Policy-Based Design"
+      ]
+    },
+    {
+      "id": "39",
+      "title": "C++98 性能与优化",
+      "title_en": "C++98 Performance and Optimization",
+      "topics": [
+        "对象内存布局",
+        "对象大小与对齐",
+        "内存分配开销",
+        "拷贝开销",
+        "临时对象优化",
+        "RVO 与 NRVO",
+        "内联优化",
+        "虚函数调用开销",
+        "STL 容器性能",
+        "缓存局部性",
+        "减少动态内存分配",
+        "性能分析与 Profiling"
+      ]
+    },
+    {
+      "id": "40",
+      "title": "C++98 到 C++03",
+      "title_en": "Evolution from C++98 to C++03",
+      "topics": [
+        "C++98 与 C++03 的差异",
+        "Export Templates",
+        "值初始化改进",
+        "标准库缺陷修正"
+      ]
+    },
+    {
+      "id": "41",
+      "title": "C++98 到 C++11",
+      "title_en": "Evolution from C++98 to C++11",
+      "topics": [
+        "移动语义",
+        "右值引用",
+        "完美转发",
+        "智能指针",
+        "Lambda Expressions",
+        "auto 类型推导",
+        "Range-based For",
+        "nullptr",
+        "constexpr",
+        "Variadic Templates",
+        "标准线程库",
+        "原子操作与内存模型",
+        "C++98 旧机制与 C++11 新机制的对应关系"
+      ]
+    }
+  ]
+}

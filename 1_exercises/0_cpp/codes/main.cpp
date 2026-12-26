@@ -8,7 +8,7 @@
 #include "headers.h"
 
 // === scp declarations start
-void enable_shared_from_this_main();
+void std_monostate_main();
 // === scp declarations end
 
 int main(int argc, const char * argv[])
@@ -18,7 +18,7 @@ int main(int argc, const char * argv[])
     cout << "Start Time: " << timer.start_time_str();
     print_thin_line();
 
-    enable_shared_from_this_main();
+    std_monostate_main();
 
     cout << endl;
     print_thin_line();
